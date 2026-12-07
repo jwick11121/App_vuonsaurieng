@@ -54,6 +54,119 @@ async function createServer() {
     res.json({ok: true});
   });
 
+  // Server-side proxy for WeatherAPI.com storm/cyclone alerts & wind gusts (never exposes key to client)
+  let weatherAlertCache: {
+    key: string;
+    at: number;
+    payload: {
+      configured: boolean;
+      alerts: Array<Record<string, unknown>>;
+      current_gust_kmh: number | null;
+      forecast_gusts: Array<{d: string; gust_max: number | null}>;
+    };
+  } | null = null;
+
+  app.get('/api/weather-alerts', async (req, res) => {
+    const apiKey = (process.env.WEATHERAPI_KEY || '').trim();
+    if (!apiKey) {
+      res.json({configured: false, alerts: [], current_gust_kmh: null, forecast_gusts: []});
+      return;
+    }
+
+    const latRaw = typeof req.query.lat === 'string' ? req.query.lat.trim() : '';
+    const lonRaw = typeof req.query.lon === 'string' ? req.query.lon.trim() : '';
+    const lat = latRaw || (process.env.ORCHARD_LAT || '').trim();
+    const lon = lonRaw || (process.env.ORCHARD_LON || '').trim();
+    if (!lat || !lon || !Number.isFinite(Number(lat)) || !Number.isFinite(Number(lon))) {
+      res.json({configured: true, alerts: [], current_gust_kmh: null, forecast_gusts: []});
+      return;
+    }
+
+    const cacheKey = `${lat},${lon}`;
+    if (weatherAlertCache && weatherAlertCache.key === cacheKey && Date.now() - weatherAlertCache.at < 15 * 60 * 1000) {
+      res.json(weatherAlertCache.payload);
+      return;
+    }
+
+    try {
+      const url = new URL('https://api.weatherapi.com/v1/forecast.json');
+      url.searchParams.set('key', apiKey);
+      url.searchParams.set('q', `${lat},${lon}`);
+      url.searchParams.set('days', '6');
+      url.searchParams.set('alerts', 'yes');
+      url.searchParams.set('aqi', 'no');
+      url.searchParams.set('lang', 'vi');
+
+      const response = await fetch(url.toString(), {
+        headers: {Accept: 'application/json'},
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) {
+        res.status(response.status).json({
+          configured: true,
+          error: `WeatherAPI trả về mã ${response.status}`,
+          alerts: [],
+          current_gust_kmh: null,
+          forecast_gusts: [],
+        });
+        return;
+      }
+
+      const raw = (await response.json()) as {
+        current?: {gust_kph?: number};
+        forecast?: {forecastday?: Array<{date?: string; day?: {maxwind_kph?: number}; hour?: Array<{gust_kph?: number}>}>};
+        alerts?: {alert?: Array<Record<string, unknown>>};
+      };
+
+      const alerts = Array.isArray(raw.alerts?.alert)
+        ? raw.alerts!.alert.map((a, idx) => ({
+            id: `${a.event || 'alert'}-${a.effective || idx}`,
+            event: String(a.event || 'Cảnh báo thời tiết'),
+            headline: String(a.headline || a.event || ''),
+            severity: String(a.severity || ''),
+            urgency: typeof a.urgency === 'string' ? a.urgency : '',
+            areas: typeof a.areas === 'string' ? a.areas : '',
+            effective: typeof a.effective === 'string' ? a.effective : '',
+            expires: typeof a.expires === 'string' ? a.expires : '',
+            desc: typeof a.desc === 'string' ? a.desc : '',
+            instruction: typeof a.instruction === 'string' ? a.instruction : '',
+            source: 'WeatherAPI.com',
+          }))
+        : [];
+
+      const forecastGusts = Array.isArray(raw.forecast?.forecastday)
+        ? raw.forecast!.forecastday.map((day) => {
+            const hourGusts = Array.isArray(day.hour)
+              ? day.hour.map((h) => Number(h.gust_kph)).filter((n) => Number.isFinite(n))
+              : [];
+            const peak = hourGusts.length > 0 ? Math.max(...hourGusts) : Number(day.day?.maxwind_kph);
+            return {
+              d: typeof day.date === 'string' ? day.date : '',
+              gust_max: Number.isFinite(peak) ? Math.round(peak * 10) / 10 : null,
+            };
+          })
+        : [];
+
+      const payload = {
+        configured: true,
+        alerts,
+        current_gust_kmh:
+          typeof raw.current?.gust_kph === 'number' ? raw.current.gust_kph : null,
+        forecast_gusts: forecastGusts,
+      };
+      weatherAlertCache = {key: cacheKey, at: Date.now(), payload};
+      res.json(payload);
+    } catch {
+      res.status(502).json({
+        configured: true,
+        error: 'Không kết nối được WeatherAPI.com',
+        alerts: [],
+        current_gust_kmh: null,
+        forecast_gusts: [],
+      });
+    }
+  });
+
   // Web preview fallback: resolve Cloudflare Tunnel URL from GitHub Gist
   app.get('/api/gist-url', async (req, res) => {
     const gistRaw =

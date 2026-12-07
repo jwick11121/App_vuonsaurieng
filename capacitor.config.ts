@@ -11,6 +11,7 @@ const config: CapacitorConfig = {
     LocalNotifications: {
       smallIcon: 'ic_stat_durian',
       iconColor: '#235337',
+      sound: 'alert_chime.wav',
     },
   },
   server: {

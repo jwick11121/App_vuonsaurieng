@@ -8,6 +8,8 @@ export interface AdvicePerNodeItem {
   detail: string;
   level: AdviceLevel;
   soil?: number | null;
+  rain6?: number | null;
+  rain20?: number | null;
 }
 
 export interface AdviceData {
@@ -17,6 +19,8 @@ export interface AdviceData {
   window?: string;
   soil?: number | null;
   rain12?: number | null;
+  rain6?: number | null;
+  rain20?: number | null;
   per_node?: AdvicePerNodeItem[];
 }
 
@@ -37,6 +41,8 @@ export interface SoilNodeReading {
 export interface AirReading {
   at?: number | null;
   ah?: number | null;
+  wind?: number | null;
+  gust?: number | null;
 }
 
 export interface ForecastDay {
@@ -45,6 +51,21 @@ export interface ForecastDay {
   max: number;
   min: number;
   rain: number;
+  gust_max?: number | null;
+}
+
+export interface WeatherAlertItem {
+  id: string;
+  event: string;
+  headline: string;
+  severity: string;
+  urgency?: string;
+  areas?: string;
+  effective?: string;
+  expires?: string;
+  desc?: string;
+  instruction?: string;
+  source?: string;
 }
 
 export interface OrchardStatusResponse {
@@ -55,8 +76,11 @@ export interface OrchardStatusResponse {
     nodes: Record<string, SoilNodeReading | null | undefined>;
     air: AirReading;
     rain24: number;
+    rain6?: number | null;
+    rain20?: number | null;
   };
   forecast: ForecastDay[];
+  weather_alerts?: WeatherAlertItem[];
 }
 
 export type HistoryPoint = [number, number];
@@ -156,6 +180,7 @@ export interface NotificationSettings {
   quietStart: string; // HH:mm, default "22:00"
   quietEnd: string; // HH:mm, default "05:00"
   ntfyTopic: string;
+  ntfyEnabled: boolean;
   permissionAsked: boolean;
 }
 
@@ -164,7 +189,18 @@ export interface InAppAlertBanner {
   alertKey: string;
   title: string;
   body: string;
-  kind: 'soil' | 'node' | 'pi' | 'stage' | 'morning' | 'test';
+  kind:
+    | 'soil'
+    | 'node'
+    | 'pi'
+    | 'stage'
+    | 'rain'
+    | 'forecast_rain'
+    | 'prolonged_rain'
+    | 'wind_gust'
+    | 'storm'
+    | 'morning'
+    | 'test';
   targetLine?: string;
   createdAt: number;
 }

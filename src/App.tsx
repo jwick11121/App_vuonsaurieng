@@ -1,12 +1,11 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {Capacitor} from '@capacitor/core';
 import {LocalNotifications} from '@capacitor/local-notifications';
-import {ClipboardList, LayoutDashboard, RefreshCw, Settings} from 'lucide-react';
+import {ClipboardList, LayoutDashboard, Settings} from 'lucide-react';
 import {CropModals, type CropSheetType} from './components/CropModals';
 import {LogsTab} from './components/LogsTab';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {OverviewTab} from './components/OverviewTab';
-import {PWAInstallButton} from './components/PWAInstallButton';
 import {
   ServerSettingsTab,
   type ServerSettingsSection,
@@ -17,7 +16,6 @@ import {
   createDemoStatus,
   INITIAL_LOGS,
 } from './data/mockOrchard';
-import {usePWAInstall} from './hooks/usePWAInstall';
 import {
   ensureNotificationChannels,
   evaluateOrchardAlerts,
@@ -25,6 +23,7 @@ import {
   saveNotificationSettings,
   syncMorningReminderSchedule,
 } from './services/notifications';
+import {configureNativeNtfyPush} from './services/ntfyPush';
 import {
   fetchPiTelemetryWithRetry,
   loadCachedTelemetry,
@@ -50,11 +49,11 @@ const NAV_ITEMS: Array<{id: TabId; label: string; Icon: typeof LayoutDashboard}>
   {id: 'server', label: 'Server Pi', Icon: Settings},
 ];
 
-const PREFERRED_NODE_LINES = ['H7', 'H5', 'H3'];
+const PREFERRED_NODE_LINES = ['H1', 'H3', 'H5'];
 
 function pickDefaultLine(st: OrchardStatusResponse | null): string {
   const perNode = st?.advice?.per_node;
-  if (!perNode?.length) return 'H5';
+  if (!perNode?.length) return 'H1';
   for (const preferred of PREFERRED_NODE_LINES) {
     if (perNode.some((item) => item.line === preferred)) {
       return preferred;
@@ -85,6 +84,19 @@ function loadStoredJson<T>(key: string, fallback: T): T {
   }
 }
 
+function normalizeLegacyLogs(entries: IrrigationLogEntry[]): IrrigationLogEntry[] {
+  return entries.map((entry) => {
+    const z = entry.zoneName || '';
+    if (z.includes('Khu A') || z.includes('Vườn Ri6')) {
+      return {...entry, zoneName: 'H1 · Node 1'};
+    }
+    if (z.includes('Khu B') || z.includes('Vườn Monthong')) {
+      return {...entry, zoneName: 'H3 · Node 2'};
+    }
+    return entry;
+  });
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [settingsSection, setSettingsSection] = useState<ServerSettingsSection>('connection');
@@ -95,11 +107,11 @@ export default function App() {
   const [status, setStatus] = useState<OrchardStatusResponse | null>(null);
   const [crop, setCrop] = useState<CropResponse | null>(null);
   const [history, setHistory] = useState<OrchardHistoryResponse | null>(null);
-  const [selectedLine, setSelectedLine] = useState<string>('H5');
+  const [selectedLine, setSelectedLine] = useState<string>('H1');
   const hasAutoSelectedLine = useRef(false);
 
   const [activeCropSheet, setActiveCropSheet] = useState<CropSheetType>(null);
-  const [cropSheetLines, setCropSheetLines] = useState<string[]>(['H5']);
+  const [cropSheetLines, setCropSheetLines] = useState<string[]>(['H1']);
 
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -112,13 +124,14 @@ export default function App() {
   const [alertBanners, setAlertBanners] = useState<InAppAlertBanner[]>([]);
 
   const [logs, setLogs] = useState<IrrigationLogEntry[]>(() =>
-    loadStoredJson('durian_logs_v1', INITIAL_LOGS),
+    normalizeLegacyLogs(loadStoredJson('durian_logs_v1', INITIAL_LOGS)),
   );
 
-  const {isInstalled} = usePWAInstall();
   const isMounted = useRef(true);
   const consecutiveFailuresRef = useRef(0);
   const stageCardRef = useRef<HTMLElement | null>(null);
+  const forecastSectionRef = useRef<HTMLElement | null>(null);
+  const dismissedBannerKeysRef = useRef<Set<string>>(new Set());
 
   const notifSettingsRef = useRef(notifSettings);
   notifSettingsRef.current = notifSettings;
@@ -150,12 +163,27 @@ export default function App() {
     localStorage.setItem('durian_logs_v1', JSON.stringify(logs));
   }, [logs]);
 
-  const mergeAlertBanners = useCallback((incoming: InAppAlertBanner[]) => {
-    if (incoming.length === 0) return;
+  const syncAlertBanners = useCallback((incoming: InAppAlertBanner[]) => {
+    const activeKeys = new Set(incoming.map((b) => b.alertKey));
+    for (const dismissedKey of Array.from(dismissedBannerKeysRef.current)) {
+      if (!activeKeys.has(dismissedKey)) {
+        dismissedBannerKeysRef.current.delete(dismissedKey);
+      }
+    }
+    setAlertBanners(
+      incoming
+        .filter((b) => !dismissedBannerKeysRef.current.has(b.alertKey))
+        .slice(0, 5),
+    );
+  }, []);
+
+  const handleDismissBanner = useCallback((id: string) => {
     setAlertBanners((prev) => {
-      const incomingKeys = new Set(incoming.map((b) => b.alertKey));
-      const kept = prev.filter((b) => !incomingKeys.has(b.alertKey));
-      return [...incoming, ...kept].slice(0, 4);
+      const target = prev.find((b) => b.id === id);
+      if (target) {
+        dismissedBannerKeysRef.current.add(target.alertKey);
+      }
+      return prev.filter((b) => b.id !== id);
     });
   }, []);
 
@@ -185,7 +213,7 @@ export default function App() {
           consecutivePiFailures: 0,
           activeTab: activeTabRef.current,
         });
-        if (isMounted.current) mergeAlertBanners(evalRes.banners);
+        if (isMounted.current) syncAlertBanners(evalRes.banners);
         return;
       }
 
@@ -230,7 +258,7 @@ export default function App() {
           consecutivePiFailures: 0,
           activeTab: activeTabRef.current,
         });
-        if (isMounted.current) mergeAlertBanners(evalRes.banners);
+        if (isMounted.current) syncAlertBanners(evalRes.banners);
       } catch (err) {
         if (!isMounted.current) return;
         consecutiveFailuresRef.current += 1;
@@ -276,17 +304,31 @@ export default function App() {
           consecutivePiFailures: consecutiveFailuresRef.current,
           activeTab: activeTabRef.current,
         });
-        if (isMounted.current) mergeAlertBanners(evalRes.banners);
+        if (isMounted.current) syncAlertBanners(evalRes.banners);
       } finally {
         if (isMounted.current) setLoading(false);
       }
     },
-    [config, mergeAlertBanners],
+    [config, syncAlertBanners],
   );
 
   // Keep a ref to loadTelemetry for native notification tap handler
   const loadTelemetryRef = useRef(loadTelemetry);
   loadTelemetryRef.current = loadTelemetry;
+
+  // Restore dismissed in-app banners whenever the user switches back / reopens the app
+  useEffect(() => {
+    const handleResume = () => {
+      if (document.visibilityState === 'visible') {
+        dismissedBannerKeysRef.current.clear();
+        void loadTelemetryRef.current(false);
+      }
+    };
+    document.addEventListener('visibilitychange', handleResume);
+    return () => {
+      document.removeEventListener('visibilitychange', handleResume);
+    };
+  }, []);
 
   useEffect(() => {
     loadTelemetry(true);
@@ -320,6 +362,10 @@ export default function App() {
       if (notifSettingsRef.current.morningEnabled) {
         await syncMorningReminderSchedule(notifSettingsRef.current);
       }
+      await configureNativeNtfyPush(
+        notifSettingsRef.current.ntfyTopic,
+        notifSettingsRef.current.ntfyEnabled,
+      );
 
       const handle = await LocalNotifications.addListener(
         'localNotificationActionPerformed',
@@ -378,13 +424,14 @@ export default function App() {
   const handleUpdateNotifSettings = (next: NotificationSettings) => {
     const saved = saveNotificationSettings(next);
     setNotifSettings(saved);
+    void configureNativeNtfyPush(saved.ntfyTopic, saved.ntfyEnabled);
   };
 
   const handleOpenCropSheet = (sheet: CropSheetType, preselectLines?: string[]) => {
     if (preselectLines && preselectLines.length > 0) {
       setCropSheetLines(preselectLines);
     } else {
-      setCropSheetLines(selectedLine ? [selectedLine] : ['H5']);
+      setCropSheetLines(selectedLine ? [selectedLine] : ['H1']);
     }
     setActiveCropSheet(sheet);
   };
@@ -394,6 +441,17 @@ export default function App() {
     if (banner.kind === 'pi') {
       setSettingsSection('connection');
       setActiveTab('server');
+      return;
+    }
+    if (
+      banner.kind === 'forecast_rain' ||
+      banner.kind === 'prolonged_rain' ||
+      banner.kind === 'wind_gust' ||
+      banner.kind === 'storm'
+    ) {
+      window.setTimeout(() => {
+        forecastSectionRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 100);
       return;
     }
     if (banner.targetLine) {
@@ -471,31 +529,55 @@ export default function App() {
               );
             })}
           </nav>
-
-          <div className="flex items-center shrink-0">
-            {isInstalled ? (
-              <button
-                type="button"
-                onClick={() => loadTelemetry(true)}
-                className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-xs font-semibold whitespace-nowrap shrink-0"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-                <span>Đồng bộ</span>
-              </button>
-            ) : (
-              <PWAInstallButton
-                onFallbackGuide={() => {
-                  setSettingsSection('connection');
-                  setActiveTab('server');
-                }}
-              />
-            )}
-          </div>
         </div>
       </header>
 
       {/* Main Content */}
       <main id="top" className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6">
+        {activeTab !== 'overview' && alertBanners.length > 0 && (
+          <div className="mb-4 space-y-2">
+            {alertBanners.map((banner) => {
+              const isRainBanner =
+                banner.kind === 'rain' ||
+                banner.kind === 'forecast_rain' ||
+                banner.kind === 'prolonged_rain';
+              const isStormOrWindBanner =
+                banner.kind === 'storm' || banner.kind === 'wind_gust';
+              const cardColors = isStormOrWindBanner
+                ? 'border-[#E6A39B]/70 dark:border-[#7B332C]/60 bg-[#FDF1F0] dark:bg-[#2A1716]'
+                : isRainBanner
+                ? 'border-[#86C5DC]/60 dark:border-[#3A728A]/60 bg-[#EDF6FA] dark:bg-[#14232B]'
+                : 'border-[#E2C856]/60 dark:border-[#C2A227]/40 bg-[#FBF8EA] dark:bg-[#262316]';
+              return (
+                <div
+                  key={banner.id}
+                  className={`rounded-xl border px-4 py-3 flex items-center justify-between gap-3 text-xs ${cardColors}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleBannerAction(banner)}
+                    className="text-left flex-1 min-w-0"
+                  >
+                    <div className="font-semibold text-[#18241C] dark:text-[#E9EFEA]">
+                      {banner.title}
+                    </div>
+                    <div className="text-[#5A685E] dark:text-[#C8C3AF] break-words">
+                      {banner.body}
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDismissBanner(banner.id)}
+                    className="text-xs font-semibold text-[#5A685E] dark:text-[#8FA195] px-2 py-1"
+                  >
+                    Đóng
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
         {activeTab === 'overview' && (
           <OverviewTab
             status={status}
@@ -508,11 +590,10 @@ export default function App() {
             lastUpdated={lastUpdated}
             alertBanners={alertBanners}
             stageCardRef={stageCardRef}
+            forecastSectionRef={forecastSectionRef}
             onSelectLine={setSelectedLine}
             onOpenCropSheet={handleOpenCropSheet}
-            onDismissBanner={(id) =>
-              setAlertBanners((prev) => prev.filter((b) => b.id !== id))
-            }
+            onDismissBanner={handleDismissBanner}
             onBannerAction={handleBannerAction}
             onRefresh={() => loadTelemetry(true)}
             onGoToServer={() => {

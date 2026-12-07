@@ -7,22 +7,36 @@ interface LogsTabProps {
   onAddManualLog: (entry: Omit<IrrigationLogEntry, 'id' | 'timestamp'>) => void;
 }
 
+const ZONE_LINES = [
+  {key: 'H1', value: 'H1 · Node 1', label: 'Hàng H1 (Node 1)'},
+  {key: 'H2', value: 'H2', label: 'Hàng H2'},
+  {key: 'H3', value: 'H3 · Node 2', label: 'Hàng H3 (Node 2)'},
+  {key: 'H4', value: 'H4', label: 'Hàng H4'},
+  {key: 'H5', value: 'H5 · Node 3', label: 'Hàng H5 (Node 3)'},
+  {key: 'H6', value: 'H6', label: 'Hàng H6'},
+  {key: 'H7', value: 'H7', label: 'Hàng H7'},
+  {key: 'H8', value: 'H8', label: 'Hàng H8'},
+] as const;
+
+type FilterLine = 'all' | (typeof ZONE_LINES)[number]['key'];
+
 export const LogsTab: React.FC<LogsTabProps> = ({logs, onAddManualLog}) => {
-  const [filterZone, setFilterZone] = useState<'all' | 'Khu A' | 'Khu B'>('all');
+  const [filterZone, setFilterZone] = useState<FilterLine>('all');
   const [showAddForm, setShowAddForm] = useState(false);
-  const [newZone, setNewZone] = useState('Khu A · Vườn Ri6 (Node 1)');
+  const [newZone, setNewZone] = useState<string>(ZONE_LINES[0].value);
   const [newMinutes, setNewMinutes] = useState(20);
 
   const filtered = useMemo(() => {
     if (filterZone === 'all') return logs;
-    return logs.filter((item) => item.zoneName.includes(filterZone));
+    const pattern = new RegExp(`\\b${filterZone}\\b`, 'i');
+    return logs.filter((item) => pattern.test(item.zoneName));
   }, [logs, filterZone]);
 
   const totalMinutes = filtered.reduce((acc, l) => acc + l.durationMinutes, 0);
   const totalLiters = filtered.reduce((acc, l) => acc + l.estimatedLiters, 0);
 
   const handleExportCsv = () => {
-    const header = 'Thoi gian,Khu vuc,Thoi luong (phut),Luong nuoc uoc tinh (lit),Nguon lenh\n';
+    const header = 'Thoi gian,Hang,Thoi luong (phut),Luong nuoc uoc tinh (lit),Nguon lenh\n';
     const rows = filtered
       .map((l) => {
         const dt = new Date(l.timestamp).toLocaleString('vi-VN');
@@ -40,7 +54,7 @@ export const LogsTab: React.FC<LogsTabProps> = ({logs, onAddManualLog}) => {
 
   const handleSaveManual = (e: React.FormEvent) => {
     e.preventDefault();
-    const rate = newZone.includes('Khu A') ? 120 : 110;
+    const rate = 120;
     onAddManualLog({
       zoneName: newZone,
       durationMinutes: newMinutes,
@@ -93,14 +107,17 @@ export const LogsTab: React.FC<LogsTabProps> = ({logs, onAddManualLog}) => {
           className="rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end"
         >
           <label className="space-y-1 text-xs">
-            <span className="text-[#5A685E] dark:text-[#8FA195] font-medium">Khu vực vườn</span>
+            <span className="text-[#5A685E] dark:text-[#8FA195] font-medium">Hàng cây</span>
             <select
               value={newZone}
               onChange={(e) => setNewZone(e.target.value)}
               className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm text-[#18241C] dark:text-[#E9EFEA]"
             >
-              <option value="Khu A · Vườn Ri6 (Node 1)">Khu A · Vườn Ri6 (Node 1)</option>
-              <option value="Khu B · Vườn Monthong (Node 2)">Khu B · Vườn Monthong (Node 2)</option>
+              {ZONE_LINES.map((z) => (
+                <option key={z.key} value={z.value}>
+                  {z.label}
+                </option>
+              ))}
             </select>
           </label>
           <label className="space-y-1 text-xs">
@@ -133,19 +150,19 @@ export const LogsTab: React.FC<LogsTabProps> = ({logs, onAddManualLog}) => {
       )}
 
       {/* Filter Segmented Control */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#E4E8DF] dark:bg-[#1D2820]">
-        {(['all', 'Khu A', 'Khu B'] as const).map((key) => (
+      <div className="flex items-center gap-1 p-1 rounded-xl bg-[#E4E8DF] dark:bg-[#1D2820] overflow-x-auto max-w-full">
+        {(['all', ...ZONE_LINES.map((z) => z.key)] as const).map((key) => (
           <button
             key={key}
             type="button"
             onClick={() => setFilterZone(key)}
-            className={`min-h-[36px] px-4 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+            className={`min-h-[36px] px-3.5 rounded-lg text-xs font-semibold transition whitespace-nowrap shrink-0 ${
               filterZone === key
                 ? 'bg-white dark:bg-[#2A392E] text-[#18241C] dark:text-[#E9EFEA] shadow-xs'
                 : 'text-[#5A685E] dark:text-[#8FA195] hover:text-[#18241C] dark:hover:text-[#E9EFEA]'
             }`}
           >
-            {key === 'all' ? 'Tất cả khu vực' : key}
+            {key === 'all' ? 'Tất cả' : key}
           </button>
         ))}
       </div>

@@ -12076,7 +12076,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // node_modules/@capacitor/local-notifications/dist/esm/index.js
-var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-C9WUyXIA.js").then((m) => new m.LocalNotificationsWeb()), []) });
+var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-PG1-YXKM.js").then((m) => new m.LocalNotificationsWeb()), []) });
 // node_modules/lucide-react/dist/esm/shared/src/utils.js
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12679,6 +12679,19 @@ var Moon = createLucideIcon("moon", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Pencil = createLucideIcon("pencil", [["path", {
+	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+	key: "1a8usu"
+}], ["path", {
+	d: "m15 5 4 4",
+	key: "1mk7zo"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Plus = createLucideIcon("plus", [["path", {
 	d: "M5 12h14",
 	key: "1ays0h"
@@ -12746,6 +12759,19 @@ var RefreshCw = createLucideIcon("refresh-cw", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Send = createLucideIcon("send", [["path", {
+	d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+	key: "1ffxy3"
+}], ["path", {
+	d: "m21.854 2.147-10.94 10.939",
+	key: "12cjpa"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Server = createLucideIcon("server", [
 	["rect", {
 		width: "20",
@@ -12801,26 +12827,6 @@ var Settings = createLucideIcon("settings", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Share = createLucideIcon("share", [
-	["path", {
-		d: "M12 2v13",
-		key: "1km8f5"
-	}],
-	["path", {
-		d: "m16 6-4-4-4 4",
-		key: "13yo43"
-	}],
-	["path", {
-		d: "M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8",
-		key: "1b2hhj"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var ShieldCheck = createLucideIcon("shield-check", [["path", {
 	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
 	key: "oel41y"
@@ -12837,24 +12843,6 @@ var ShieldCheck = createLucideIcon("shield-check", [["path", {
 var Shield = createLucideIcon("shield", [["path", {
 	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
 	key: "oel41y"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Smartphone = createLucideIcon("smartphone", [["rect", {
-	width: "14",
-	height: "20",
-	x: "5",
-	y: "2",
-	rx: "2",
-	ry: "2",
-	key: "1yt0o3"
-}], ["path", {
-	d: "M12 18h.01",
-	key: "mhygvu"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -13049,6 +13037,16 @@ var X = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Zap = createLucideIcon("zap", [["path", {
+	d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
+	key: "1xq2db"
+}]]);
 // src/data/mockOrchard.ts
 var PI_STAGES = [
 	"Cắt nước, xử lý ra hoa",
@@ -13124,35 +13122,35 @@ function createDemoStatus() {
 		advice: {
 			level: "warn",
 			action: "Tưới",
-			detail: "Node 2 (hàng H5, ra nụ): đất 30% thấp hơn ngưỡng 35%.",
+			detail: "Node 2 (hàng H3, ra nụ): đất 30% thấp hơn ngưỡng 35%.",
 			window: "Khung giờ 05:30-07:00, khoảng 20 phút (lịch cố định).",
 			soil: 30,
 			rain12: 0,
 			per_node: [
 				{
 					node: "1",
-					line: "H7",
+					line: "H1",
 					stage: "Nở hoa",
 					action: "Theo dõi",
-					detail: "Node 1 (hàng H7, nở hoa): đất 55%, nằm trong ngưỡng 35–55%.",
+					detail: "Node 1 (hàng H1, nở hoa): đất 55%, nằm trong ngưỡng 35–55%.",
 					level: "ok",
 					soil: 55
 				},
 				{
 					node: "2",
-					line: "H5",
+					line: "H3",
 					stage: "Ra nụ",
 					action: "Tưới",
-					detail: "Node 2 (hàng H5, ra nụ): đất 30% thấp hơn ngưỡng 35%.",
+					detail: "Node 2 (hàng H3, ra nụ): đất 30% thấp hơn ngưỡng 35%.",
 					level: "warn",
 					soil: 30
 				},
 				{
 					node: "3",
-					line: "H3",
+					line: "H5",
 					stage: "Cây non (chưa cho trái)",
 					action: "Theo dõi",
-					detail: "Node 3 (hàng H3, cây non): đất 58%, đủ ẩm.",
+					detail: "Node 3 (hàng H5, cây non): đất 58%, đủ ẩm.",
 					level: "ok",
 					soil: 58
 				}
@@ -13177,13 +13175,20 @@ function createDemoStatus() {
 					s15: 30,
 					s30: 42.5,
 					age: 180
+				},
+				"3": {
+					s15: 58,
+					s30: 54,
+					age: 150
 				}
 			},
 			air: {
 				at: 31.5,
 				ah: 68
 			},
-			rain24: 0
+			rain24: 0,
+			rain6: 0,
+			rain20: 0
 		},
 		forecast: Array.from({ length: 6 }, (_, idx) => {
 			const d = new Date(now);
@@ -13195,37 +13200,43 @@ function createDemoStatus() {
 						code: 3,
 						max: 32.1,
 						min: 24,
-						rain: .5
+						rain: 6.5,
+						gust_max: 24
 					},
 					{
-						code: 61,
+						code: 95,
 						max: 31.1,
 						min: 23.8,
-						rain: 14.5
+						rain: 14.5,
+						gust_max: 42
 					},
 					{
 						code: 80,
 						max: 30.6,
 						min: 23.5,
-						rain: 8.4
+						rain: 8.4,
+						gust_max: 31
 					},
 					{
 						code: 1,
 						max: 33.8,
 						min: 24,
-						rain: 0
+						rain: 0,
+						gust_max: 18
 					},
 					{
 						code: 0,
 						max: 34.5,
 						min: 24.6,
-						rain: 0
+						rain: 0,
+						gust_max: 15
 					},
 					{
 						code: 2,
 						max: 32.4,
 						min: 23.9,
-						rain: 2.1
+						rain: 2.1,
+						gust_max: 22
 					}
 				][idx]
 			};
@@ -13357,35 +13368,50 @@ function createDemoHistory() {
 	const nowSec = Math.floor(Date.now() / 1e3);
 	const points1 = [];
 	const points2 = [];
+	const points3 = [];
 	for (let i = 48; i >= 0; i--) {
 		const t = nowSec - i * 1800;
 		const progress = (48 - i) / 48;
 		const diurnal = Math.sin(progress * Math.PI * 1.4) * 3;
 		const v1 = Math.max(25, Math.min(80, 62 - progress * 7 - diurnal));
 		const v2 = Math.max(25, Math.min(80, 39 - progress * 9 - diurnal * .7));
+		const v3 = Math.max(25, Math.min(80, 61 - progress * 3.5 - diurnal * .5));
 		points1.push([t, Number(v1.toFixed(1))]);
 		points2.push([t, Number(v2.toFixed(1))]);
+		points3.push([t, Number(v3.toFixed(1))]);
 	}
 	return {
 		"1": points1,
-		"2": points2
+		"2": points2,
+		"3": points3
 	};
 }
-var INITIAL_LOGS = [{
-	id: "log-1",
-	timestamp: Date.now() - 504e5,
-	zoneName: "Khu A · Node 1",
-	durationMinutes: 20,
-	estimatedLiters: 2400,
-	trigger: "Lịch cố định"
-}, {
-	id: "log-2",
-	timestamp: Date.now() - 522e5,
-	zoneName: "Khu B · Node 2",
-	durationMinutes: 20,
-	estimatedLiters: 2200,
-	trigger: "Lịch cố định"
-}];
+var INITIAL_LOGS = [
+	{
+		id: "log-1",
+		timestamp: Date.now() - 504e5,
+		zoneName: "H1 · Node 1",
+		durationMinutes: 20,
+		estimatedLiters: 2400,
+		trigger: "Lịch cố định"
+	},
+	{
+		id: "log-2",
+		timestamp: Date.now() - 522e5,
+		zoneName: "H3 · Node 2",
+		durationMinutes: 20,
+		estimatedLiters: 2400,
+		trigger: "Lịch cố định"
+	},
+	{
+		id: "log-3",
+		timestamp: Date.now() - 54e6,
+		zoneName: "H5 · Node 3",
+		durationMinutes: 15,
+		estimatedLiters: 1800,
+		trigger: "Lịch cố định"
+	}
+];
 // src/services/piClient.ts
 var DEFAULT_GIST_RAW_URL = "https://gist.githubusercontent.com/jwick11121/f78c3a9372300b4b536d09043623888a/raw/tunnel.json";
 var STORAGE_KEYS = {
@@ -13514,6 +13540,29 @@ function parseLevel(val) {
 	const s = String(val || "info");
 	return s === "ok" || s === "warn" || s === "info" ? s : "info";
 }
+function adaptWeatherAlerts(raw) {
+	let list = [];
+	if (Array.isArray(raw)) list = raw;
+	else if (raw && typeof raw === "object" && Array.isArray(raw.alert)) list = raw.alert;
+	return list.filter((item) => Boolean(item && typeof item === "object")).map((item, idx) => {
+		const event = String(item.event ?? item.title ?? "Cảnh báo thời tiết").trim();
+		const headline = String(item.headline ?? item.msgtype ?? event).trim();
+		const effective = typeof item.effective === "string" ? item.effective : void 0;
+		return {
+			id: typeof item.id === "string" && item.id ? item.id : `${event}-${effective || idx}`,
+			event,
+			headline,
+			severity: String(item.severity ?? item.level ?? ""),
+			urgency: typeof item.urgency === "string" ? item.urgency : void 0,
+			areas: typeof item.areas === "string" ? item.areas : void 0,
+			effective,
+			expires: typeof item.expires === "string" ? item.expires : void 0,
+			desc: typeof item.desc === "string" ? item.desc : void 0,
+			instruction: typeof item.instruction === "string" ? item.instruction : void 0,
+			source: typeof item.source === "string" ? item.source : "WeatherAPI.com"
+		};
+	});
+}
 function adaptPiStatus(raw) {
 	const data = raw && typeof raw === "object" ? raw : {};
 	const rawAdvice = data.advice && typeof data.advice === "object" ? data.advice : {};
@@ -13541,15 +13590,24 @@ function adaptPiStatus(raw) {
 		action: String(item.action ?? ""),
 		detail: String(item.detail ?? ""),
 		level: parseLevel(item.level),
-		soil: typeof item.soil === "number" ? item.soil : null
+		soil: typeof item.soil === "number" ? item.soil : null,
+		rain6: typeof item.rain6 === "number" ? item.rain6 : null,
+		rain20: typeof item.rain20 === "number" ? item.rain20 : null
 	})) : [];
-	const forecast = Array.isArray(data.forecast) ? data.forecast.filter((f) => Boolean(f && typeof f === "object")).map((f) => ({
-		d: typeof f.d === "string" ? f.d : "",
-		code: typeof f.code === "number" ? f.code : 0,
-		max: typeof f.max === "number" ? f.max : 0,
-		min: typeof f.min === "number" ? f.min : 0,
-		rain: typeof f.rain === "number" ? f.rain : 0
-	})) : [];
+	const forecast = Array.isArray(data.forecast) ? data.forecast.filter((f) => Boolean(f && typeof f === "object")).map((f) => {
+		const rawGust = f.gust_max ?? f.gust ?? f.wind_gust_max ?? f.wind_gusts_10m_max;
+		return {
+			d: typeof f.d === "string" ? f.d : "",
+			code: typeof f.code === "number" ? f.code : 0,
+			max: typeof f.max === "number" ? f.max : 0,
+			min: typeof f.min === "number" ? f.min : 0,
+			rain: typeof f.rain === "number" ? f.rain : 0,
+			gust_max: typeof rawGust === "number" ? rawGust : null
+		};
+	}) : [];
+	const weatherAlerts = adaptWeatherAlerts(data.weather_alerts ?? data.alerts);
+	const rawWind = rawAir.wind ?? rawAir.w;
+	const rawGust = rawAir.gust ?? rawAir.g ?? rawAir.wind_gust;
 	return {
 		advice: {
 			level: parseLevel(rawAdvice.level),
@@ -13558,6 +13616,8 @@ function adaptPiStatus(raw) {
 			window: typeof rawAdvice.window === "string" ? rawAdvice.window : void 0,
 			soil: typeof rawAdvice.soil === "number" ? rawAdvice.soil : null,
 			rain12: typeof rawAdvice.rain12 === "number" ? rawAdvice.rain12 : null,
+			rain6: typeof rawAdvice.rain6 === "number" ? rawAdvice.rain6 : null,
+			rain20: typeof rawAdvice.rain20 === "number" ? rawAdvice.rain20 : null,
 			per_node: perNode.length > 0 ? perNode : void 0
 		},
 		stage: {
@@ -13572,11 +13632,16 @@ function adaptPiStatus(raw) {
 			nodes,
 			air: {
 				at: typeof rawAir.at === "number" ? rawAir.at : null,
-				ah: typeof rawAir.ah === "number" ? rawAir.ah : null
+				ah: typeof rawAir.ah === "number" ? rawAir.ah : null,
+				wind: typeof rawWind === "number" ? rawWind : null,
+				gust: typeof rawGust === "number" ? rawGust : null
 			},
-			rain24: typeof rawLatest.rain24 === "number" ? rawLatest.rain24 : 0
+			rain24: typeof rawLatest.rain24 === "number" ? rawLatest.rain24 : 0,
+			rain6: typeof rawLatest.rain6 === "number" ? rawLatest.rain6 : null,
+			rain20: typeof rawLatest.rain20 === "number" ? rawLatest.rain20 : null
 		},
-		forecast
+		forecast,
+		weather_alerts: weatherAlerts.length > 0 ? weatherAlerts : void 0
 	};
 }
 function adaptCropLineState(raw, fallbackLine = "ALL") {
@@ -13802,8 +13867,44 @@ async function mutatePiEndpoint(baseUrl, method, endpoint, adminKey, readKey, bo
 		signal: AbortSignal.timeout(9500)
 	}));
 }
+var cachedProxyWeather = null;
+async function fetchProxyWeatherEnrichment() {
+	if (Capacitor.isNativePlatform() || false) return null;
+	if (cachedProxyWeather && Date.now() - cachedProxyWeather.at < 6e5) return cachedProxyWeather.data;
+	try {
+		const res = await fetch("/api/weather-alerts", {
+			cache: "no-store",
+			signal: AbortSignal.timeout(4e3)
+		});
+		if (!res.ok) return null;
+		const data = await res.json();
+		cachedProxyWeather = {
+			at: Date.now(),
+			data: data.configured ? data : null
+		};
+		return cachedProxyWeather.data;
+	} catch {
+		return null;
+	}
+}
 async function fetchOrchardStatus(baseUrl, readKey) {
-	return adaptPiStatus(await fetchPiGet(baseUrl, "/api/status", readKey));
+	const adapted = adaptPiStatus(await fetchPiGet(baseUrl, "/api/status", readKey));
+	if (!adapted.weather_alerts?.length) {
+		const extra = await fetchProxyWeatherEnrichment();
+		if (extra) {
+			const extraAlerts = adaptWeatherAlerts(extra.alerts);
+			if (extraAlerts.length > 0) adapted.weather_alerts = extraAlerts;
+			if (adapted.latest.air.gust == null && typeof extra.current_gust_kmh === "number") adapted.latest.air.gust = extra.current_gust_kmh;
+			if (Array.isArray(extra.forecast_gusts) && extra.forecast_gusts.length > 0) {
+				const byDate = new Map(extra.forecast_gusts.map((g) => [g.d, g.gust_max]));
+				adapted.forecast = adapted.forecast.map((day) => ({
+					...day,
+					gust_max: day.gust_max ?? byDate.get(day.d) ?? null
+				}));
+			}
+		}
+	}
+	return adapted;
 }
 async function fetchOrchardCrop(baseUrl, readKey) {
 	return adaptPiCrop(await fetchPiGet(baseUrl, "/api/crop", readKey));
@@ -13904,6 +14005,7 @@ var VARIETIES = [
 	"Monthong",
 	"Khác"
 ];
+var YOUNG_STAGE_IDX = -1;
 function getTodayIso() {
 	const now = /* @__PURE__ */ new Date();
 	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -13926,23 +14028,36 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 	const [eventStage, setEventStage] = (0, import_react.useState)(1);
 	const [eventDate, setEventDate] = (0, import_react.useState)(todayIso);
 	const [eventNote, setEventNote] = (0, import_react.useState)("");
+	const [editingEvent, setEditingEvent] = (0, import_react.useState)(null);
+	const [localSheetOverride, setLocalSheetOverride] = (0, import_react.useState)(null);
 	const [confirmDeleteId, setConfirmDeleteId] = (0, import_react.useState)(null);
 	const [submitting, setSubmitting] = (0, import_react.useState)(false);
 	const [formError, setFormError] = (0, import_react.useState)(null);
+	const prevSheetRef = (0, import_react.useRef)(null);
+	const effectiveSheet = localSheetOverride ?? activeSheet;
 	(0, import_react.useEffect)(() => {
-		if (!activeSheet) return;
+		if (!activeSheet) {
+			prevSheetRef.current = null;
+			setLocalSheetOverride(null);
+			setEditingEvent(null);
+			return;
+		}
+		if (prevSheetRef.current === activeSheet) return;
+		prevSheetRef.current = activeSheet;
+		setLocalSheetOverride(null);
+		setEditingEvent(null);
 		setFormError(null);
 		setConfirmDeleteId(null);
 		const validInitial = initialLines.filter((l) => ALL_LINES.includes(l));
 		if (initialLines.includes("ALL")) {
 			setAllOrchard(true);
-			setSelectedLines(["H5"]);
+			setSelectedLines(["H1"]);
 		} else if (validInitial.length > 0) {
 			setAllOrchard(false);
 			setSelectedLines(validInitial);
 		} else {
 			setAllOrchard(false);
-			setSelectedLines(["H5"]);
+			setSelectedLines(["H1"]);
 		}
 		if (activeSheet === "age") {
 			const targetKey = validInitial[0];
@@ -13957,8 +14072,8 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 		if (activeSheet === "event") {
 			const targetKey = validInitial[0];
 			const existing = targetKey ? crop?.lines[targetKey] : crop?.default;
-			setEventStage(existing?.idx != null ? existing.idx : 0);
-			setEventDate(getTodayIso());
+			setEventStage(existing?.young ? YOUNG_STAGE_IDX : existing?.idx ?? 0);
+			setEventDate(existing?.anchor?.date || getTodayIso());
 			setEventNote("");
 		}
 	}, [
@@ -13971,7 +14086,7 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 		for (const s of stages) map.set(s.idx, s.name);
 		return map;
 	}, [stages]);
-	if (!activeSheet) return null;
+	if (!effectiveSheet) return null;
 	const toggleLine = (line) => {
 		setAllOrchard(false);
 		setSelectedLines((prev) => prev.includes(line) ? prev.filter((item) => item !== line) : [...prev, line]);
@@ -14028,9 +14143,11 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 						},
 						variety,
 						young: isYoung,
-						source: isYoung ? "age" : cur.source,
-						name: isYoung ? "Cây non (chưa cho trái)" : cur.name,
-						idx: isYoung ? null : cur.idx ?? 0
+						source: isYoung && cur.source !== "confirmed" ? "age" : cur.source,
+						name: isYoung && cur.source !== "confirmed" ? "Cây non (chưa cho trái)" : cur.name,
+						idx: isYoung && cur.source !== "confirmed" ? null : cur.idx ?? 0,
+						low: isYoung && cur.source !== "confirmed" ? 50 : cur.low,
+						high: isYoung && cur.source !== "confirmed" ? 70 : cur.high
 					};
 				}
 				return {
@@ -14052,6 +14169,17 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 			setSubmitting(false);
 		}
 	};
+	const handleStartEditEvent = (ev) => {
+		setFormError(null);
+		setConfirmDeleteId(null);
+		setEditingEvent(ev);
+		setAllOrchard(false);
+		setSelectedLines(ev.line === "ALL" ? ALL_LINES : [ev.line]);
+		setEventStage(ev.stage);
+		setEventDate(ev.date || todayIso);
+		setEventNote(ev.note || "");
+		setLocalSheetOverride("event");
+	};
 	const handleSaveEvent = async (e) => {
 		e.preventDefault();
 		setFormError(null);
@@ -14067,20 +14195,41 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 			setFormError("Ngày bắt đầu không được nằm trong tương lai.");
 			return;
 		}
-		const payload = {
-			lines: selectedLines,
-			stage: eventStage,
-			date: eventDate,
-			note: eventNote.trim()
-		};
 		if (isDemo && onDemoUpdate) {
 			onDemoUpdate((prev) => {
+				const nextLines = { ...prev.lines };
+				let newEvents = editingEvent ? prev.events.filter((ev) => ev.id !== editingEvent.id) : [...prev.events];
+				if (eventStage === YOUNG_STAGE_IDX) {
+					newEvents = newEvents.filter((ev) => !selectedLines.includes(ev.line));
+					for (const line of selectedLines) {
+						const cur = nextLines[line];
+						if (cur) nextLines[line] = {
+							...cur,
+							source: "age",
+							young: true,
+							idx: null,
+							name: "Cây non (chưa cho trái)",
+							low: 50,
+							high: 70,
+							day: null,
+							in_stage: null,
+							next_in: null,
+							next_name: null,
+							anchor: null,
+							needs_confirm: false
+						};
+					}
+					return {
+						...prev,
+						lines: nextLines,
+						events: newEvents
+					};
+				}
 				const stDef = stages.find((s) => s.idx === eventStage) ?? stages[0];
 				const nextSt = stages.find((s) => s.idx === eventStage + 1) ?? null;
-				const nextLines = { ...prev.lines };
-				const newEvents = [...prev.events];
-				let nextId = Math.max(10, ...prev.events.map((ev) => ev.id + 1));
+				let nextId = Math.max(10, ...newEvents.map((ev) => ev.id + 1));
 				for (const line of selectedLines) {
+					newEvents = newEvents.filter((ev) => !(ev.line === line && ev.date >= eventDate));
 					const cur = nextLines[line];
 					if (cur) nextLines[line] = {
 						...cur,
@@ -14116,12 +14265,41 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 					events: newEvents
 				};
 			});
+			setEditingEvent(null);
+			setLocalSheetOverride(null);
 			onClose();
 			return;
 		}
 		setSubmitting(true);
 		try {
-			await createCropEvent(baseUrl, payload, adminKey, readKey);
+			const existingEvents = crop?.events ?? [];
+			if (eventStage === YOUNG_STAGE_IDX) {
+				const toDelete = existingEvents.filter((ev) => selectedLines.includes(ev.line));
+				for (const ev of toDelete) await deleteCropEvent(baseUrl, ev.id, adminKey, readKey);
+				const youngLimit = crop?.young_years ?? 3;
+				const needAgeUpdate = selectedLines.filter((ln) => {
+					const st = crop?.lines[ln];
+					return !st?.age || st.age.years >= youngLimit;
+				});
+				if (needAgeUpdate.length > 0) await saveCropConfig(baseUrl, {
+					lines: needAgeUpdate,
+					age_years: 1,
+					age_months: 0
+				}, adminKey, readKey);
+			} else {
+				const idsToRemove = /* @__PURE__ */ new Set();
+				if (editingEvent) idsToRemove.add(editingEvent.id);
+				for (const ev of existingEvents) if (selectedLines.includes(ev.line) && ev.date >= eventDate) idsToRemove.add(ev.id);
+				for (const evId of idsToRemove) await deleteCropEvent(baseUrl, evId, adminKey, readKey);
+				await createCropEvent(baseUrl, {
+					lines: selectedLines,
+					stage: eventStage,
+					date: eventDate,
+					note: eventNote.trim()
+				}, adminKey, readKey);
+			}
+			setEditingEvent(null);
+			setLocalSheetOverride(null);
 			await onMutated();
 			onClose();
 		} catch (err) {
@@ -14151,7 +14329,7 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 			setSubmitting(false);
 		}
 	};
-	const sheetTitle = activeSheet === "age" ? "Nhập tuổi cây" : activeSheet === "event" ? "Ghi mốc giai đoạn" : "Lịch sử mốc giai đoạn";
+	const sheetTitle = effectiveSheet === "age" ? "Nhập tuổi cây" : effectiveSheet === "event" ? editingEvent ? "Sửa mốc giai đoạn" : "Ghi mốc giai đoạn" : "Lịch sử mốc giai đoạn";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4",
 		role: "dialog",
@@ -14165,7 +14343,7 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 					className: "px-5 py-4 border-b border-[#ECEFE8] dark:border-[#233027] flex items-center justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(activeSheet === "age" ? Sprout : activeSheet === "event" ? Calendar : History, { className: "w-5 h-5 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(effectiveSheet === "age" ? Sprout : effectiveSheet === "event" ? Calendar : History, { className: "w-5 h-5 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 							className: "text-base font-bold text-[#18241C] dark:text-[#E9EFEA]",
 							children: sheetTitle
 						})]
@@ -14195,7 +14373,7 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 								children: "Nhập khóa"
 							})]
 						}),
-						activeSheet === "age" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						effectiveSheet === "age" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 							id: "crop-age-form",
 							onSubmit: handleSaveAge,
 							className: "space-y-4",
@@ -14302,7 +14480,7 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 								})
 							]
 						}),
-						activeSheet === "event" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						effectiveSheet === "event" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 							id: "crop-event-form",
 							onSubmit: handleSaveEvent,
 							className: "space-y-4",
@@ -14329,12 +14507,15 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 									className: "block space-y-1.5 text-xs",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-semibold text-[#5A685E] dark:text-[#8FA195]",
-										children: "Giai đoạn đã bắt đầu"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+										children: "Giai đoạn"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
 										value: eventStage,
 										onChange: (e) => setEventStage(Number(e.target.value)),
 										className: "w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm text-[#18241C] dark:text-[#E9EFEA]",
-										children: stages.map((st) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+											value: YOUNG_STAGE_IDX,
+											children: "Cây non (chưa cho trái) (50–70%)"
+										}), stages.map((st) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
 											value: st.idx,
 											children: [
 												st.idx + 1,
@@ -14342,10 +14523,10 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 												st.name,
 												st.low != null && st.high != null ? ` (${st.low}–${st.high}%)` : " (Không tưới)"
 											]
-										}, st.idx))
+										}, st.idx))]
 									})]
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								eventStage !== YOUNG_STAGE_IDX && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
 									className: "block space-y-1.5 text-xs",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-semibold text-[#5A685E] dark:text-[#8FA195]",
@@ -14357,8 +14538,7 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 										onChange: (e) => setEventDate(e.target.value),
 										className: "w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
 									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
 									className: "block space-y-1.5 text-xs",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-semibold text-[#5A685E] dark:text-[#8FA195]",
@@ -14371,10 +14551,10 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 										placeholder: "VD: Mắt cua sáng đều 80% cây",
 										className: "w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm text-[#18241C] dark:text-[#E9EFEA]"
 									})]
-								})
+								})] })
 							]
 						}),
-						activeSheet === "history" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						effectiveSheet === "history" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "space-y-3",
 							children: !crop?.events?.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "py-6 text-center text-sm text-[#5A685E] dark:text-[#8FA195]",
@@ -14421,12 +14601,21 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 												className: "min-h-[36px] px-2.5 rounded-lg border border-[#DCE2D6] dark:border-[#26352B] text-xs text-[#5A685E] dark:text-[#8FA195]",
 												children: "Hủy"
 											})]
-										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: () => setConfirmDeleteId(ev.id),
-											"aria-label": `Xóa mốc hàng ${ev.line}`,
-											className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#B4531F] dark:text-[#EB8B56] hover:bg-[#FDF3ED] dark:hover:bg-[#2A1D16]",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-1 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => handleStartEditEvent(ev),
+												"aria-label": `Sửa mốc hàng ${ev.line}`,
+												className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#235337] dark:text-[#68B684] hover:bg-[#EEF5F0] dark:hover:bg-[#17281E]",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-4 h-4" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => setConfirmDeleteId(ev.id),
+												"aria-label": `Xóa mốc hàng ${ev.line}`,
+												className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#B4531F] dark:text-[#EB8B56] hover:bg-[#FDF3ED] dark:hover:bg-[#2A1D16]",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+											})]
 										})]
 									})
 								}, ev.id))
@@ -14437,7 +14626,7 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "px-5 py-4 border-t border-[#ECEFE8] dark:border-[#233027] bg-[#F8FAF6] dark:bg-[#141D17] flex items-center gap-2.5",
 					children: [
-						activeSheet === "age" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						effectiveSheet === "age" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onClose,
 							className: "min-h-[46px] px-5 rounded-xl border border-[#DCE2D6] dark:border-[#26352B] text-sm font-semibold text-[#5A685E] dark:text-[#8FA195]",
@@ -14449,19 +14638,24 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 							className: "flex-1 min-h-[46px] rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-sm font-semibold disabled:opacity-60",
 							children: submitting ? "Đang lưu…" : "Lưu tuổi cây"
 						})] }),
-						activeSheet === "event" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						effectiveSheet === "event" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							onClick: onClose,
+							onClick: () => {
+								if (editingEvent) {
+									setEditingEvent(null);
+									setLocalSheetOverride("history");
+								} else onClose();
+							},
 							className: "min-h-[46px] px-5 rounded-xl border border-[#DCE2D6] dark:border-[#26352B] text-sm font-semibold text-[#5A685E] dark:text-[#8FA195]",
-							children: "Đóng"
+							children: editingEvent ? "Quay lại" : "Đóng"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "submit",
 							form: "crop-event-form",
 							disabled: submitting,
 							className: "flex-1 min-h-[46px] rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-sm font-semibold disabled:opacity-60",
-							children: submitting ? "Đang ghi…" : "Ghi mốc giai đoạn"
+							children: submitting ? "Đang lưu…" : editingEvent ? "Cập nhật mốc" : "Ghi mốc giai đoạn"
 						})] }),
-						activeSheet === "history" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						effectiveSheet === "history" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onClose,
 							className: "w-full min-h-[46px] rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-sm font-semibold",
@@ -14474,14 +14668,57 @@ var CropModals = ({ activeSheet, initialLines, crop, baseUrl, readKey, adminKey,
 	});
 };
 // src/components/LogsTab.tsx
+var ZONE_LINES = [
+	{
+		key: "H1",
+		value: "H1 · Node 1",
+		label: "Hàng H1 (Node 1)"
+	},
+	{
+		key: "H2",
+		value: "H2",
+		label: "Hàng H2"
+	},
+	{
+		key: "H3",
+		value: "H3 · Node 2",
+		label: "Hàng H3 (Node 2)"
+	},
+	{
+		key: "H4",
+		value: "H4",
+		label: "Hàng H4"
+	},
+	{
+		key: "H5",
+		value: "H5 · Node 3",
+		label: "Hàng H5 (Node 3)"
+	},
+	{
+		key: "H6",
+		value: "H6",
+		label: "Hàng H6"
+	},
+	{
+		key: "H7",
+		value: "H7",
+		label: "Hàng H7"
+	},
+	{
+		key: "H8",
+		value: "H8",
+		label: "Hàng H8"
+	}
+];
 var LogsTab = ({ logs, onAddManualLog }) => {
 	const [filterZone, setFilterZone] = (0, import_react.useState)("all");
 	const [showAddForm, setShowAddForm] = (0, import_react.useState)(false);
-	const [newZone, setNewZone] = (0, import_react.useState)("Khu A · Vườn Ri6 (Node 1)");
+	const [newZone, setNewZone] = (0, import_react.useState)(ZONE_LINES[0].value);
 	const [newMinutes, setNewMinutes] = (0, import_react.useState)(20);
 	const filtered = (0, import_react.useMemo)(() => {
 		if (filterZone === "all") return logs;
-		return logs.filter((item) => item.zoneName.includes(filterZone));
+		const pattern = new RegExp(`\\b${filterZone}\\b`, "i");
+		return logs.filter((item) => pattern.test(item.zoneName));
 	}, [logs, filterZone]);
 	const totalMinutes = filtered.reduce((acc, l) => acc + l.durationMinutes, 0);
 	const totalLiters = filtered.reduce((acc, l) => acc + l.estimatedLiters, 0);
@@ -14489,7 +14726,7 @@ var LogsTab = ({ logs, onAddManualLog }) => {
 		const rows = filtered.map((l) => {
 			return `"${new Date(l.timestamp).toLocaleString("vi-VN")}","${l.zoneName}",${l.durationMinutes},${l.estimatedLiters},"${l.trigger}"`;
 		}).join("\n");
-		const blob = new Blob(["﻿Thoi gian,Khu vuc,Thoi luong (phut),Luong nuoc uoc tinh (lit),Nguon lenh\n" + rows], { type: "text/csv;charset=utf-8;" });
+		const blob = new Blob(["﻿Thoi gian,Hang,Thoi luong (phut),Luong nuoc uoc tinh (lit),Nguon lenh\n" + rows], { type: "text/csv;charset=utf-8;" });
 		const url = URL.createObjectURL(blob);
 		const a = document.createElement("a");
 		a.href = url;
@@ -14499,11 +14736,10 @@ var LogsTab = ({ logs, onAddManualLog }) => {
 	};
 	const handleSaveManual = (e) => {
 		e.preventDefault();
-		const rate = newZone.includes("Khu A") ? 120 : 110;
 		onAddManualLog({
 			zoneName: newZone,
 			durationMinutes: newMinutes,
-			estimatedLiters: newMinutes * rate,
+			estimatedLiters: newMinutes * 120,
 			trigger: "Thủ công"
 		});
 		setShowAddForm(false);
@@ -14555,18 +14791,15 @@ var LogsTab = ({ logs, onAddManualLog }) => {
 						className: "space-y-1 text-xs",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "text-[#5A685E] dark:text-[#8FA195] font-medium",
-							children: "Khu vực vườn"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+							children: "Hàng cây"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 							value: newZone,
 							onChange: (e) => setNewZone(e.target.value),
 							className: "w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm text-[#18241C] dark:text-[#E9EFEA]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: "Khu A · Vườn Ri6 (Node 1)",
-								children: "Khu A · Vườn Ri6 (Node 1)"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: "Khu B · Vườn Monthong (Node 2)",
-								children: "Khu B · Vườn Monthong (Node 2)"
-							})]
+							children: ZONE_LINES.map((z) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: z.value,
+								children: z.label
+							}, z.key))
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
@@ -14599,16 +14832,12 @@ var LogsTab = ({ logs, onAddManualLog }) => {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "inline-flex items-center gap-1 p-1 rounded-xl bg-[#E4E8DF] dark:bg-[#1D2820]",
-				children: [
-					"all",
-					"Khu A",
-					"Khu B"
-				].map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				className: "flex items-center gap-1 p-1 rounded-xl bg-[#E4E8DF] dark:bg-[#1D2820] overflow-x-auto max-w-full",
+				children: ["all", ...ZONE_LINES.map((z) => z.key)].map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => setFilterZone(key),
-					className: `min-h-[36px] px-4 rounded-lg text-xs font-semibold transition whitespace-nowrap ${filterZone === key ? "bg-white dark:bg-[#2A392E] text-[#18241C] dark:text-[#E9EFEA] shadow-xs" : "text-[#5A685E] dark:text-[#8FA195] hover:text-[#18241C] dark:hover:text-[#E9EFEA]"}`,
-					children: key === "all" ? "Tất cả khu vực" : key
+					className: `min-h-[36px] px-3.5 rounded-lg text-xs font-semibold transition whitespace-nowrap shrink-0 ${filterZone === key ? "bg-white dark:bg-[#2A392E] text-[#18241C] dark:text-[#E9EFEA] shadow-xs" : "text-[#5A685E] dark:text-[#8FA195] hover:text-[#18241C] dark:hover:text-[#E9EFEA]"}`,
+					children: key === "all" ? "Tất cả" : key
 				}, key))
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
@@ -14709,6 +14938,11 @@ var CropStageCard = ({ crop, fallbackStage, fallbackStages, perNode = [], select
 			list.push(item.node);
 			map.set(item.line, list);
 		}
+		if (map.size === 0) {
+			map.set("H1", ["1"]);
+			map.set("H3", ["2"]);
+			map.set("H5", ["3"]);
+		}
 		return map;
 	}, [perNode]);
 	const activeLineState = (0, import_react.useMemo)(() => {
@@ -14778,7 +15012,7 @@ var CropStageCard = ({ crop, fallbackStage, fallbackStages, perNode = [], select
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => onOpenSheet("event", selectedLine === "ALL" ? ["H5"] : [selectedLine]),
+								onClick: () => onOpenSheet("event", selectedLine === "ALL" ? ["H1"] : [selectedLine]),
 								className: "inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-lg bg-[#F2F4EE] dark:bg-[#223027] text-[11px] font-semibold text-[#18241C] dark:text-[#E9EFEA] hover:bg-[#E4E9DF] dark:hover:bg-[#2B3D31] transition",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "w-3.5 h-3.5 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ghi mốc" })]
 							}),
@@ -14899,7 +15133,7 @@ var CropStageCard = ({ crop, fallbackStage, fallbackStages, perNode = [], select
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hãy xác nhận giai đoạn thực tế của hàng này" })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
-						onClick: () => onOpenSheet("event", selectedLine === "ALL" ? ["H5"] : [selectedLine]),
+						onClick: () => onOpenSheet("event", selectedLine === "ALL" ? ["H1"] : [selectedLine]),
 						className: "min-h-[34px] px-3 rounded-lg bg-[#B4531F] dark:bg-[#EB8B56] text-white dark:text-[#1D120C] text-xs font-semibold shrink-0",
 						children: "Ghi mốc"
 					})]
@@ -14951,7 +15185,7 @@ var CropStageCard = ({ crop, fallbackStage, fallbackStages, perNode = [], select
 	});
 };
 // src/components/SoilMoistureChart.tsx
-var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
+var SoilMoistureChart = ({ node1, node2, node3 = [], lowThreshold, highThreshold }) => {
 	const [hoverIdx, setHoverIdx] = (0, import_react.useState)(null);
 	const width = 600;
 	const height = 190;
@@ -14960,12 +15194,20 @@ var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
 	const plotW = 552;
 	const plotH = 152;
 	const { t0, t1, samples } = (0, import_react.useMemo)(() => {
-		const allTs = [...node1.map((p) => p[0]), ...node2.map((p) => p[0])];
+		const allTs = [
+			...node1.map((p) => p[0]),
+			...node2.map((p) => p[0]),
+			...node3.map((p) => p[0])
+		];
 		const maxT = allTs.length ? Math.max(...allTs) : Math.floor(Date.now() / 1e3);
 		return {
 			t0: maxT - 86400,
 			t1: maxT,
-			samples: (node1.length >= node2.length ? node1 : node2).map(([t]) => {
+			samples: ([
+				node1,
+				node2,
+				node3
+			].sort((a, b) => b.length - a.length)[0] || []).map(([t]) => {
 				const findNearest = (pts) => {
 					if (!pts.length) return null;
 					let best = pts[0];
@@ -14982,11 +15224,16 @@ var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
 				return {
 					t,
 					v1: findNearest(node1),
-					v2: findNearest(node2)
+					v2: findNearest(node2),
+					v3: findNearest(node3)
 				};
 			})
 		};
-	}, [node1, node2]);
+	}, [
+		node1,
+		node2,
+		node3
+	]);
 	const xOf = (t) => {
 		const ratio = Math.max(0, Math.min(1, (t - t0) / (t1 - t0 || 1)));
 		return padLeft + ratio * plotW;
@@ -14997,6 +15244,7 @@ var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
 	const buildPolyline = (pts) => pts.filter(([t]) => t >= t0 && t <= t1).map(([t, v]) => `${xOf(t).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
 	const poly1 = buildPolyline(node1);
 	const poly2 = buildPolyline(node2);
+	const poly3 = buildPolyline(node3);
 	const handlePointerMove = (e) => {
 		if (!samples.length) return;
 		const rect = e.currentTarget.getBoundingClientRect();
@@ -15033,14 +15281,21 @@ var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A685E] dark:text-[#8FA195]",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-0.5 bg-[#235337] dark:bg-[#68B684] inline-block" }), "Node 1 (15 cm)"]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-0.5 bg-[#8A5A3B] dark:bg-[#C9906B] inline-block" }), "Node 2 (15 cm)"]
-				})]
+				className: "flex flex-wrap items-center gap-3.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-0.5 bg-[#235337] dark:bg-[#68B684] inline-block" }), "Node 1 · H1"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-0.5 bg-[#8A5A3B] dark:bg-[#C9906B] inline-block" }), "Node 2 · H3"]
+					}),
+					node3.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-0.5 bg-[#246380] dark:bg-[#65B4D4] inline-block" }), "Node 3 · H5"]
+					})
+				]
 			}), activeSample ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "font-mono-num text-[#18241C] dark:text-[#E9EFEA]",
 				children: [
@@ -15050,7 +15305,12 @@ var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
 					activeSample.v1 != null ? `${activeSample.v1.toFixed(1)}%` : "--",
 					" · ",
 					"N2: ",
-					activeSample.v2 != null ? `${activeSample.v2.toFixed(1)}%` : "--"
+					activeSample.v2 != null ? `${activeSample.v2.toFixed(1)}%` : "--",
+					node3.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						" · ",
+						"N3: ",
+						activeSample.v3 != null ? `${activeSample.v3.toFixed(1)}%` : "--"
+					] })
 				]
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lowThreshold != null && highThreshold != null ? `Vùng tối ưu: ${lowThreshold}–${highThreshold}%` : "Chạm hoặc rê chuột để xem chi tiết" })]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -15116,6 +15376,14 @@ var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
 						strokeLinejoin: "round",
 						points: poly2
 					}),
+					poly3 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+						fill: "none",
+						className: "stroke-[#246380] dark:stroke-[#65B4D4]",
+						strokeWidth: "2.5",
+						strokeLinecap: "round",
+						strokeLinejoin: "round",
+						points: poly3
+					}),
 					activeSample && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
 							x1: xOf(activeSample.t),
@@ -15138,9 +15406,16 @@ var SoilMoistureChart = ({ node1, node2, lowThreshold, highThreshold }) => {
 							r: "4",
 							className: "fill-[#8A5A3B] dark:fill-[#C9906B] stroke-white dark:stroke-[#18221B]",
 							strokeWidth: "2"
+						}),
+						activeSample.v3 != null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: xOf(activeSample.t),
+							cy: yOf(activeSample.v3),
+							r: "4",
+							className: "fill-[#246380] dark:fill-[#65B4D4] stroke-white dark:stroke-[#18221B]",
+							strokeWidth: "2"
 						})
 					] }),
-					!poly1 && !poly2 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					!poly1 && !poly2 && !poly3 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
 						x: width / 2,
 						y: height / 2,
 						textAnchor: "middle",
@@ -15191,7 +15466,7 @@ function getWeatherInfo(code) {
 	};
 }
 // src/components/OverviewTab.tsx
-var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSource, lastUpdated, alertBanners, stageCardRef, onSelectLine, onOpenCropSheet, onDismissBanner, onBannerAction, onRefresh, onGoToServer }) => {
+var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSource, lastUpdated, alertBanners, stageCardRef, forecastSectionRef, onSelectLine, onOpenCropSheet, onDismissBanner, onBannerAction, onRefresh, onGoToServer }) => {
 	if (!status && loading) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-4",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-44 rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 animate-pulse" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -15320,30 +15595,34 @@ var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSo
 			}),
 			alertBanners.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "space-y-2",
-				children: alertBanners.map((banner) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-xl border border-[#E2C856]/60 dark:border-[#C2A227]/40 bg-[#FBF8EA] dark:bg-[#262316] px-4 py-3 flex items-center justify-between gap-3 text-xs",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => onBannerAction(banner),
-						className: "flex items-start gap-2.5 text-left flex-1 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 text-[#B4531F] dark:text-[#EB8B56] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-semibold text-[#18241C] dark:text-[#E9EFEA]",
-								children: banner.title
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-[#5A685E] dark:text-[#C8C3AF] break-words",
-								children: banner.body
+				children: alertBanners.map((banner) => {
+					const isRainBanner = banner.kind === "rain" || banner.kind === "forecast_rain" || banner.kind === "prolonged_rain";
+					const cardColors = banner.kind === "storm" || banner.kind === "wind_gust" ? "border-[#E6A39B]/70 dark:border-[#7B332C]/60 bg-[#FDF1F0] dark:bg-[#2A1716]" : isRainBanner ? "border-[#86C5DC]/60 dark:border-[#3A728A]/60 bg-[#EDF6FA] dark:bg-[#14232B]" : "border-[#E2C856]/60 dark:border-[#C2A227]/40 bg-[#FBF8EA] dark:bg-[#262316]";
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: `rounded-xl border px-4 py-3 flex items-center justify-between gap-3 text-xs ${cardColors}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onBannerAction(banner),
+							className: "flex items-start gap-2.5 text-left flex-1 min-w-0",
+							children: [banner.kind === "storm" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "w-4 h-4 text-[#B83227] dark:text-[#F07D73] shrink-0 mt-0.5" }) : banner.kind === "wind_gust" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wind, { className: "w-4 h-4 text-[#B4531F] dark:text-[#EB8B56] shrink-0 mt-0.5" }) : isRainBanner ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudRain, { className: "w-4 h-4 text-[#246380] dark:text-[#65B4D4] shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 text-[#B4531F] dark:text-[#EB8B56] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "font-semibold text-[#18241C] dark:text-[#E9EFEA]",
+									children: banner.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[#5A685E] dark:text-[#C8C3AF] break-words",
+									children: banner.body
+								})]
 							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => onDismissBanner(banner.id),
+							"aria-label": "Đóng thông báo",
+							className: "min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-[#5A685E] dark:text-[#8FA195] hover:bg-black/5 dark:hover:bg-white/5 shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => onDismissBanner(banner.id),
-						"aria-label": "Đóng thông báo",
-						className: "min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-[#5A685E] dark:text-[#8FA195] hover:bg-black/5 dark:hover:bg-white/5 shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
-					})]
-				}, banner.id))
+					}, banner.id);
+				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch",
@@ -15406,7 +15685,7 @@ var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSo
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "grid grid-cols-1 md:grid-cols-2 gap-3",
-					children: advice.per_node.map((item) => {
+					children: [...advice.per_node].sort((a, b) => Number(a.node) - Number(b.node)).map((item) => {
 						const isSelected = selectedLine === item.line;
 						const badgeTone = item.level === "warn" ? "bg-[#FDF3ED] dark:bg-[#2A1D16] text-[#B4531F] dark:text-[#EB8B56] border-[#F0CBB6] dark:border-[#593422]" : item.level === "ok" ? "bg-[#EEF5F0] dark:bg-[#17281E] text-[#235337] dark:text-[#68B684] border-[#C6DFCD] dark:border-[#2B4B37]" : "bg-[#EDF5F9] dark:bg-[#16252D] text-[#246380] dark:text-[#65B4D4] border-[#C4DFEC] dark:border-[#2A495A]";
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -15443,10 +15722,17 @@ var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSo
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4",
 				children: [
-					["1", "2"].map((nodeId) => {
+					Array.from(/* @__PURE__ */ new Set([
+						"1",
+						"2",
+						"3",
+						...Object.keys(latest.nodes)
+					])).sort((a, b) => Number(a) - Number(b)).map((nodeId) => {
 						const reading = latest.nodes[nodeId];
 						const isStale = reading ? reading.age > 3600 : false;
 						const staleHours = reading ? Math.max(1, Math.round(reading.age / 3600)) : 0;
+						const nodeAdvice = advice.per_node?.find((p) => String(p.node) === nodeId);
+						const areaLabel = nodeAdvice?.line ? `Hàng ${nodeAdvice.line}` : nodeId === "1" ? "Hàng H1" : nodeId === "2" ? "Hàng H3" : nodeId === "3" ? "Hàng H5" : `Node ${nodeId}`;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 							className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-4 sm:p-5 space-y-3.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -15456,7 +15742,7 @@ var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSo
 									children: ["Độ ẩm đất · Node ", nodeId]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-xs text-[#5A685E] dark:text-[#8FA195]",
-									children: nodeId === "1" ? "Khu A" : "Khu B"
+									children: areaLabel
 								})]
 							}), !reading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "py-5 text-sm text-[#B4531F] dark:text-[#EB8B56]",
@@ -15545,11 +15831,18 @@ var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSo
 						className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-4 sm:p-5 flex flex-col justify-between gap-3",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between",
+								className: "flex items-center justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 									className: "text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
 									children: "Lượng mưa đo được"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudRain, { className: "w-4 h-4 text-[#246380] dark:text-[#65B4D4]" })]
+								}), (latest.rain20 ?? advice.rain20 ?? 0) >= 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-[11px] font-semibold text-[#246380] dark:text-[#65B4D4]",
+									children: [
+										"Đang mưa (",
+										latest.rain20 ?? advice.rain20,
+										" mm/20p)"
+									]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudRain, { className: "w-4 h-4 text-[#246380] dark:text-[#65B4D4]" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "font-mono-num text-2xl sm:text-[26px] font-bold text-[#18241C] dark:text-[#E9EFEA]",
@@ -15561,9 +15854,17 @@ var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSo
 										children: "mm"
 									})
 								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-xs text-[#5A685E] dark:text-[#8FA195] mt-0.5",
-								children: "Tổng lượng mưa 24 giờ qua"
+								children: ["24 giờ qua", latest.rain6 != null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+									" · ",
+									"6 giờ qua:",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono-num font-semibold text-[#18241C] dark:text-[#E9EFEA]",
+										children: [latest.rain6, " mm"]
+									})
+								] })]
 							})] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "pt-2 border-t border-[#ECEFE8] dark:border-[#233027] text-xs text-[#5A685E] dark:text-[#8FA195]",
@@ -15590,187 +15891,119 @@ var OverviewTab = ({ status, crop, history, selectedLine, loading, error, dataSo
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SoilMoistureChart, {
 						node1: history?.["1"] || [],
 						node2: history?.["2"] || [],
+						node3: history?.["3"] || [],
 						lowThreshold: stage.low,
 						highThreshold: stage.high
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "lg:col-span-5 rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 flex flex-col justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between mb-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
-							children: "Dự báo thời tiết 6 ngày"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-xs text-[#5A685E] dark:text-[#8FA195]",
-							children: "Tại vườn"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2.5",
-						children: forecast.map((day) => {
-							const { Icon, label, tone } = getWeatherInfo(day.code);
-							const dateLabel = `${day.d.slice(8)}/${day.d.slice(5, 7)}`;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 py-2.5 text-center space-y-1",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-xs font-semibold text-[#5A685E] dark:text-[#8FA195] font-mono-num",
-										children: dateLabel
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "flex justify-center py-0.5",
-										title: label,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `w-6 h-6 ${tone}` })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "font-mono-num text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
-										children: [
-											Math.round(day.max),
-											"°",
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "font-normal text-[#5A685E] dark:text-[#8FA195]",
-												children: [
-													"/",
-													Math.round(day.min),
-													"°"
-												]
-											})
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "font-mono-num text-[11px] text-[#246380] dark:text-[#65B4D4]",
-										children: [day.rain, " mm"]
-									})
-								]
-							}, day.d);
+					ref: forecastSectionRef,
+					className: "lg:col-span-5 rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 flex flex-col justify-between gap-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
+								children: "Dự báo thời tiết 6 ngày"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs text-[#5A685E] dark:text-[#8FA195]",
+								children: "Tại vườn"
+							})]
+						}),
+						status.weather_alerts && status.weather_alerts.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-xl border border-[#E6A39B]/70 dark:border-[#7B332C]/60 bg-[#FDF1F0] dark:bg-[#2A1716] px-3 py-2.5 text-xs space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 font-semibold text-[#B83227] dark:text-[#F07D73]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [status.weather_alerts[0].event, status.weather_alerts[0].source ? ` (${status.weather_alerts[0].source})` : ""] })]
+							}), (status.weather_alerts[0].headline || status.weather_alerts[0].desc) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] text-[#5A685E] dark:text-[#D5C3B8] line-clamp-2",
+								children: status.weather_alerts[0].headline || status.weather_alerts[0].desc
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2.5",
+							children: forecast.map((day) => {
+								const { Icon, label, tone } = getWeatherInfo(day.code);
+								const dateLabel = `${day.d.slice(8)}/${day.d.slice(5, 7)}`;
+								const highGust = typeof day.gust_max === "number" && day.gust_max >= 35;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-xl bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 py-2.5 text-center space-y-1",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-xs font-semibold text-[#5A685E] dark:text-[#8FA195] font-mono-num",
+											children: dateLabel
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "flex justify-center py-0.5",
+											title: label,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `w-6 h-6 ${tone}` })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono-num text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
+											children: [
+												Math.round(day.max),
+												"°",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-normal text-[#5A685E] dark:text-[#8FA195]",
+													children: [
+														"/",
+														Math.round(day.min),
+														"°"
+													]
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono-num text-[11px] text-[#246380] dark:text-[#65B4D4]",
+											children: [day.rain, " mm"]
+										}),
+										typeof day.gust_max === "number" && day.gust_max > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: `font-mono-num text-[10px] ${highGust ? "font-semibold text-[#B4531F] dark:text-[#EB8B56]" : "text-[#5A685E] dark:text-[#8FA195]"}`,
+											children: [
+												"Giật ",
+												Math.round(day.gust_max),
+												" km/h"
+											]
+										})
+									]
+								}, day.d);
+							})
 						})
-					})]
+					]
 				})]
 			})
 		]
 	});
 };
-// src/hooks/usePWAInstall.ts
-function usePWAInstall() {
-	const [deferredPrompt, setDeferredPrompt] = (0, import_react.useState)(null);
-	const [isInstalled, setIsInstalled] = (0, import_react.useState)(false);
-	const [isIOS, setIsIOS] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-		setIsInstalled(isStandalone);
-		const userAgent = window.navigator.userAgent.toLowerCase();
-		setIsIOS(/iphone|ipad|ipod/.test(userAgent));
-		const handleBeforeInstallPrompt = (e) => {
-			e.preventDefault();
-			setDeferredPrompt(e);
-		};
-		const handleAppInstalled = () => {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-		};
-		window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-		window.addEventListener("appinstalled", handleAppInstalled);
-		return () => {
-			window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-			window.removeEventListener("appinstalled", handleAppInstalled);
-		};
-	}, []);
-	const install = async () => {
-		if (!deferredPrompt) return false;
-		await deferredPrompt.prompt();
-		const { outcome } = await deferredPrompt.userChoice;
-		if (outcome === "accepted") {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-			return true;
-		}
-		return false;
-	};
-	return {
-		isInstallable: !!deferredPrompt,
-		isInstalled,
-		isIOS,
-		install
-	};
-}
-// src/components/PWAInstallButton.tsx
-var PWAInstallButton = ({ onFallbackGuide, variant = "header" }) => {
-	const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
-	const [showIOSGuide, setShowIOSGuide] = (0, import_react.useState)(false);
-	if (isInstalled) return null;
-	if (isInstallable) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		type: "button",
-		onClick: install,
-		className: variant === "card" ? "inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition whitespace-nowrap shrink-0" : "inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cài App Android" })]
-	});
-	if (isIOS) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		type: "button",
-		onClick: () => setShowIOSGuide(true),
-		className: "inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl border border-[#DCE2D6] dark:border-[#26352B] text-xs font-semibold text-[#18241C] dark:text-[#E9EFEA] hover:bg-black/5 dark:hover:bg-white/5 transition whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cài lên máy" })]
-	}), showIOSGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-6 shadow-xl",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "text-base font-bold text-[#18241C] dark:text-[#E9EFEA]",
-						children: "Thêm vào màn hình chính"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => setShowIOSGuide(false),
-						"aria-label": "Đóng",
-						className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5A685E] hover:bg-black/5 dark:hover:bg-white/5",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "mt-3 text-sm text-[#5A685E] dark:text-[#8FA195] leading-relaxed",
-					children: [
-						"1. Nhấn biểu tượng ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Chia sẻ (Share)" }),
-						" trên thanh Safari.",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-						"2. Cuộn xuống và chọn ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Thêm vào MH chính (Add to Home Screen)" }),
-						"."
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: () => setShowIOSGuide(false),
-					className: "mt-5 w-full min-h-[44px] rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-sm font-semibold",
-					children: "Đã hiểu"
-				})
-			]
-		})
-	})] });
-	if (onFallbackGuide) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		type: "button",
-		onClick: onFallbackGuide,
-		className: "inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-white dark:bg-[#18221B] text-xs font-semibold text-[#18241C] dark:text-[#E9EFEA] hover:bg-black/5 dark:hover:bg-white/5 transition whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cài Android" })]
-	});
-	return null;
-};
 // src/services/notifications.ts
 var SETTINGS_KEY = "durian_notif_settings_v1";
-var COOLDOWNS_KEY = "durian_alert_cooldowns_v1";
-var CHANNEL_IRRIGATION = "irrigation_advice";
-var CHANNEL_SYSTEM = "system_alerts";
+var COOLDOWNS_KEY = "durian_alert_cooldowns_v2";
+var CHANNEL_IRRIGATION = "irrigation_advice_v2";
+var CHANNEL_SYSTEM = "system_alerts_v2";
+var LEGACY_CHANNELS = ["irrigation_advice", "system_alerts"];
+var ALERT_SOUND_FILE = "alert_chime.wav";
 var MORNING_NOTIFICATION_ID = 1001;
 var TEST_NOTIFICATION_ID = 1002;
+var FORTY_FIVE_MIN_MS = 27e5;
 var THREE_HOURS_MS = 108e5;
+var SIX_HOURS_MS = 216e5;
 var SEVEN_DAYS_MS = 6048e5;
+var DURIAN_WEATHER_THRESHOLDS = {
+	FORECAST_HEAVY_RAIN_MM: 10,
+	PROLONGED_RAIN_DAYS: 3,
+	PROLONGED_RAIN_DAILY_MM: 5,
+	PROLONGED_RAIN_3D_TOTAL_MM: 30,
+	WIND_GUST_WARN_KMH: 35,
+	WIND_GUST_DANGER_KMH: 50
+};
+var FORECAST_RAIN_THRESHOLD_MM = DURIAN_WEATHER_THRESHOLDS.FORECAST_HEAVY_RAIN_MM;
 var DEFAULT_NOTIFICATION_SETTINGS = {
 	morningEnabled: false,
 	morningTime: "06:00",
-	foregroundAlertsEnabled: false,
+	foregroundAlertsEnabled: true,
 	quietStart: "22:00",
 	quietEnd: "05:00",
 	ntfyTopic: "",
+	ntfyEnabled: true,
 	permissionAsked: false
 };
 function loadNotificationSettings() {
@@ -15781,7 +16014,8 @@ function loadNotificationSettings() {
 			return {
 				...DEFAULT_NOTIFICATION_SETTINGS,
 				...parsed,
-				ntfyTopic: typeof parsed.ntfyTopic === "string" ? parsed.ntfyTopic : ""
+				ntfyTopic: typeof parsed.ntfyTopic === "string" ? parsed.ntfyTopic : "",
+				ntfyEnabled: typeof parsed.ntfyEnabled === "boolean" ? parsed.ntfyEnabled : true
 			};
 		}
 	} catch {}
@@ -15791,6 +16025,7 @@ function saveNotificationSettings(settings) {
 	const clean = {
 		...settings,
 		ntfyTopic: settings.ntfyTopic.trim(),
+		ntfyEnabled: typeof settings.ntfyEnabled === "boolean" ? settings.ntfyEnabled : true,
 		morningTime: /^\d{2}:\d{2}$/.test(settings.morningTime) ? settings.morningTime : "06:00",
 		quietStart: /^\d{2}:\d{2}$/.test(settings.quietStart) ? settings.quietStart : "22:00",
 		quietEnd: /^\d{2}:\d{2}$/.test(settings.quietEnd) ? settings.quietEnd : "05:00"
@@ -15828,21 +16063,28 @@ function isWithinQuietHours(date, quietStart, quietEnd) {
 async function ensureNotificationChannels() {
 	if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== "android") return;
 	try {
+		for (const oldId of LEGACY_CHANNELS) try {
+			await LocalNotifications.deleteChannel({ id: oldId });
+		} catch {}
 		await LocalNotifications.createChannel({
 			id: CHANNEL_IRRIGATION,
-			name: "Khuyến nghị tưới",
-			description: "Nhắc tưới sáng và cảnh báo độ ẩm đất dưới ngưỡng",
+			name: "Khuyến nghị tưới & thời tiết",
+			description: "Nhắc tưới sáng, cảnh báo mưa, độ ẩm đất và thời tiết vườn",
 			importance: 4,
 			visibility: 1,
-			vibration: true
+			sound: ALERT_SOUND_FILE,
+			vibration: true,
+			lights: true
 		});
 		await LocalNotifications.createChannel({
 			id: CHANNEL_SYSTEM,
-			name: "Cảnh báo hệ thống",
-			description: "Cảnh báo mất kết nối cảm biến, Raspberry Pi và nhắc xác nhận giai đoạn",
+			name: "Cảnh báo hệ thống & gió bão",
+			description: "Cảnh báo giông lốc, gió giật, cảm biến mất kết nối và giai đoạn cây",
 			importance: 4,
 			visibility: 1,
-			vibration: true
+			sound: ALERT_SOUND_FILE,
+			vibration: true,
+			lights: true
 		});
 	} catch {}
 }
@@ -15915,6 +16157,7 @@ async function syncMorningReminderSchedule(settings) {
 			title: "Vườn Sầu Riêng",
 			body: "Xem khuyến nghị tưới hôm nay",
 			channelId: CHANNEL_IRRIGATION,
+			sound: ALERT_SOUND_FILE,
 			schedule: {
 				on: {
 					hour,
@@ -15955,8 +16198,9 @@ async function sendTestNotification() {
 		await LocalNotifications.schedule({ notifications: [{
 			id: TEST_NOTIFICATION_ID,
 			title: "Kiểm tra thông báo · Vườn Sầu Riêng",
-			body: "Thông báo trên thanh trạng thái đang hoạt động bình thường.",
+			body: "Thông báo trên thanh trạng thái và âm chuông đang hoạt động bình thường.",
 			channelId: CHANNEL_IRRIGATION,
+			sound: ALERT_SOUND_FILE,
 			autoCancel: true,
 			foreground: true,
 			extra: { kind: "test" }
@@ -16043,6 +16287,130 @@ async function evaluateOrchardAlerts(input) {
 			delete cooldowns[existingKey];
 			cooldownChanged = true;
 		}
+		const rain20 = status.latest.rain20 ?? status.advice.rain20 ?? 0;
+		if (rain20 >= 1 || status.advice.action.toLowerCase().includes("đang mưa") || perNode.some((item) => item.action.toLowerCase().includes("đang mưa"))) {
+			const body = rain20 >= 1 ? `Gàu mưa ghi ${rain20} mm trong 20 phút qua (24 giờ: ${status.latest.rain24} mm). Nên hoãn tưới hoặc kiểm tra tắt van.` : status.advice.detail || "Phát hiện đang có mưa tại vườn, nên hoãn tưới.";
+			candidates.push({
+				alertKey: "rain_now",
+				cooldownMs: FORTY_FIVE_MIN_MS,
+				channelId: CHANNEL_IRRIGATION,
+				title: "Đang mưa tại vườn",
+				body,
+				kind: "rain"
+			});
+		} else if (cooldowns["rain_now"]) {
+			delete cooldowns["rain_now"];
+			cooldownChanged = true;
+		}
+		const heavyRainDays = (status.forecast ?? []).filter((day) => Number.isFinite(day.rain) && day.rain > FORECAST_RAIN_THRESHOLD_MM);
+		if (heavyRainDays.length > 0) {
+			const peakDay = heavyRainDays.reduce((max, cur) => cur.rain > max.rain ? cur : max);
+			const dayLabel = peakDay.d && peakDay.d.length >= 10 ? `${peakDay.d.slice(8, 10)}/${peakDay.d.slice(5, 7)}` : peakDay.d;
+			const body = heavyRainDays.length === 1 ? `Ngày ${dayLabel} dự báo mưa ${peakDay.rain.toFixed(1)} mm (vượt ngưỡng ${FORECAST_RAIN_THRESHOLD_MM} mm). Cân nhắc giảm lượng tưới và kiểm tra thoát nước.` : `Có ${heavyRainDays.length} ngày dự báo mưa lớn, cao nhất ${peakDay.rain.toFixed(1)} mm vào ${dayLabel}. Cân nhắc giảm tưới và khơi rãnh thoát nước.`;
+			candidates.push({
+				alertKey: "forecast_heavy_rain",
+				cooldownMs: SIX_HOURS_MS,
+				channelId: CHANNEL_IRRIGATION,
+				title: "Dự báo sắp có mưa lớn",
+				body,
+				kind: "forecast_rain"
+			});
+		} else if (cooldowns["forecast_heavy_rain"]) {
+			delete cooldowns["forecast_heavy_rain"];
+			cooldownChanged = true;
+		}
+		const fcDays = status.forecast ?? [];
+		let bestProlongedStreak = [];
+		let currentStreak = [];
+		for (const day of fcDays) if (Number.isFinite(day.rain) && day.rain >= DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_DAILY_MM) {
+			currentStreak.push(day);
+			if (currentStreak.length > bestProlongedStreak.length) bestProlongedStreak = [...currentStreak];
+		} else currentStreak = [];
+		if (bestProlongedStreak.length < DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_DAYS && fcDays.length >= 3) for (let i = 0; i <= fcDays.length - 3; i++) {
+			const win = fcDays.slice(i, i + 3);
+			const allRainy = win.every((d) => Number.isFinite(d.rain) && d.rain >= 3);
+			const total = win.reduce((sum, d) => sum + d.rain, 0);
+			if (allRainy && total >= DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_3D_TOTAL_MM) {
+				bestProlongedStreak = win;
+				break;
+			}
+		}
+		if (bestProlongedStreak.length >= DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_DAYS) {
+			const totalRain = bestProlongedStreak.reduce((sum, d) => sum + d.rain, 0);
+			const fmtDay = (iso) => iso && iso.length >= 10 ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : iso;
+			const rangeLabel = `${fmtDay(bestProlongedStreak[0].d)}–${fmtDay(bestProlongedStreak[bestProlongedStreak.length - 1].d)}`;
+			candidates.push({
+				alertKey: "prolonged_rain",
+				cooldownMs: SIX_HOURS_MS,
+				channelId: CHANNEL_IRRIGATION,
+				title: `Cảnh báo mưa dầm ${bestProlongedStreak.length} ngày (${rangeLabel})`,
+				body: `Dự báo mưa liên tục ${bestProlongedStreak.length} ngày (tổng ~${totalRain.toFixed(1)} mm). Nguy cơ úng rễ & nấm Phytophthora: ngừng tưới, khơi rãnh thoát nước ngay.`,
+				kind: "prolonged_rain"
+			});
+		} else if (cooldowns["prolonged_rain"]) {
+			delete cooldowns["prolonged_rain"];
+			cooldownChanged = true;
+		}
+		const currentGust = typeof status.latest.air.gust === "number" && Number.isFinite(status.latest.air.gust) ? status.latest.air.gust : null;
+		const forecastGustDays = fcDays.filter((day) => typeof day.gust_max === "number" && Number.isFinite(day.gust_max) && day.gust_max >= DURIAN_WEATHER_THRESHOLDS.WIND_GUST_WARN_KMH);
+		const maxForecastGustDay = forecastGustDays.length > 0 ? forecastGustDays.reduce((max, cur) => (cur.gust_max ?? 0) > (max.gust_max ?? 0) ? cur : max) : null;
+		const peakGust = Math.max(currentGust ?? 0, maxForecastGustDay?.gust_max ?? 0);
+		if (peakGust >= DURIAN_WEATHER_THRESHOLDS.WIND_GUST_WARN_KMH) {
+			const isDanger = peakGust >= DURIAN_WEATHER_THRESHOLDS.WIND_GUST_DANGER_KMH;
+			const dayLabel = maxForecastGustDay?.d ? maxForecastGustDay.d.length >= 10 ? `ngày ${maxForecastGustDay.d.slice(8, 10)}/${maxForecastGustDay.d.slice(5, 7)}` : maxForecastGustDay.d : "hiện tại";
+			candidates.push({
+				alertKey: "wind_gust",
+				cooldownMs: THREE_HOURS_MS,
+				channelId: CHANNEL_SYSTEM,
+				title: isDanger ? `Gió giật nguy hiểm ~${Math.round(peakGust)} km/h` : `Cảnh báo gió giật mạnh ~${Math.round(peakGust)} km/h`,
+				body: isDanger ? `Gió giật ${dayLabel} vượt ${DURIAN_WEATHER_THRESHOLDS.WIND_GUST_DANGER_KMH} km/h (cấp 6–7): nguy cơ gãy cành mang trái, bật gốc. Chằng chống cây và ngừng phun thuốc ngay.` : `Gió giật ${dayLabel} từ ${DURIAN_WEATHER_THRESHOLDS.WIND_GUST_WARN_KMH} km/h trở lên: dễ rụng bông, trầy trái non. Kiểm tra dây neo cành và tỉa thoáng tán.`,
+				kind: "wind_gust"
+			});
+		} else if (cooldowns["wind_gust"]) {
+			delete cooldowns["wind_gust"];
+			cooldownChanged = true;
+		}
+		const weatherAlerts = status.weather_alerts ?? [];
+		if (weatherAlerts.length > 0) {
+			const topAlert = weatherAlerts[0];
+			const alertTitle = topAlert.event || "Cảnh báo giông lốc / bão (WeatherAPI)";
+			const areaNote = topAlert.areas ? ` (${topAlert.areas})` : "";
+			const detailText = topAlert.headline || topAlert.desc || topAlert.instruction || "";
+			candidates.push({
+				alertKey: "storm_weatherapi",
+				cooldownMs: THREE_HOURS_MS,
+				channelId: CHANNEL_SYSTEM,
+				title: `${alertTitle}${areaNote}`,
+				body: detailText ? `${detailText.slice(0, 180)} — Kiểm tra chằng cành sầu riêng và hệ thống thoát nước.` : "WeatherAPI.com phát cảnh báo thời tiết nguy hiểm tại khu vực vườn. Hạn chế ra vườn khi có dông sét.",
+				kind: "storm"
+			});
+			if (cooldowns["storm_wmo_forecast"]) {
+				delete cooldowns["storm_wmo_forecast"];
+				cooldownChanged = true;
+			}
+		} else {
+			if (cooldowns["storm_weatherapi"]) {
+				delete cooldowns["storm_weatherapi"];
+				cooldownChanged = true;
+			}
+			const stormDays = fcDays.slice(0, 2).filter((d) => d.code === 95 || d.code === 96 || d.code === 99);
+			if (stormDays.length > 0) {
+				const firstStorm = stormDays[0];
+				const dLabel = firstStorm.d && firstStorm.d.length >= 10 ? `${firstStorm.d.slice(8, 10)}/${firstStorm.d.slice(5, 7)}` : firstStorm.d;
+				const hasHail = firstStorm.code === 96 || firstStorm.code === 99;
+				candidates.push({
+					alertKey: "storm_wmo_forecast",
+					cooldownMs: THREE_HOURS_MS,
+					channelId: CHANNEL_SYSTEM,
+					title: hasHail ? `Cảnh báo giông kèm mưa đá (${dLabel})` : `Cảnh báo có giông lốc (${dLabel})`,
+					body: `Dự báo ${dLabel} xuất hiện ${hasHail ? "giông mạnh kèm mưa đá" : "mưa giông, gió giật"}. Kiểm tra dây chằng cành mang trái, ngắt điện bơm nếu có sấm sét.`,
+					kind: "storm"
+				});
+			} else if (cooldowns["storm_wmo_forecast"]) {
+				delete cooldowns["storm_wmo_forecast"];
+				cooldownChanged = true;
+			}
+		}
 	}
 	if (crop) {
 		const activeConfirmKeys = /* @__PURE__ */ new Set();
@@ -16073,27 +16441,27 @@ async function evaluateOrchardAlerts(input) {
 		if (cooldownChanged) saveCooldowns(cooldowns);
 		return { banners };
 	}
+	const isAppVisible = typeof document !== "undefined" && document.visibilityState === "visible";
+	if (isAppVisible) for (const item of candidates) banners.push({
+		id: `${item.alertKey}`,
+		alertKey: item.alertKey,
+		title: item.title,
+		body: item.body,
+		kind: item.kind,
+		targetLine: item.targetLine,
+		createdAt: now
+	});
 	if (isWithinQuietHours(new Date(now), settings.quietStart, settings.quietEnd)) {
 		if (cooldownChanged) saveCooldowns(cooldowns);
 		return { banners };
 	}
-	const isAppVisible = typeof document !== "undefined" && document.visibilityState === "visible";
 	const perm = await checkNotificationPermission();
 	const toNotifyNative = [];
 	for (const item of candidates) {
 		if (now - (cooldowns[item.alertKey] ?? 0) < item.cooldownMs) continue;
 		cooldowns[item.alertKey] = now;
 		cooldownChanged = true;
-		if (isAppVisible) banners.push({
-			id: `${item.alertKey}-${now}`,
-			alertKey: item.alertKey,
-			title: item.title,
-			body: item.body,
-			kind: item.kind,
-			targetLine: item.targetLine,
-			createdAt: now
-		});
-		else if (Capacitor.isNativePlatform() && perm === "granted") toNotifyNative.push({
+		if (Capacitor.isNativePlatform() && perm === "granted") toNotifyNative.push({
 			id: stableNotificationId(item.alertKey),
 			title: item.title,
 			body: item.body,
@@ -16113,10 +16481,79 @@ async function evaluateOrchardAlerts(input) {
 		await ensureNotificationChannels();
 		await LocalNotifications.schedule({ notifications: toNotifyNative.map((n) => ({
 			...n,
+			sound: ALERT_SOUND_FILE,
+			foreground: true,
 			autoCancel: true
 		})) });
 	} catch {}
 	return { banners };
+}
+// src/services/ntfyPush.ts
+var NtfyPush = registerPlugin("NtfyPush");
+function isNativeAndroid() {
+	return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
+}
+function sanitizeNtfyTopic(raw) {
+	return raw.trim().replace(/[^a-zA-Z0-9._-]/g, "");
+}
+async function configureNativeNtfyPush(topic, enabled, serverUrl = "https://ntfy.sh") {
+	if (!isNativeAndroid()) return null;
+	try {
+		return await NtfyPush.configure({
+			topic: sanitizeNtfyTopic(topic),
+			enabled: Boolean(enabled),
+			serverUrl
+		});
+	} catch {
+		return null;
+	}
+}
+async function getNativeNtfyStatus() {
+	if (!isNativeAndroid()) return null;
+	try {
+		return await NtfyPush.getStatus();
+	} catch {
+		return null;
+	}
+}
+async function requestIgnoreBatteryOptimization() {
+	if (!isNativeAndroid()) return null;
+	try {
+		return await NtfyPush.requestIgnoreBatteryOptimization();
+	} catch {
+		return null;
+	}
+}
+async function sendDelayedNtfyTest(rawTopic, delaySeconds = 5) {
+	const topic = sanitizeNtfyTopic(rawTopic);
+	if (!topic) return {
+		ok: false,
+		message: "Hãy nhập và lưu tên topic ntfy trước khi gửi thử."
+	};
+	try {
+		const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+			method: "POST",
+			headers: {
+				Title: "Vuon Sau Rieng - Thu nghiem",
+				Delay: `${Math.max(1, Math.round(delaySeconds))}s`,
+				Priority: "high"
+			},
+			body: `Kênh đẩy ntfy (${topic}) hoạt động tốt ngay cả khi bạn đã thoát ứng dụng.`
+		});
+		if (!res.ok) return {
+			ok: false,
+			message: `Máy chủ ntfy trả về mã ${res.status}. Kiểm tra lại tên topic hoặc mạng.`
+		};
+		return {
+			ok: true,
+			message: `Đã xếp lịch gửi thông báo sau ${delaySeconds} giây. Hãy vuốt tắt app ngay bây giờ để kiểm tra!`
+		};
+	} catch {
+		return {
+			ok: false,
+			message: "Không kết nối được ntfy.sh. Kiểm tra lại mạng trên thiết bị."
+		};
+	}
 }
 // src/components/NotificationSettingsPanel.tsx
 var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
@@ -16129,10 +16566,18 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 	const [topicDraft, setTopicDraft] = (0, import_react.useState)(settings.ntfyTopic);
 	const [topicSaved, setTopicSaved] = (0, import_react.useState)(false);
 	const [topicCopied, setTopicCopied] = (0, import_react.useState)(false);
+	const [ntfyStatus, setNtfyStatus] = (0, import_react.useState)(null);
+	const [ntfyTestFeedback, setNtfyTestFeedback] = (0, import_react.useState)(null);
+	const [ntfyTesting, setNtfyTesting] = (0, import_react.useState)(false);
 	const refreshPermissions = (0, import_react.useCallback)(async () => {
-		const [perm, exact] = await Promise.all([checkNotificationPermission(), checkExactAlarmPermission()]);
+		const [perm, exact, nativeNtfy] = await Promise.all([
+			checkNotificationPermission(),
+			checkExactAlarmPermission(),
+			getNativeNtfyStatus()
+		]);
 		setPermStatus(perm);
 		setExactStatus(exact);
+		setNtfyStatus(nativeNtfy);
 	}, []);
 	(0, import_react.useEffect)(() => {
 		refreshPermissions();
@@ -16203,9 +16648,19 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 			...baseSettings,
 			foregroundAlertsEnabled: true
 		});
-		else onUpdateSettings(baseSettings);
+		else if (pendingToggleAction === "ntfy") {
+			const cleaned = sanitizeNtfyTopic(topicDraft || settings.ntfyTopic);
+			onUpdateSettings({
+				...baseSettings,
+				ntfyTopic: cleaned,
+				ntfyEnabled: true
+			});
+			await configureNativeNtfyPush(cleaned, true);
+		} else onUpdateSettings(baseSettings);
 		setPendingToggleAction(null);
-		await refreshPermissions();
+		window.setTimeout(() => {
+			refreshPermissions();
+		}, 450);
 	};
 	const handleMorningTimeChange = async (value) => {
 		const next = {
@@ -16239,18 +16694,105 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 			text: res.message
 		});
 	};
-	const handleSaveTopic = (e) => {
-		e.preventDefault();
-		const cleaned = topicDraft.trim();
+	const handleToggleNtfyPush = async () => {
+		const nextEnabled = !settings.ntfyEnabled;
+		if (nextEnabled) {
+			const currentPerm = await checkNotificationPermission();
+			setPermStatus(currentPerm);
+			if (currentPerm === "denied") return;
+			if (currentPerm !== "granted" && !settings.permissionAsked) {
+				setPendingToggleAction("ntfy");
+				setShowRationaleModal(true);
+				return;
+			}
+			if (currentPerm !== "granted") {
+				const granted = await requestNotificationPermission();
+				setPermStatus(granted);
+				onUpdateSettings({
+					...settings,
+					permissionAsked: true
+				});
+				if (granted !== "granted") return;
+			}
+		}
+		const cleaned = sanitizeNtfyTopic(topicDraft || settings.ntfyTopic);
 		onUpdateSettings({
 			...settings,
-			ntfyTopic: cleaned
+			ntfyTopic: cleaned,
+			ntfyEnabled: nextEnabled
 		});
+		const status = await configureNativeNtfyPush(cleaned, nextEnabled);
+		if (status) setNtfyStatus(status);
+		window.setTimeout(() => {
+			refreshPermissions();
+		}, 450);
+	};
+	const handleSaveTopic = async (e) => {
+		e.preventDefault();
+		const cleaned = sanitizeNtfyTopic(topicDraft);
+		setTopicDraft(cleaned);
+		const nextEnabled = cleaned ? true : false;
+		if (cleaned && permStatus === "prompt" && !settings.permissionAsked) {
+			onUpdateSettings({
+				...settings,
+				ntfyTopic: cleaned,
+				ntfyEnabled: true
+			});
+			setPendingToggleAction("ntfy");
+			setShowRationaleModal(true);
+			return;
+		}
+		onUpdateSettings({
+			...settings,
+			ntfyTopic: cleaned,
+			ntfyEnabled: nextEnabled
+		});
+		const status = await configureNativeNtfyPush(cleaned, nextEnabled);
+		if (status) setNtfyStatus(status);
 		setTopicSaved(true);
 		window.setTimeout(() => setTopicSaved(false), 2e3);
+		window.setTimeout(() => {
+			refreshPermissions();
+		}, 450);
+	};
+	const handleDelayedNtfyTest = async () => {
+		const targetTopic = sanitizeNtfyTopic(topicDraft || settings.ntfyTopic);
+		if (!targetTopic) {
+			setNtfyTestFeedback({
+				ok: false,
+				text: "Hãy nhập và lưu tên topic ntfy trước khi gửi thử."
+			});
+			return;
+		}
+		setNtfyTesting(true);
+		setNtfyTestFeedback(null);
+		if (settings.ntfyEnabled && targetTopic !== settings.ntfyTopic) {
+			onUpdateSettings({
+				...settings,
+				ntfyTopic: targetTopic,
+				ntfyEnabled: true
+			});
+			await configureNativeNtfyPush(targetTopic, true);
+		}
+		const res = await sendDelayedNtfyTest(targetTopic, 5);
+		setNtfyTestFeedback({
+			ok: res.ok,
+			text: res.message
+		});
+		setNtfyTesting(false);
+		window.setTimeout(() => {
+			refreshPermissions();
+		}, 600);
+	};
+	const handleIgnoreBattery = async () => {
+		const status = await requestIgnoreBatteryOptimization();
+		if (status) setNtfyStatus(status);
+		window.setTimeout(() => {
+			refreshPermissions();
+		}, 1e3);
 	};
 	const handleCopyTopic = async () => {
-		const val = topicDraft.trim();
+		const val = sanitizeNtfyTopic(topicDraft);
 		if (!val) return;
 		try {
 			await navigator.clipboard.writeText(val);
@@ -16263,13 +16805,10 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-5",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "text-lg sm:text-xl font-bold text-[#18241C] dark:text-[#E9EFEA]",
-				children: "Thông báo & Cảnh báo vườn"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-xs sm:text-sm text-[#5A685E] dark:text-[#8FA195]",
-				children: "Cài đặt nhắc tưới buổi sáng, cảnh báo cảm biến khi mở ứng dụng và kênh đẩy ntfy từ Raspberry Pi"
-			})] }),
+				children: "Thông báo & Cảnh báo"
+			}),
 			permStatus === "denied" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "rounded-2xl border border-[#F0CBB6] dark:border-[#593422] bg-[#FDF3ED] dark:bg-[#2A1D16] p-4 space-y-2",
 				children: [
@@ -16277,29 +16816,18 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 						className: "flex items-start gap-2.5 text-sm font-semibold text-[#B4531F] dark:text-[#EB8B56]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Quyền thông báo đang bị tắt trên thiết bị" })]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: "text-xs text-[#5A685E] dark:text-[#D5C3B8] leading-relaxed",
-						children: "Để nhận nhắc tưới sáng và cảnh báo trên thanh trạng thái, hãy mở phần cài đặt ứng dụng trên điện thoại:"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", {
-						className: "text-xs text-[#18241C] dark:text-[#E9EFEA] list-decimal pl-5 space-y-1",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-								"Mở ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Cài đặt" }),
-								" điện thoại → ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Ứng dụng" }),
-								" →",
-								" ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Vườn Sầu Riêng" })
-							] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-								"Chọn mục ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Thông báo" }),
-								" → bật ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Cho phép thông báo" })
-							] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Quay lại ứng dụng và nhấn nút kiểm tra quyền bên dưới" })
+							"Mở ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Cài đặt" }),
+							" → ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Ứng dụng" }),
+							" → ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Vườn Sầu Riêng" }),
+							" → bật ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Thông báo" }),
+							", rồi nhấn nút bên dưới."
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -16314,31 +16842,19 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 				className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-5",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
-								children: "Thông báo cục bộ trên Android"
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-[11px] font-medium text-[#5A685E] dark:text-[#8FA195]",
-							children: "2 kênh ưu tiên cao"
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
+							children: "Thông báo cục bộ"
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-3 pt-1 border-t border-[#ECEFE8] dark:border-[#233027]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-start justify-between gap-4 pt-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-1",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
-									children: "Nhắc xem khuyến nghị tưới mỗi sáng"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#5A685E] dark:text-[#8FA195]",
-									children: "Lịch lặp hằng ngày với nội dung: “Xem khuyến nghị tưới hôm nay”. Chạm vào sẽ mở Tổng quan và tải số liệu mới nhất."
-								})]
+							className: "flex items-center justify-between gap-4 pt-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
+								children: "Nhắc xem khuyến nghị tưới mỗi sáng"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								role: "switch",
@@ -16354,7 +16870,7 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 								className: "inline-flex items-center gap-2 text-xs text-[#5A685E] dark:text-[#8FA195]",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "w-3.5 h-3.5" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Giờ nhắc hằng ngày:" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Giờ nhắc:" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										type: "time",
 										value: settings.morningTime,
@@ -16364,31 +16880,25 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 								]
 							}), isInexactNoteVisible && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-wrap items-center gap-2 text-xs text-[#B4531F] dark:text-[#EB8B56]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chưa bật quyền báo thức chính xác — giờ nhắc có thể lệch vài phút." }), isAndroid && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chưa bật quyền báo thức chính xác" }), isAndroid && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: handleOpenExactSettings,
 									className: "font-semibold underline underline-offset-2",
-									children: "Cấp quyền báo thức"
+									children: "Cấp quyền"
 								})]
 							})]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "pt-4 border-t border-[#ECEFE8] dark:border-[#233027] flex items-start justify-between gap-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
-								children: "Cảnh báo khi đang dùng ứng dụng"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-[#5A685E] dark:text-[#8FA195] leading-relaxed",
-								children: "Kiểm tra mỗi lần tải dữ liệu (30 giây/lần): cảm biến mất kết nối > 1 giờ, đất dưới ngưỡng cần tưới, mất kết nối Raspberry Pi (3 lần liên tiếp), nhắc xác nhận giai đoạn cây (tối đa 1 lần/7 ngày). Chống lặp trong 3 giờ."
-							})]
+						className: "pt-4 border-t border-[#ECEFE8] dark:border-[#233027] flex items-center justify-between gap-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
+							children: "Cảnh báo khi đang mở ứng dụng"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							role: "switch",
 							"aria-checked": settings.foregroundAlertsEnabled,
-							"aria-label": "Bật cảnh báo khi đang dùng ứng dụng",
+							"aria-label": "Bật cảnh báo khi đang mở ứng dụng",
 							onClick: () => handleToggleRequest("foreground"),
 							className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${settings.foregroundAlertsEnabled ? "bg-[#235337] dark:bg-[#68B684]" : "bg-[#DCE2D6] dark:bg-[#2F4035]"}`,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#0F1812] transition-transform ${settings.foregroundAlertsEnabled ? "translate-x-6" : "translate-x-1"}` })
@@ -16396,48 +16906,41 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "pt-4 border-t border-[#ECEFE8] dark:border-[#233027] space-y-2.5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2 text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MoonStar, { className: "w-4 h-4 text-[#C2A227] dark:text-[#E2C856]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Giờ yên lặng" })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-[#5A685E] dark:text-[#8FA195]",
-								children: "Không hiện cảnh báo trong khoảng thời gian này (mặc định 22:00–05:00), trừ nhắc buổi sáng nếu bạn đặt trong giờ cho phép."
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-2 gap-3 max-w-sm",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "block space-y-1 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[#5A685E] dark:text-[#8FA195]",
-										children: "Bắt đầu yên lặng"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "time",
-										value: settings.quietStart,
-										onChange: (e) => onUpdateSettings({
-											...settings,
-											quietStart: e.target.value || "22:00"
-										}),
-										className: "w-full min-h-[42px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "block space-y-1 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[#5A685E] dark:text-[#8FA195]",
-										children: "Kết thúc yên lặng"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "time",
-										value: settings.quietEnd,
-										onChange: (e) => onUpdateSettings({
-											...settings,
-											quietEnd: e.target.value || "05:00"
-										}),
-										className: "w-full min-h-[42px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
-									})]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MoonStar, { className: "w-4 h-4 text-[#C2A227] dark:text-[#E2C856]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Giờ yên lặng" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-3 max-w-sm",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "block space-y-1 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[#5A685E] dark:text-[#8FA195]",
+									children: "Bắt đầu"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "time",
+									value: settings.quietStart,
+									onChange: (e) => onUpdateSettings({
+										...settings,
+										quietStart: e.target.value || "22:00"
+									}),
+									className: "w-full min-h-[42px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
 								})]
-							})
-						]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "block space-y-1 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[#5A685E] dark:text-[#8FA195]",
+									children: "Kết thúc"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "time",
+									value: settings.quietEnd,
+									onChange: (e) => onUpdateSettings({
+										...settings,
+										quietEnd: e.target.value || "05:00"
+									}),
+									className: "w-full min-h-[42px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
+								})]
+							})]
+						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "pt-4 border-t border-[#ECEFE8] dark:border-[#233027] flex flex-wrap items-center justify-between gap-3",
@@ -16457,33 +16960,44 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 				className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, { className: "w-4 h-4 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
-							children: "Nhận thông báo ổn định (qua ntfy từ Raspberry Pi)"
+						className: "flex items-center justify-between gap-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, { className: "w-4 h-4 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
+								children: "Thông báo đẩy nền (ntfy)"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							role: "switch",
+							"aria-checked": settings.ntfyEnabled,
+							"aria-label": "Bật nhận thông báo đẩy ntfy trong ứng dụng",
+							onClick: handleToggleNtfyPush,
+							className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${settings.ntfyEnabled ? "bg-[#235337] dark:bg-[#68B684]" : "bg-[#DCE2D6] dark:bg-[#2F4035]"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#0F1812] transition-transform ${settings.ntfyEnabled ? "translate-x-6" : "translate-x-1"}` })
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-xl bg-[#EEF5F0] dark:bg-[#17281E] border border-[#C6DFCD] dark:border-[#2B4B37] p-3.5 text-xs text-[#18241C] dark:text-[#E9EFEA] leading-relaxed space-y-1.5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "rounded-xl bg-[#EEF5F0] dark:bg-[#17281E] border border-[#C6DFCD] dark:border-[#2B4B37] px-3.5 py-2.5 text-xs text-[#18241C] dark:text-[#E9EFEA] space-y-1",
+						children: isAndroid ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "font-semibold text-[#235337] dark:text-[#68B684]",
-								children: "Lưu ý quan trọng về báo cáo 6 giờ sáng:"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-								"Báo cáo 6h sáng kèm số liệu thật từ vườn là do ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Raspberry Pi chủ động gửi qua ntfy" }),
-								" (kể cả khi bạn tắt app). Thông báo cục bộ trong app chỉ đóng vai trò nhắc mở app và cảnh báo bổ sung khi app đang chạy."
-							] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[#5A685E] dark:text-[#8FA195]",
-								children: [
-									"Android giới hạn tác vụ nền định kỳ tối thiểu 15 phút và các hãng điện thoại thường siết pin chặt, nên không đảm bảo kiểm tra Pi liên tục khi app bị đóng — vì vậy nên dùng kèm ứng dụng ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "ntfy" }),
-									"."
-								]
-							})
-						]
+								children: ntfyStatus?.running ? "Đang chạy nền" : settings.ntfyEnabled && sanitizeNtfyTopic(settings.ntfyTopic) ? "Đang kết nối..." : "Đang tắt"
+							}), ntfyStatus?.lastMessageAt ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-mono-num text-[#5A685E] dark:text-[#8FA195]",
+								children: new Date(ntfyStatus.lastMessageAt).toLocaleTimeString("vi-VN", {
+									hour: "2-digit",
+									minute: "2-digit"
+								})
+							}) : null]
+						}), ntfyStatus?.lastError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] text-[#B4531F] dark:text-[#EB8B56]",
+							children: ntfyStatus.lastError
+						}) : null] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[#5A685E] dark:text-[#8FA195]",
+							children: "Chỉ chạy nền trên APK Android"
+						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("form", {
 						onSubmit: handleSaveTopic,
@@ -16492,7 +17006,7 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 							className: "block space-y-1.5 text-xs",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "font-semibold text-[#5A685E] dark:text-[#8FA195]",
-								children: "Tên topic ntfy (khớp với cấu hình trên Pi của bạn)"
+								children: "Topic ntfy"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-wrap gap-2",
 								children: [
@@ -16500,19 +17014,19 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 										type: "text",
 										value: topicDraft,
 										onChange: (e) => setTopicDraft(e.target.value),
-										placeholder: "Nhập tên topic bí mật của vườn...",
+										placeholder: "Nhập topic ntfy...",
 										autoComplete: "off",
 										className: "flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "submit",
 										className: "min-h-[44px] px-4 rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-xs sm:text-sm font-semibold",
-										children: topicSaved ? "Đã lưu" : "Lưu topic"
+										children: topicSaved ? "Đã lưu" : "Lưu & bật"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: handleCopyTopic,
-										disabled: !topicDraft.trim(),
+										disabled: !sanitizeNtfyTopic(topicDraft),
 										className: "inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-[#DCE2D6] dark:border-[#26352B] text-xs sm:text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA] disabled:opacity-45",
 										children: [topicCopied ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4 text-[#235337] dark:text-[#68B684]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: topicCopied ? "Đã chép" : "Sao chép" })]
 									})
@@ -16521,68 +17035,23 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 gap-4 pt-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl bg-[#F6F8F3] dark:bg-[#1E2A22] p-4 space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs font-bold text-[#18241C] dark:text-[#E9EFEA]",
-								children: "Cách cài ntfy trên điện thoại Android"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", {
-								className: "text-xs text-[#5A685E] dark:text-[#8FA195] list-decimal pl-4 space-y-1.5 leading-relaxed",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-										"Cài ứng dụng ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "ntfy" }),
-										" từ Google Play hoặc F-Droid."
-									] }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-										"Mở ntfy và nhấn nút dấu ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "+" }),
-										" (Subscribe to topic)."
-									] }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-										"Dán đúng ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "tên topic ntfy" }),
-										" bạn đã lưu ở trên và bấm Subscribe."
-									] }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Cấp quyền hiển thị thông báo cho ứng dụng ntfy khi được hỏi." })
-								]
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl bg-[#F6F8F3] dark:bg-[#1E2A22] p-4 space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 text-xs font-bold text-[#18241C] dark:text-[#E9EFEA]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BatteryCharging, { className: "w-4 h-4 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tắt tối ưu pin để thông báo không bị trễ" })]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", {
-								className: "text-xs text-[#5A685E] dark:text-[#8FA195] list-decimal pl-4 space-y-1.5 leading-relaxed",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-										"Mở ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Cài đặt" }),
-										" → ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Ứng dụng" }),
-										"."
-									] }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-										"Tìm lần lượt ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Vườn Sầu Riêng" }),
-										" và ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "ntfy" }),
-										"."
-									] }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
-										"Vào mục ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Pin / Mức sử dụng pin" }),
-										" → chọn",
-										" ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Không hạn chế" }),
-										" (hoặc tắt ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: "Tối ưu hóa pin" }),
-										")."
-									] })
-								]
-							})]
+						className: "flex flex-wrap items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							disabled: ntfyTesting || !sanitizeNtfyTopic(topicDraft || settings.ntfyTopic),
+							onClick: handleDelayedNtfyTest,
+							className: "inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#235337] dark:border-[#68B684] text-[#235337] dark:text-[#68B684] text-xs sm:text-sm font-semibold disabled:opacity-45",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: ntfyTesting ? "Đang xếp lịch..." : "Gửi thử (trễ 5 giây)" })]
+						}), isAndroid && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: handleIgnoreBattery,
+							className: `inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold ${ntfyStatus?.ignoringBattery ? "bg-[#EEF5F0] dark:bg-[#17281E] text-[#235337] dark:text-[#68B684] border border-[#C6DFCD] dark:border-[#2B4B37]" : "bg-[#FDF3ED] dark:bg-[#2A1D16] text-[#B4531F] dark:text-[#EB8B56] border border-[#F0CBB6] dark:border-[#593422]"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BatteryCharging, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: ntfyStatus?.ignoringBattery ? "Đã tắt tối ưu pin" : "Tắt tối ưu pin" })]
 						})]
+					}),
+					ntfyTestFeedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: `text-xs font-medium ${ntfyTestFeedback.ok ? "text-[#235337] dark:text-[#68B684]" : "text-[#B4531F] dark:text-[#EB8B56]"}`,
+						children: ntfyTestFeedback.text
 					})
 				]
 			}),
@@ -16648,15 +17117,10 @@ var NotificationSettingsPanel = ({ settings, onUpdateSettings }) => {
 	});
 };
 // src/components/ServerSettingsTab.tsx
-var PI_CORS_SNIPPET = `# Thêm vào server Python (Flask) trên Raspberry Pi 4
-# pip install flask-cors
-from flask_cors import CORS
-CORS(app, resources={r"/api/*": {"origins": "*"}})`;
 var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMessage, theme, activeSection, notifSettings, onChangeSection, onUpdateNotifSettings, onToggleTheme, onSaveConfig, onTestConnection }) => {
 	const [draft, setDraft] = (0, import_react.useState)(config);
 	const [showKey, setShowKey] = (0, import_react.useState)(false);
 	const [showAdminKey, setShowAdminKey] = (0, import_react.useState)(false);
-	const [copied, setCopied] = (0, import_react.useState)(false);
 	(0, import_react.useEffect)(() => {
 		setDraft(config);
 	}, [config]);
@@ -16677,13 +17141,6 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 		setDraft(cleaned);
 		onSaveConfig(cleaned);
 	};
-	const handleCopySnippet = async () => {
-		try {
-			await navigator.clipboard.writeText(PI_CORS_SNIPPET);
-			setCopied(true);
-			window.setTimeout(() => setCopied(false), 2e3);
-		} catch {}
-	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-5",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -16703,13 +17160,10 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 			settings: notifSettings,
 			onUpdateSettings: onUpdateNotifSettings
 		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "text-lg sm:text-xl font-bold text-[#18241C] dark:text-[#E9EFEA]",
-				children: "Kết nối Raspberry Pi 4 & Android"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-xs sm:text-sm text-[#5A685E] dark:text-[#8FA195]",
-				children: "Đồng bộ link tunnel từ GitHub Gist hoặc kết nối IP nội bộ trong mạng Wi-Fi vườn"
-			})] }),
+				children: "Kết nối Raspberry Pi 4"
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 				onSubmit: handleSubmit,
 				className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-4",
@@ -16750,16 +17204,12 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 							children: item.label
 						}, item.id))
 					}),
-					draft.mode === "same-origin" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					draft.mode === "same-origin" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "rounded-xl bg-[#EEF5F0] dark:bg-[#17281E] border border-[#C6DFCD] dark:border-[#2B4B37] px-3.5 py-2.5 text-xs text-[#235337] dark:text-[#68B684]",
-						children: [
-							"Đang đọc trực tiếp API từ chính web server hiện tại (",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-mono-num font-semibold",
-								children: typeof window !== "undefined" ? window.location.origin : ""
-							}),
-							"), không cần Gist hay CORS."
-						]
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-mono-num font-semibold",
+							children: typeof window !== "undefined" ? window.location.origin : ""
+						})
 					}),
 					draft.mode === "auto" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-3",
@@ -16767,7 +17217,7 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 							className: "block space-y-1.5 text-xs",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-[#5A685E] dark:text-[#8FA195] font-medium",
-								children: "Link Gist Raw chứa tunnel.json (không gắn mã phiên bản)"
+								children: "Link Gist Raw"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "url",
 								value: draft.gistUrl,
@@ -16781,11 +17231,11 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "text-xs text-[#5A685E] dark:text-[#8FA195]",
 							children: [
-								"URL Pi hiện tại từ Gist:",
+								"URL Pi hiện tại:",
 								" ",
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-mono-num font-semibold text-[#18241C] dark:text-[#E9EFEA] break-all",
-									children: resolvedUrl || "Chưa có địa chỉ tunnel hợp lệ"
+									children: resolvedUrl || "Chưa có"
 								})
 							]
 						})]
@@ -16794,7 +17244,7 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 						className: "block space-y-1.5 text-xs",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "text-[#5A685E] dark:text-[#8FA195] font-medium",
-							children: "Địa chỉ Raspberry Pi 4 (VD: http://192.168.1.50:5000 hoặc https://xxxx.trycloudflare.com)"
+							children: "Địa chỉ Raspberry Pi 4"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 							type: "url",
 							value: draft.customUrl,
@@ -16822,7 +17272,7 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 										...draft,
 										readKey: e.target.value
 									}),
-									placeholder: "Để trống nếu Pi chưa bật READ_KEY",
+									placeholder: "Nhập READ_KEY...",
 									autoComplete: "off",
 									className: "w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] pl-3 pr-11 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -16847,7 +17297,7 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 										...draft,
 										adminKey: e.target.value
 									}),
-									placeholder: "Gửi qua X-Key khi lưu tuổi cây / mốc",
+									placeholder: "Nhập ADMIN_KEY...",
 									autoComplete: "off",
 									className: "w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] pl-3 pr-11 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -16913,80 +17363,27 @@ var ServerSettingsTab = ({ config, resolvedUrl, connectionStatus, connectionMess
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-1 md:grid-cols-2 gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-3",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2",
-							children: [theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-4 h-4 text-[#E2C856]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-4 h-4 text-[#C2A227]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
-								children: "Chế độ hiển thị ngoài vườn"
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-[#5A685E] dark:text-[#8FA195]",
-							children: "Chế độ sáng tối ưu độ tương phản dưới ánh nắng; chế độ tối dịu mắt khi kiểm tra vườn ban đêm."
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => onToggleTheme("light"),
-								className: `min-h-[44px] rounded-xl text-sm font-semibold ${theme === "light" ? "bg-[#235337] text-white" : "bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]"}`,
-								children: "Nền sáng"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => onToggleTheme("dark"),
-								className: `min-h-[44px] rounded-xl text-sm font-semibold ${theme === "dark" ? "bg-[#68B684] text-[#0F1812]" : "bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]"}`,
-								children: "Nền tối"
-							})]
-						})
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-3",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 text-[#235337] dark:text-[#68B684]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
-								children: "Cài đặt thành ứng dụng Android"
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-xs text-[#5A685E] dark:text-[#8FA195] leading-relaxed",
-							children: [
-								"Có thể đóng gói trực tiếp thành file APK bằng Capacitor hoặc cài qua ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Chrome trên Android" }),
-								" (menu 3 chấm → ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Thêm vào màn hình chính" }),
-								")."
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "pt-1",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { variant: "card" })
-						})
-					]
-				})]
-			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 				className: "rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "flex items-center gap-2",
+					children: [theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-4 h-4 text-[#E2C856]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-4 h-4 text-[#C2A227]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 						className: "text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]",
-						children: "Cấu hình CORS trên Raspberry Pi 4 (khi gọi trực tiếp từ app)"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: handleCopySnippet,
-						className: "inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[#DCE2D6] dark:border-[#26352B] text-xs font-semibold text-[#18241C] dark:text-[#E9EFEA]",
-						children: [copied ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-[#235337]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copied ? "Đã chép" : "Sao chép mã" })]
+						children: "Giao diện"
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-					className: "overflow-x-auto rounded-xl bg-[#F2F4EE] dark:bg-[#111914] p-3.5 text-xs font-mono-num text-[#18241C] dark:text-[#CFE0D4] leading-relaxed",
-					children: PI_CORS_SNIPPET
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => onToggleTheme("light"),
+						className: `min-h-[44px] rounded-xl text-sm font-semibold ${theme === "light" ? "bg-[#235337] text-white" : "bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]"}`,
+						children: "Nền sáng"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => onToggleTheme("dark"),
+						className: `min-h-[44px] rounded-xl text-sm font-semibold ${theme === "dark" ? "bg-[#68B684] text-[#0F1812]" : "bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]"}`,
+						children: "Nền tối"
+					})]
 				})]
 			})
 		] })]
@@ -17011,13 +17408,13 @@ var NAV_ITEMS = [
 	}
 ];
 var PREFERRED_NODE_LINES = [
-	"H7",
-	"H5",
-	"H3"
+	"H1",
+	"H3",
+	"H5"
 ];
 function pickDefaultLine(st) {
 	const perNode = st?.advice?.per_node;
-	if (!perNode?.length) return "H5";
+	if (!perNode?.length) return "H1";
 	for (const preferred of PREFERRED_NODE_LINES) if (perNode.some((item) => item.line === preferred)) return preferred;
 	return perNode[0].line || "ALL";
 }
@@ -17037,6 +17434,20 @@ function loadStoredJson(key, fallback) {
 		return fallback;
 	}
 }
+function normalizeLegacyLogs(entries) {
+	return entries.map((entry) => {
+		const z = entry.zoneName || "";
+		if (z.includes("Khu A") || z.includes("Vườn Ri6")) return {
+			...entry,
+			zoneName: "H1 · Node 1"
+		};
+		if (z.includes("Khu B") || z.includes("Vườn Monthong")) return {
+			...entry,
+			zoneName: "H3 · Node 2"
+		};
+		return entry;
+	});
+}
 function App() {
 	const [activeTab, setActiveTab] = (0, import_react.useState)("overview");
 	const [settingsSection, setSettingsSection] = (0, import_react.useState)("connection");
@@ -17046,21 +17457,22 @@ function App() {
 	const [status, setStatus] = (0, import_react.useState)(null);
 	const [crop, setCrop] = (0, import_react.useState)(null);
 	const [history, setHistory] = (0, import_react.useState)(null);
-	const [selectedLine, setSelectedLine] = (0, import_react.useState)("H5");
+	const [selectedLine, setSelectedLine] = (0, import_react.useState)("H1");
 	const hasAutoSelectedLine = (0, import_react.useRef)(false);
 	const [activeCropSheet, setActiveCropSheet] = (0, import_react.useState)(null);
-	const [cropSheetLines, setCropSheetLines] = (0, import_react.useState)(["H5"]);
+	const [cropSheetLines, setCropSheetLines] = (0, import_react.useState)(["H1"]);
 	const [loading, setLoading] = (0, import_react.useState)(true);
 	const [error, setError] = (0, import_react.useState)(null);
 	const [dataSource, setDataSource] = (0, import_react.useState)("live");
 	const [lastUpdated, setLastUpdated] = (0, import_react.useState)(null);
 	const [notifSettings, setNotifSettings] = (0, import_react.useState)(loadNotificationSettings);
 	const [alertBanners, setAlertBanners] = (0, import_react.useState)([]);
-	const [logs, setLogs] = (0, import_react.useState)(() => loadStoredJson("durian_logs_v1", INITIAL_LOGS));
-	const { isInstalled } = usePWAInstall();
+	const [logs, setLogs] = (0, import_react.useState)(() => normalizeLegacyLogs(loadStoredJson("durian_logs_v1", INITIAL_LOGS)));
 	const isMounted = (0, import_react.useRef)(true);
 	const consecutiveFailuresRef = (0, import_react.useRef)(0);
 	const stageCardRef = (0, import_react.useRef)(null);
+	const forecastSectionRef = (0, import_react.useRef)(null);
+	const dismissedBannerKeysRef = (0, import_react.useRef)(/* @__PURE__ */ new Set());
 	const notifSettingsRef = (0, import_react.useRef)(notifSettings);
 	notifSettingsRef.current = notifSettings;
 	const activeTabRef = (0, import_react.useRef)(activeTab);
@@ -17084,12 +17496,16 @@ function App() {
 	(0, import_react.useEffect)(() => {
 		localStorage.setItem("durian_logs_v1", JSON.stringify(logs));
 	}, [logs]);
-	const mergeAlertBanners = (0, import_react.useCallback)((incoming) => {
-		if (incoming.length === 0) return;
+	const syncAlertBanners = (0, import_react.useCallback)((incoming) => {
+		const activeKeys = new Set(incoming.map((b) => b.alertKey));
+		for (const dismissedKey of Array.from(dismissedBannerKeysRef.current)) if (!activeKeys.has(dismissedKey)) dismissedBannerKeysRef.current.delete(dismissedKey);
+		setAlertBanners(incoming.filter((b) => !dismissedBannerKeysRef.current.has(b.alertKey)).slice(0, 5));
+	}, []);
+	const handleDismissBanner = (0, import_react.useCallback)((id) => {
 		setAlertBanners((prev) => {
-			const incomingKeys = new Set(incoming.map((b) => b.alertKey));
-			const kept = prev.filter((b) => !incomingKeys.has(b.alertKey));
-			return [...incoming, ...kept].slice(0, 4);
+			const target = prev.find((b) => b.id === id);
+			if (target) dismissedBannerKeysRef.current.add(target.alertKey);
+			return prev.filter((b) => b.id !== id);
 		});
 	}, []);
 	const loadTelemetry = (0, import_react.useCallback)(async (includeHistory = true) => {
@@ -17116,7 +17532,7 @@ function App() {
 				consecutivePiFailures: 0,
 				activeTab: activeTabRef.current
 			});
-			if (isMounted.current) mergeAlertBanners(evalRes.banners);
+			if (isMounted.current) syncAlertBanners(evalRes.banners);
 			return;
 		}
 		try {
@@ -17151,7 +17567,7 @@ function App() {
 				consecutivePiFailures: 0,
 				activeTab: activeTabRef.current
 			});
-			if (isMounted.current) mergeAlertBanners(evalRes.banners);
+			if (isMounted.current) syncAlertBanners(evalRes.banners);
 		} catch (err) {
 			if (!isMounted.current) return;
 			consecutiveFailuresRef.current += 1;
@@ -17193,13 +17609,25 @@ function App() {
 				consecutivePiFailures: consecutiveFailuresRef.current,
 				activeTab: activeTabRef.current
 			});
-			if (isMounted.current) mergeAlertBanners(evalRes.banners);
+			if (isMounted.current) syncAlertBanners(evalRes.banners);
 		} finally {
 			if (isMounted.current) setLoading(false);
 		}
-	}, [config, mergeAlertBanners]);
+	}, [config, syncAlertBanners]);
 	const loadTelemetryRef = (0, import_react.useRef)(loadTelemetry);
 	loadTelemetryRef.current = loadTelemetry;
+	(0, import_react.useEffect)(() => {
+		const handleResume = () => {
+			if (document.visibilityState === "visible") {
+				dismissedBannerKeysRef.current.clear();
+				loadTelemetryRef.current(false);
+			}
+		};
+		document.addEventListener("visibilitychange", handleResume);
+		return () => {
+			document.removeEventListener("visibilitychange", handleResume);
+		};
+	}, []);
 	(0, import_react.useEffect)(() => {
 		loadTelemetry(true);
 		const statusTimer = window.setInterval(() => loadTelemetry(false), Math.max(15, config.refreshIntervalSec) * 1e3);
@@ -17223,6 +17651,7 @@ function App() {
 		(async () => {
 			await ensureNotificationChannels();
 			if (notifSettingsRef.current.morningEnabled) await syncMorningReminderSchedule(notifSettingsRef.current);
+			await configureNativeNtfyPush(notifSettingsRef.current.ntfyTopic, notifSettingsRef.current.ntfyEnabled);
 			const handle = await LocalNotifications.addListener("localNotificationActionPerformed", (event) => {
 				if (cancelled) return;
 				const extra = event.notification?.extra ?? {};
@@ -17259,10 +17688,11 @@ function App() {
 	const handleUpdateNotifSettings = (next) => {
 		const saved = saveNotificationSettings(next);
 		setNotifSettings(saved);
+		configureNativeNtfyPush(saved.ntfyTopic, saved.ntfyEnabled);
 	};
 	const handleOpenCropSheet = (sheet, preselectLines) => {
 		if (preselectLines && preselectLines.length > 0) setCropSheetLines(preselectLines);
-		else setCropSheetLines(selectedLine ? [selectedLine] : ["H5"]);
+		else setCropSheetLines(selectedLine ? [selectedLine] : ["H1"]);
 		setActiveCropSheet(sheet);
 	};
 	const handleBannerAction = (banner) => {
@@ -17270,6 +17700,15 @@ function App() {
 		if (banner.kind === "pi") {
 			setSettingsSection("connection");
 			setActiveTab("server");
+			return;
+		}
+		if (banner.kind === "forecast_rain" || banner.kind === "prolonged_rain" || banner.kind === "wind_gust" || banner.kind === "storm") {
+			window.setTimeout(() => {
+				forecastSectionRef.current?.scrollIntoView({
+					behavior: "smooth",
+					block: "center"
+				});
+			}, 100);
 			return;
 		}
 		if (banner.targetLine) {
@@ -17292,47 +17731,59 @@ function App() {
 				className: "border-b border-[#DCE2D6] dark:border-[#26352B] bg-white/90 dark:bg-[#151E18]/90 backdrop-blur-md",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							href: "#top",
-							onClick: (e) => {
-								e.preventDefault();
-								setActiveTab("overview");
-							},
-							className: "text-lg font-bold tracking-tight text-[#18241C] dark:text-[#E9EFEA] whitespace-nowrap shrink-0",
-							children: "Vườn Sầu Riêng"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-							"aria-label": "Điều hướng chính",
-							className: "hidden md:flex items-center gap-6 text-sm font-medium text-[#5A685E] dark:text-[#8FA195]",
-							children: NAV_ITEMS.map(({ id, label }) => {
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setActiveTab(id),
-									className: `py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 ${activeTab === id ? "text-[#235337] dark:text-[#68B684] border-[#235337] dark:border-[#68B684] font-semibold" : "border-transparent hover:text-[#18241C] dark:hover:text-[#E9EFEA]"}`,
-									children: label
-								}, id);
-							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex items-center shrink-0",
-							children: isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+						href: "#top",
+						onClick: (e) => {
+							e.preventDefault();
+							setActiveTab("overview");
+						},
+						className: "text-lg font-bold tracking-tight text-[#18241C] dark:text-[#E9EFEA] whitespace-nowrap shrink-0",
+						children: "Vườn Sầu Riêng"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+						"aria-label": "Điều hướng chính",
+						className: "hidden md:flex items-center gap-6 text-sm font-medium text-[#5A685E] dark:text-[#8FA195]",
+						children: NAV_ITEMS.map(({ id, label }) => {
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
-								onClick: () => loadTelemetry(true),
-								className: "inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-xs font-semibold whitespace-nowrap shrink-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-3.5 h-3.5 ${loading ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đồng bộ" })]
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { onFallbackGuide: () => {
-								setSettingsSection("connection");
-								setActiveTab("server");
-							} })
+								onClick: () => setActiveTab(id),
+								className: `py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 ${activeTab === id ? "text-[#235337] dark:text-[#68B684] border-[#235337] dark:border-[#68B684] font-semibold" : "border-transparent hover:text-[#18241C] dark:hover:text-[#E9EFEA]"}`,
+								children: label
+							}, id);
 						})
-					]
+					})]
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 				id: "top",
 				className: "max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6",
 				children: [
+					activeTab !== "overview" && alertBanners.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "mb-4 space-y-2",
+						children: alertBanners.map((banner) => {
+							const isRainBanner = banner.kind === "rain" || banner.kind === "forecast_rain" || banner.kind === "prolonged_rain";
+							const cardColors = banner.kind === "storm" || banner.kind === "wind_gust" ? "border-[#E6A39B]/70 dark:border-[#7B332C]/60 bg-[#FDF1F0] dark:bg-[#2A1716]" : isRainBanner ? "border-[#86C5DC]/60 dark:border-[#3A728A]/60 bg-[#EDF6FA] dark:bg-[#14232B]" : "border-[#E2C856]/60 dark:border-[#C2A227]/40 bg-[#FBF8EA] dark:bg-[#262316]";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `rounded-xl border px-4 py-3 flex items-center justify-between gap-3 text-xs ${cardColors}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => handleBannerAction(banner),
+									className: "text-left flex-1 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "font-semibold text-[#18241C] dark:text-[#E9EFEA]",
+										children: banner.title
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-[#5A685E] dark:text-[#C8C3AF] break-words",
+										children: banner.body
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleDismissBanner(banner.id),
+									className: "text-xs font-semibold text-[#5A685E] dark:text-[#8FA195] px-2 py-1",
+									children: "Đóng"
+								})]
+							}, banner.id);
+						})
+					}),
 					activeTab === "overview" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OverviewTab, {
 						status,
 						crop,
@@ -17344,9 +17795,10 @@ function App() {
 						lastUpdated,
 						alertBanners,
 						stageCardRef,
+						forecastSectionRef,
 						onSelectLine: setSelectedLine,
 						onOpenCropSheet: handleOpenCropSheet,
-						onDismissBanner: (id) => setAlertBanners((prev) => prev.filter((b) => b.id !== id)),
+						onDismissBanner: handleDismissBanner,
 						onBannerAction: handleBannerAction,
 						onRefresh: () => loadTelemetry(true),
 						onGoToServer: () => {

@@ -12,6 +12,7 @@ import type {
   OrchardHistoryResponse,
   OrchardStatusResponse,
   PiConnectionConfig,
+  WeatherAlertItem,
 } from '../types/orchard';
 
 export const DEFAULT_GIST_RAW_URL =
@@ -190,6 +191,35 @@ function parseLevel(val: unknown): AdviceLevel {
   return s === 'ok' || s === 'warn' || s === 'info' ? s : 'info';
 }
 
+function adaptWeatherAlerts(raw: unknown): WeatherAlertItem[] {
+  let list: unknown[] = [];
+  if (Array.isArray(raw)) {
+    list = raw;
+  } else if (raw && typeof raw === 'object' && Array.isArray((raw as Record<string, unknown>).alert)) {
+    list = (raw as Record<string, unknown>).alert as unknown[];
+  }
+  return list
+    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+    .map((item, idx) => {
+      const event = String(item.event ?? item.title ?? 'Cảnh báo thời tiết').trim();
+      const headline = String(item.headline ?? item.msgtype ?? event).trim();
+      const effective = typeof item.effective === 'string' ? item.effective : undefined;
+      return {
+        id: typeof item.id === 'string' && item.id ? item.id : `${event}-${effective || idx}`,
+        event,
+        headline,
+        severity: String(item.severity ?? item.level ?? ''),
+        urgency: typeof item.urgency === 'string' ? item.urgency : undefined,
+        areas: typeof item.areas === 'string' ? item.areas : undefined,
+        effective,
+        expires: typeof item.expires === 'string' ? item.expires : undefined,
+        desc: typeof item.desc === 'string' ? item.desc : undefined,
+        instruction: typeof item.instruction === 'string' ? item.instruction : undefined,
+        source: typeof item.source === 'string' ? item.source : 'WeatherAPI.com',
+      };
+    });
+}
+
 export function adaptPiStatus(raw: unknown): OrchardStatusResponse {
   const data = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const rawAdvice = (data.advice && typeof data.advice === 'object'
@@ -236,20 +266,31 @@ export function adaptPiStatus(raw: unknown): OrchardStatusResponse {
           detail: String(item.detail ?? ''),
           level: parseLevel(item.level),
           soil: typeof item.soil === 'number' ? item.soil : null,
+          rain6: typeof item.rain6 === 'number' ? item.rain6 : null,
+          rain20: typeof item.rain20 === 'number' ? item.rain20 : null,
         }))
     : [];
 
   const forecast = Array.isArray(data.forecast)
     ? data.forecast
         .filter((f): f is Record<string, unknown> => Boolean(f && typeof f === 'object'))
-        .map((f) => ({
-          d: typeof f.d === 'string' ? f.d : '',
-          code: typeof f.code === 'number' ? f.code : 0,
-          max: typeof f.max === 'number' ? f.max : 0,
-          min: typeof f.min === 'number' ? f.min : 0,
-          rain: typeof f.rain === 'number' ? f.rain : 0,
-        }))
+        .map((f) => {
+          const rawGust =
+            f.gust_max ?? f.gust ?? f.wind_gust_max ?? f.wind_gusts_10m_max;
+          return {
+            d: typeof f.d === 'string' ? f.d : '',
+            code: typeof f.code === 'number' ? f.code : 0,
+            max: typeof f.max === 'number' ? f.max : 0,
+            min: typeof f.min === 'number' ? f.min : 0,
+            rain: typeof f.rain === 'number' ? f.rain : 0,
+            gust_max: typeof rawGust === 'number' ? rawGust : null,
+          };
+        })
     : [];
+
+  const weatherAlerts = adaptWeatherAlerts(data.weather_alerts ?? data.alerts);
+  const rawWind = rawAir.wind ?? rawAir.w;
+  const rawGust = rawAir.gust ?? rawAir.g ?? rawAir.wind_gust;
 
   return {
     advice: {
@@ -259,6 +300,8 @@ export function adaptPiStatus(raw: unknown): OrchardStatusResponse {
       window: typeof rawAdvice.window === 'string' ? rawAdvice.window : undefined,
       soil: typeof rawAdvice.soil === 'number' ? rawAdvice.soil : null,
       rain12: typeof rawAdvice.rain12 === 'number' ? rawAdvice.rain12 : null,
+      rain6: typeof rawAdvice.rain6 === 'number' ? rawAdvice.rain6 : null,
+      rain20: typeof rawAdvice.rain20 === 'number' ? rawAdvice.rain20 : null,
       per_node: perNode.length > 0 ? perNode : undefined,
     },
     stage: {
@@ -274,10 +317,15 @@ export function adaptPiStatus(raw: unknown): OrchardStatusResponse {
       air: {
         at: typeof rawAir.at === 'number' ? rawAir.at : null,
         ah: typeof rawAir.ah === 'number' ? rawAir.ah : null,
+        wind: typeof rawWind === 'number' ? rawWind : null,
+        gust: typeof rawGust === 'number' ? rawGust : null,
       },
       rain24: typeof rawLatest.rain24 === 'number' ? rawLatest.rain24 : 0,
+      rain6: typeof rawLatest.rain6 === 'number' ? rawLatest.rain6 : null,
+      rain20: typeof rawLatest.rain20 === 'number' ? rawLatest.rain20 : null,
     },
     forecast,
+    weather_alerts: weatherAlerts.length > 0 ? weatherAlerts : undefined,
   };
 }
 
@@ -632,12 +680,69 @@ async function mutatePiEndpoint<T>(
   return handleResponse(proxyRes);
 }
 
+let cachedProxyWeather: {
+  at: number;
+  data: {
+    configured?: boolean;
+    alerts?: unknown;
+    current_gust_kmh?: number | null;
+    forecast_gusts?: Array<{d: string; gust_max: number | null}>;
+  } | null;
+} | null = null;
+
+async function fetchProxyWeatherEnrichment() {
+  if (Capacitor.isNativePlatform() || IS_WEB_SAME_ORIGIN) return null;
+  if (cachedProxyWeather && Date.now() - cachedProxyWeather.at < 10 * 60 * 1000) {
+    return cachedProxyWeather.data;
+  }
+  try {
+    const res = await fetch('/api/weather-alerts', {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      configured?: boolean;
+      alerts?: unknown;
+      current_gust_kmh?: number | null;
+      forecast_gusts?: Array<{d: string; gust_max: number | null}>;
+    };
+    cachedProxyWeather = {at: Date.now(), data: data.configured ? data : null};
+    return cachedProxyWeather.data;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchOrchardStatus(
   baseUrl: string,
   readKey?: string,
 ): Promise<OrchardStatusResponse> {
   const raw = await fetchPiGet<unknown>(baseUrl, '/api/status', readKey);
-  return adaptPiStatus(raw);
+  const adapted = adaptPiStatus(raw);
+
+  // If running under web preview Express server and Pi didn't supply WeatherAPI alerts yet, enrich optionally
+  if (!adapted.weather_alerts?.length) {
+    const extra = await fetchProxyWeatherEnrichment();
+    if (extra) {
+      const extraAlerts = adaptWeatherAlerts(extra.alerts);
+      if (extraAlerts.length > 0) {
+        adapted.weather_alerts = extraAlerts;
+      }
+      if (adapted.latest.air.gust == null && typeof extra.current_gust_kmh === 'number') {
+        adapted.latest.air.gust = extra.current_gust_kmh;
+      }
+      if (Array.isArray(extra.forecast_gusts) && extra.forecast_gusts.length > 0) {
+        const byDate = new Map(extra.forecast_gusts.map((g) => [g.d, g.gust_max]));
+        adapted.forecast = adapted.forecast.map((day) => ({
+          ...day,
+          gust_max: day.gust_max ?? byDate.get(day.d) ?? null,
+        }));
+      }
+    }
+  }
+
+  return adapted;
 }
 
 export async function fetchOrchardCrop(

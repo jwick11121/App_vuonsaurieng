@@ -9,6 +9,7 @@ import {
   Thermometer,
   Wind,
   X,
+  Zap,
 } from 'lucide-react';
 import type {
   CropResponse,
@@ -32,6 +33,7 @@ interface OverviewTabProps {
   lastUpdated: number | null;
   alertBanners: InAppAlertBanner[];
   stageCardRef: React.RefObject<HTMLElement | null>;
+  forecastSectionRef: React.RefObject<HTMLElement | null>;
   onSelectLine: (line: string) => void;
   onOpenCropSheet: (sheet: CropSheetType, preselectLines?: string[]) => void;
   onDismissBanner: (id: string) => void;
@@ -51,6 +53,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   lastUpdated,
   alertBanners,
   stageCardRef,
+  forecastSectionRef,
   onSelectLine,
   onOpenCropSheet,
   onDismissBanner,
@@ -224,36 +227,57 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
       {/* Foreground In-App Alert Banners (anti-duplication when app is open) */}
       {alertBanners.length > 0 && (
         <div className="space-y-2">
-          {alertBanners.map((banner) => (
-            <div
-              key={banner.id}
-              className="rounded-xl border border-[#E2C856]/60 dark:border-[#C2A227]/40 bg-[#FBF8EA] dark:bg-[#262316] px-4 py-3 flex items-center justify-between gap-3 text-xs"
-            >
-              <button
-                type="button"
-                onClick={() => onBannerAction(banner)}
-                className="flex items-start gap-2.5 text-left flex-1 min-w-0"
+          {alertBanners.map((banner) => {
+            const isRainBanner =
+              banner.kind === 'rain' ||
+              banner.kind === 'forecast_rain' ||
+              banner.kind === 'prolonged_rain';
+            const isStormOrWindBanner =
+              banner.kind === 'storm' || banner.kind === 'wind_gust';
+            const cardColors = isStormOrWindBanner
+              ? 'border-[#E6A39B]/70 dark:border-[#7B332C]/60 bg-[#FDF1F0] dark:bg-[#2A1716]'
+              : isRainBanner
+              ? 'border-[#86C5DC]/60 dark:border-[#3A728A]/60 bg-[#EDF6FA] dark:bg-[#14232B]'
+              : 'border-[#E2C856]/60 dark:border-[#C2A227]/40 bg-[#FBF8EA] dark:bg-[#262316]';
+            return (
+              <div
+                key={banner.id}
+                className={`rounded-xl border px-4 py-3 flex items-center justify-between gap-3 text-xs ${cardColors}`}
               >
-                <Bell className="w-4 h-4 text-[#B4531F] dark:text-[#EB8B56] shrink-0 mt-0.5" />
-                <div className="min-w-0">
-                  <div className="font-semibold text-[#18241C] dark:text-[#E9EFEA]">
-                    {banner.title}
+                <button
+                  type="button"
+                  onClick={() => onBannerAction(banner)}
+                  className="flex items-start gap-2.5 text-left flex-1 min-w-0"
+                >
+                  {banner.kind === 'storm' ? (
+                    <Zap className="w-4 h-4 text-[#B83227] dark:text-[#F07D73] shrink-0 mt-0.5" />
+                  ) : banner.kind === 'wind_gust' ? (
+                    <Wind className="w-4 h-4 text-[#B4531F] dark:text-[#EB8B56] shrink-0 mt-0.5" />
+                  ) : isRainBanner ? (
+                    <CloudRain className="w-4 h-4 text-[#246380] dark:text-[#65B4D4] shrink-0 mt-0.5" />
+                  ) : (
+                    <Bell className="w-4 h-4 text-[#B4531F] dark:text-[#EB8B56] shrink-0 mt-0.5" />
+                  )}
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[#18241C] dark:text-[#E9EFEA]">
+                      {banner.title}
+                    </div>
+                    <div className="text-[#5A685E] dark:text-[#C8C3AF] break-words">
+                      {banner.body}
+                    </div>
                   </div>
-                  <div className="text-[#5A685E] dark:text-[#C8C3AF] break-words">
-                    {banner.body}
-                  </div>
-                </div>
-              </button>
-              <button
-                type="button"
-                onClick={() => onDismissBanner(banner.id)}
-                aria-label="Đóng thông báo"
-                className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-[#5A685E] dark:text-[#8FA195] hover:bg-black/5 dark:hover:bg-white/5 shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          ))}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDismissBanner(banner.id)}
+                  aria-label="Đóng thông báo"
+                  className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-[#5A685E] dark:text-[#8FA195] hover:bg-black/5 dark:hover:bg-white/5 shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -323,56 +347,70 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {advice.per_node.map((item) => {
-              const isSelected = selectedLine === item.line;
-              const badgeTone =
-                item.level === 'warn'
-                  ? 'bg-[#FDF3ED] dark:bg-[#2A1D16] text-[#B4531F] dark:text-[#EB8B56] border-[#F0CBB6] dark:border-[#593422]'
-                  : item.level === 'ok'
-                  ? 'bg-[#EEF5F0] dark:bg-[#17281E] text-[#235337] dark:text-[#68B684] border-[#C6DFCD] dark:border-[#2B4B37]'
-                  : 'bg-[#EDF5F9] dark:bg-[#16252D] text-[#246380] dark:text-[#65B4D4] border-[#C4DFEC] dark:border-[#2A495A]';
+            {[...advice.per_node]
+              .sort((a, b) => Number(a.node) - Number(b.node))
+              .map((item) => {
+                const isSelected = selectedLine === item.line;
+                const badgeTone =
+                  item.level === 'warn'
+                    ? 'bg-[#FDF3ED] dark:bg-[#2A1D16] text-[#B4531F] dark:text-[#EB8B56] border-[#F0CBB6] dark:border-[#593422]'
+                    : item.level === 'ok'
+                    ? 'bg-[#EEF5F0] dark:bg-[#17281E] text-[#235337] dark:text-[#68B684] border-[#C6DFCD] dark:border-[#2B4B37]'
+                    : 'bg-[#EDF5F9] dark:bg-[#16252D] text-[#246380] dark:text-[#65B4D4] border-[#C4DFEC] dark:border-[#2A495A]';
 
-              return (
-                <button
-                  key={`${item.node}-${item.line}`}
-                  type="button"
-                  onClick={() => {
-                    if (item.line) onSelectLine(item.line);
-                  }}
-                  className={`text-left rounded-xl border p-3.5 transition space-y-1.5 ${
-                    isSelected
-                      ? 'border-[#235337] dark:border-[#68B684] bg-[#F6F8F3] dark:bg-[#1E2A22]'
-                      : 'border-[#ECEFE8] dark:border-[#233027] hover:border-[#DCE2D6] dark:hover:border-[#34483A]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs sm:text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
-                      Node <span className="font-mono-num">{item.node}</span>
-                      {item.line ? ` · Hàng ${item.line}` : ''}
-                      {item.stage ? ` (${item.stage})` : ''}
+                return (
+                  <button
+                    key={`${item.node}-${item.line}`}
+                    type="button"
+                    onClick={() => {
+                      if (item.line) onSelectLine(item.line);
+                    }}
+                    className={`text-left rounded-xl border p-3.5 transition space-y-1.5 ${
+                      isSelected
+                        ? 'border-[#235337] dark:border-[#68B684] bg-[#F6F8F3] dark:bg-[#1E2A22]'
+                        : 'border-[#ECEFE8] dark:border-[#233027] hover:border-[#DCE2D6] dark:hover:border-[#34483A]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs sm:text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
+                        Node <span className="font-mono-num">{item.node}</span>
+                        {item.line ? ` · Hàng ${item.line}` : ''}
+                        {item.stage ? ` (${item.stage})` : ''}
+                      </div>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-semibold shrink-0 ${badgeTone}`}
+                      >
+                        {item.action}
+                      </span>
                     </div>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-semibold shrink-0 ${badgeTone}`}
-                    >
-                      {item.action}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#5A685E] dark:text-[#8FA195] leading-relaxed">
-                    {item.detail}
-                  </p>
-                </button>
-              );
-            })}
+                    <p className="text-xs text-[#5A685E] dark:text-[#8FA195] leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </button>
+                );
+              })}
           </div>
         </section>
       )}
 
       {/* Soil Nodes & Environmental Telemetry */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {['1', '2'].map((nodeId) => {
-          const reading = latest.nodes[nodeId];
-          const isStale = reading ? reading.age > 3600 : false;
-          const staleHours = reading ? Math.max(1, Math.round(reading.age / 3600)) : 0;
+        {Array.from(new Set(['1', '2', '3', ...Object.keys(latest.nodes)]))
+          .sort((a, b) => Number(a) - Number(b))
+          .map((nodeId) => {
+            const reading = latest.nodes[nodeId];
+            const isStale = reading ? reading.age > 3600 : false;
+            const staleHours = reading ? Math.max(1, Math.round(reading.age / 3600)) : 0;
+            const nodeAdvice = advice.per_node?.find((p) => String(p.node) === nodeId);
+            const areaLabel = nodeAdvice?.line
+              ? `Hàng ${nodeAdvice.line}`
+              : nodeId === '1'
+              ? 'Hàng H1'
+              : nodeId === '2'
+              ? 'Hàng H3'
+              : nodeId === '3'
+              ? 'Hàng H5'
+              : `Node ${nodeId}`;
 
           return (
             <section
@@ -384,7 +422,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   Độ ẩm đất · Node {nodeId}
                 </h3>
                 <span className="text-xs text-[#5A685E] dark:text-[#8FA195]">
-                  {nodeId === '1' ? 'Khu A' : 'Khu B'}
+                  {areaLabel}
                 </span>
               </div>
 
@@ -465,13 +503,19 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
           </div>
         </section>
 
-        {/* Rain 24h Card */}
+        {/* Rain Card */}
         <section className="rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-4 sm:p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]">
               Lượng mưa đo được
             </h3>
-            <CloudRain className="w-4 h-4 text-[#246380] dark:text-[#65B4D4]" />
+            {(latest.rain20 ?? advice.rain20 ?? 0) >= 1 ? (
+              <span className="text-[11px] font-semibold text-[#246380] dark:text-[#65B4D4]">
+                Đang mưa ({latest.rain20 ?? advice.rain20} mm/20p)
+              </span>
+            ) : (
+              <CloudRain className="w-4 h-4 text-[#246380] dark:text-[#65B4D4]" />
+            )}
           </div>
 
           <div>
@@ -479,7 +523,15 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
               {latest.rain24} <span className="text-base font-medium text-[#5A685E] dark:text-[#8FA195]">mm</span>
             </div>
             <div className="text-xs text-[#5A685E] dark:text-[#8FA195] mt-0.5">
-              Tổng lượng mưa 24 giờ qua
+              24 giờ qua
+              {latest.rain6 != null && (
+                <>
+                  {' · '}6 giờ qua:{' '}
+                  <span className="font-mono-num font-semibold text-[#18241C] dark:text-[#E9EFEA]">
+                    {latest.rain6} mm
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
@@ -501,23 +553,45 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
           <SoilMoistureChart
             node1={history?.['1'] || []}
             node2={history?.['2'] || []}
+            node3={history?.['3'] || []}
             lowThreshold={stage.low}
             highThreshold={stage.high}
           />
         </section>
 
-        <section className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-3">
+        <section
+          ref={forecastSectionRef}
+          className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 flex flex-col justify-between gap-3"
+        >
+          <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]">
               Dự báo thời tiết 6 ngày
             </h3>
             <span className="text-xs text-[#5A685E] dark:text-[#8FA195]">Tại vườn</span>
           </div>
 
+          {status.weather_alerts && status.weather_alerts.length > 0 && (
+            <div className="rounded-xl border border-[#E6A39B]/70 dark:border-[#7B332C]/60 bg-[#FDF1F0] dark:bg-[#2A1716] px-3 py-2.5 text-xs space-y-1">
+              <div className="flex items-center gap-1.5 font-semibold text-[#B83227] dark:text-[#F07D73]">
+                <Zap className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {status.weather_alerts[0].event}
+                  {status.weather_alerts[0].source ? ` (${status.weather_alerts[0].source})` : ''}
+                </span>
+              </div>
+              {(status.weather_alerts[0].headline || status.weather_alerts[0].desc) && (
+                <p className="text-[11px] text-[#5A685E] dark:text-[#D5C3B8] line-clamp-2">
+                  {status.weather_alerts[0].headline || status.weather_alerts[0].desc}
+                </p>
+              )}
+            </div>
+          )}
+
           <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2.5">
             {forecast.map((day) => {
               const {Icon, label, tone} = getWeatherInfo(day.code);
               const dateLabel = `${day.d.slice(8)}/${day.d.slice(5, 7)}`;
+              const highGust = typeof day.gust_max === 'number' && day.gust_max >= 35;
               return (
                 <div
                   key={day.d}
@@ -538,6 +612,17 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   <div className="font-mono-num text-[11px] text-[#246380] dark:text-[#65B4D4]">
                     {day.rain} mm
                   </div>
+                  {typeof day.gust_max === 'number' && day.gust_max > 0 && (
+                    <div
+                      className={`font-mono-num text-[10px] ${
+                        highGust
+                          ? 'font-semibold text-[#B4531F] dark:text-[#EB8B56]'
+                          : 'text-[#5A685E] dark:text-[#8FA195]'
+                      }`}
+                    >
+                      Giật {Math.round(day.gust_max)} km/h
+                    </div>
+                  )}
                 </div>
               );
             })}

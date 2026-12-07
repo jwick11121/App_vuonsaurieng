@@ -8,23 +8,39 @@ import type {
 } from '../types/orchard';
 
 const SETTINGS_KEY = 'durian_notif_settings_v1';
-const COOLDOWNS_KEY = 'durian_alert_cooldowns_v1';
+const COOLDOWNS_KEY = 'durian_alert_cooldowns_v2';
 
-export const CHANNEL_IRRIGATION = 'irrigation_advice';
-export const CHANNEL_SYSTEM = 'system_alerts';
+export const CHANNEL_IRRIGATION = 'irrigation_advice_v2';
+export const CHANNEL_SYSTEM = 'system_alerts_v2';
+const LEGACY_CHANNELS = ['irrigation_advice', 'system_alerts'];
+const ALERT_SOUND_FILE = 'alert_chime.wav';
 const MORNING_NOTIFICATION_ID = 1001;
 const TEST_NOTIFICATION_ID = 1002;
 
+const FORTY_FIVE_MIN_MS = 45 * 60 * 1000;
 const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
+const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+export const DURIAN_WEATHER_THRESHOLDS = {
+  FORECAST_HEAVY_RAIN_MM: 10,
+  PROLONGED_RAIN_DAYS: 3,
+  PROLONGED_RAIN_DAILY_MM: 5,
+  PROLONGED_RAIN_3D_TOTAL_MM: 30,
+  WIND_GUST_WARN_KMH: 35,
+  WIND_GUST_DANGER_KMH: 50,
+} as const;
+
+const FORECAST_RAIN_THRESHOLD_MM = DURIAN_WEATHER_THRESHOLDS.FORECAST_HEAVY_RAIN_MM;
 
 export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
   morningEnabled: false,
   morningTime: '06:00',
-  foregroundAlertsEnabled: false,
+  foregroundAlertsEnabled: true,
   quietStart: '22:00',
   quietEnd: '05:00',
   ntfyTopic: '',
+  ntfyEnabled: true,
   permissionAsked: false,
 };
 
@@ -37,6 +53,7 @@ export function loadNotificationSettings(): NotificationSettings {
         ...DEFAULT_NOTIFICATION_SETTINGS,
         ...parsed,
         ntfyTopic: typeof parsed.ntfyTopic === 'string' ? parsed.ntfyTopic : '',
+        ntfyEnabled: typeof parsed.ntfyEnabled === 'boolean' ? parsed.ntfyEnabled : true,
       };
     }
   } catch {
@@ -49,6 +66,7 @@ export function saveNotificationSettings(settings: NotificationSettings): Notifi
   const clean: NotificationSettings = {
     ...settings,
     ntfyTopic: settings.ntfyTopic.trim(),
+    ntfyEnabled: typeof settings.ntfyEnabled === 'boolean' ? settings.ntfyEnabled : true,
     morningTime: /^\d{2}:\d{2}$/.test(settings.morningTime) ? settings.morningTime : '06:00',
     quietStart: /^\d{2}:\d{2}$/.test(settings.quietStart) ? settings.quietStart : '22:00',
     quietEnd: /^\d{2}:\d{2}$/.test(settings.quietEnd) ? settings.quietEnd : '05:00',
@@ -114,21 +132,32 @@ export function isWithinQuietHours(
 export async function ensureNotificationChannels(): Promise<void> {
   if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== 'android') return;
   try {
+    for (const oldId of LEGACY_CHANNELS) {
+      try {
+        await LocalNotifications.deleteChannel({id: oldId});
+      } catch {
+        // ignore if legacy channel doesn't exist
+      }
+    }
     await LocalNotifications.createChannel({
       id: CHANNEL_IRRIGATION,
-      name: 'Khuyến nghị tưới',
-      description: 'Nhắc tưới sáng và cảnh báo độ ẩm đất dưới ngưỡng',
+      name: 'Khuyến nghị tưới & thời tiết',
+      description: 'Nhắc tưới sáng, cảnh báo mưa, độ ẩm đất và thời tiết vườn',
       importance: 4,
       visibility: 1,
+      sound: ALERT_SOUND_FILE,
       vibration: true,
+      lights: true,
     });
     await LocalNotifications.createChannel({
       id: CHANNEL_SYSTEM,
-      name: 'Cảnh báo hệ thống',
-      description: 'Cảnh báo mất kết nối cảm biến, Raspberry Pi và nhắc xác nhận giai đoạn',
+      name: 'Cảnh báo hệ thống & gió bão',
+      description: 'Cảnh báo giông lốc, gió giật, cảm biến mất kết nối và giai đoạn cây',
       importance: 4,
       visibility: 1,
+      sound: ALERT_SOUND_FILE,
       vibration: true,
+      lights: true,
     });
   } catch {
     // channel creation failure is non-fatal
@@ -231,6 +260,7 @@ export async function syncMorningReminderSchedule(
           title: 'Vườn Sầu Riêng',
           body: 'Xem khuyến nghị tưới hôm nay',
           channelId: CHANNEL_IRRIGATION,
+          sound: ALERT_SOUND_FILE,
           schedule: {
             on: {hour, minute},
             repeats: true,
@@ -281,8 +311,9 @@ export async function sendTestNotification(): Promise<{
         {
           id: TEST_NOTIFICATION_ID,
           title: 'Kiểm tra thông báo · Vườn Sầu Riêng',
-          body: 'Thông báo trên thanh trạng thái đang hoạt động bình thường.',
+          body: 'Thông báo trên thanh trạng thái và âm chuông đang hoạt động bình thường.',
           channelId: CHANNEL_IRRIGATION,
+          sound: ALERT_SOUND_FILE,
           autoCancel: true,
           foreground: true,
           extra: {kind: 'test'},
@@ -406,6 +437,203 @@ export async function evaluateOrchardAlerts(
         cooldownChanged = true;
       }
     }
+
+    // 3b. Rain detected at orchard (matches Pi app.py RAIN_NOW_MM = 1.0 mm in 20 minutes, 45m cooldown)
+    const rain20 = status.latest.rain20 ?? status.advice.rain20 ?? 0;
+    const isRainingNow =
+      rain20 >= 1.0 ||
+      status.advice.action.toLowerCase().includes('đang mưa') ||
+      perNode.some((item) => item.action.toLowerCase().includes('đang mưa'));
+
+    if (isRainingNow) {
+      const body =
+        rain20 >= 1.0
+          ? `Gàu mưa ghi ${rain20} mm trong 20 phút qua (24 giờ: ${status.latest.rain24} mm). Nên hoãn tưới hoặc kiểm tra tắt van.`
+          : status.advice.detail || 'Phát hiện đang có mưa tại vườn, nên hoãn tưới.';
+      candidates.push({
+        alertKey: 'rain_now',
+        cooldownMs: FORTY_FIVE_MIN_MS,
+        channelId: CHANNEL_IRRIGATION,
+        title: 'Đang mưa tại vườn',
+        body,
+        kind: 'rain',
+      });
+    } else if (cooldowns['rain_now']) {
+      delete cooldowns['rain_now'];
+      cooldownChanged = true;
+    }
+
+    // 3c. Heavy rain in weather forecast (> 10mm)
+    const heavyRainDays = (status.forecast ?? []).filter(
+      (day) => Number.isFinite(day.rain) && day.rain > FORECAST_RAIN_THRESHOLD_MM,
+    );
+    if (heavyRainDays.length > 0) {
+      const peakDay = heavyRainDays.reduce((max, cur) =>
+        cur.rain > max.rain ? cur : max,
+      );
+      const dayLabel =
+        peakDay.d && peakDay.d.length >= 10
+          ? `${peakDay.d.slice(8, 10)}/${peakDay.d.slice(5, 7)}`
+          : peakDay.d;
+      const body =
+        heavyRainDays.length === 1
+          ? `Ngày ${dayLabel} dự báo mưa ${peakDay.rain.toFixed(1)} mm (vượt ngưỡng ${FORECAST_RAIN_THRESHOLD_MM} mm). Cân nhắc giảm lượng tưới và kiểm tra thoát nước.`
+          : `Có ${heavyRainDays.length} ngày dự báo mưa lớn, cao nhất ${peakDay.rain.toFixed(1)} mm vào ${dayLabel}. Cân nhắc giảm tưới và khơi rãnh thoát nước.`;
+      candidates.push({
+        alertKey: 'forecast_heavy_rain',
+        cooldownMs: SIX_HOURS_MS,
+        channelId: CHANNEL_IRRIGATION,
+        title: 'Dự báo sắp có mưa lớn',
+        body,
+        kind: 'forecast_rain',
+      });
+    } else if (cooldowns['forecast_heavy_rain']) {
+      delete cooldowns['forecast_heavy_rain'];
+      cooldownChanged = true;
+    }
+
+    // 3d. Prolonged multi-day rain (Mưa dầm kéo dài nhiều ngày: >= 3 ngày mưa >= 5mm/ngày hoặc tổng 3 ngày >= 30mm với mỗi ngày >= 3mm)
+    const fcDays = status.forecast ?? [];
+    let bestProlongedStreak: typeof fcDays = [];
+    let currentStreak: typeof fcDays = [];
+    for (const day of fcDays) {
+      if (Number.isFinite(day.rain) && day.rain >= DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_DAILY_MM) {
+        currentStreak.push(day);
+        if (currentStreak.length > bestProlongedStreak.length) {
+          bestProlongedStreak = [...currentStreak];
+        }
+      } else {
+        currentStreak = [];
+      }
+    }
+    if (bestProlongedStreak.length < DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_DAYS && fcDays.length >= 3) {
+      for (let i = 0; i <= fcDays.length - 3; i++) {
+        const win = fcDays.slice(i, i + 3);
+        const allRainy = win.every((d) => Number.isFinite(d.rain) && d.rain >= 3);
+        const total = win.reduce((sum, d) => sum + d.rain, 0);
+        if (allRainy && total >= DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_3D_TOTAL_MM) {
+          bestProlongedStreak = win;
+          break;
+        }
+      }
+    }
+
+    if (bestProlongedStreak.length >= DURIAN_WEATHER_THRESHOLDS.PROLONGED_RAIN_DAYS) {
+      const totalRain = bestProlongedStreak.reduce((sum, d) => sum + d.rain, 0);
+      const fmtDay = (iso: string) =>
+        iso && iso.length >= 10 ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : iso;
+      const rangeLabel = `${fmtDay(bestProlongedStreak[0].d)}–${fmtDay(
+        bestProlongedStreak[bestProlongedStreak.length - 1].d,
+      )}`;
+      candidates.push({
+        alertKey: 'prolonged_rain',
+        cooldownMs: SIX_HOURS_MS,
+        channelId: CHANNEL_IRRIGATION,
+        title: `Cảnh báo mưa dầm ${bestProlongedStreak.length} ngày (${rangeLabel})`,
+        body: `Dự báo mưa liên tục ${bestProlongedStreak.length} ngày (tổng ~${totalRain.toFixed(
+          1,
+        )} mm). Nguy cơ úng rễ & nấm Phytophthora: ngừng tưới, khơi rãnh thoát nước ngay.`,
+        kind: 'prolonged_rain',
+      });
+    } else if (cooldowns['prolonged_rain']) {
+      delete cooldowns['prolonged_rain'];
+      cooldownChanged = true;
+    }
+
+    // 3e. Wind gust alerts (Gió giật mạnh nguy hại cành/bông/trái sầu riêng)
+    const currentGust =
+      typeof status.latest.air.gust === 'number' && Number.isFinite(status.latest.air.gust)
+        ? status.latest.air.gust
+        : null;
+    const forecastGustDays = fcDays.filter(
+      (day) =>
+        typeof day.gust_max === 'number' &&
+        Number.isFinite(day.gust_max) &&
+        day.gust_max >= DURIAN_WEATHER_THRESHOLDS.WIND_GUST_WARN_KMH,
+    );
+    const maxForecastGustDay =
+      forecastGustDays.length > 0
+        ? forecastGustDays.reduce((max, cur) =>
+            (cur.gust_max ?? 0) > (max.gust_max ?? 0) ? cur : max,
+          )
+        : null;
+    const peakGust = Math.max(currentGust ?? 0, maxForecastGustDay?.gust_max ?? 0);
+
+    if (peakGust >= DURIAN_WEATHER_THRESHOLDS.WIND_GUST_WARN_KMH) {
+      const isDanger = peakGust >= DURIAN_WEATHER_THRESHOLDS.WIND_GUST_DANGER_KMH;
+      const dayLabel = maxForecastGustDay?.d
+        ? maxForecastGustDay.d.length >= 10
+          ? `ngày ${maxForecastGustDay.d.slice(8, 10)}/${maxForecastGustDay.d.slice(5, 7)}`
+          : maxForecastGustDay.d
+        : 'hiện tại';
+      candidates.push({
+        alertKey: 'wind_gust',
+        cooldownMs: THREE_HOURS_MS,
+        channelId: CHANNEL_SYSTEM,
+        title: isDanger
+          ? `Gió giật nguy hiểm ~${Math.round(peakGust)} km/h`
+          : `Cảnh báo gió giật mạnh ~${Math.round(peakGust)} km/h`,
+        body: isDanger
+          ? `Gió giật ${dayLabel} vượt ${DURIAN_WEATHER_THRESHOLDS.WIND_GUST_DANGER_KMH} km/h (cấp 6–7): nguy cơ gãy cành mang trái, bật gốc. Chằng chống cây và ngừng phun thuốc ngay.`
+          : `Gió giật ${dayLabel} từ ${DURIAN_WEATHER_THRESHOLDS.WIND_GUST_WARN_KMH} km/h trở lên: dễ rụng bông, trầy trái non. Kiểm tra dây neo cành và tỉa thoáng tán.`,
+        kind: 'wind_gust',
+      });
+    } else if (cooldowns['wind_gust']) {
+      delete cooldowns['wind_gust'];
+      cooldownChanged = true;
+    }
+
+    // 3f. Thunderstorm, squall & cyclone alerts (WeatherAPI.com alerts + WMO fallback codes 95/96/99)
+    const weatherAlerts = status.weather_alerts ?? [];
+    if (weatherAlerts.length > 0) {
+      const topAlert = weatherAlerts[0];
+      const alertTitle = topAlert.event || 'Cảnh báo giông lốc / bão (WeatherAPI)';
+      const areaNote = topAlert.areas ? ` (${topAlert.areas})` : '';
+      const detailText = topAlert.headline || topAlert.desc || topAlert.instruction || '';
+      candidates.push({
+        alertKey: 'storm_weatherapi',
+        cooldownMs: THREE_HOURS_MS,
+        channelId: CHANNEL_SYSTEM,
+        title: `${alertTitle}${areaNote}`,
+        body: detailText
+          ? `${detailText.slice(0, 180)} — Kiểm tra chằng cành sầu riêng và hệ thống thoát nước.`
+          : 'WeatherAPI.com phát cảnh báo thời tiết nguy hiểm tại khu vực vườn. Hạn chế ra vườn khi có dông sét.',
+        kind: 'storm',
+      });
+      if (cooldowns['storm_wmo_forecast']) {
+        delete cooldowns['storm_wmo_forecast'];
+        cooldownChanged = true;
+      }
+    } else {
+      if (cooldowns['storm_weatherapi']) {
+        delete cooldowns['storm_weatherapi'];
+        cooldownChanged = true;
+      }
+      const stormDays = fcDays
+        .slice(0, 2)
+        .filter((d) => d.code === 95 || d.code === 96 || d.code === 99);
+      if (stormDays.length > 0) {
+        const firstStorm = stormDays[0];
+        const dLabel =
+          firstStorm.d && firstStorm.d.length >= 10
+            ? `${firstStorm.d.slice(8, 10)}/${firstStorm.d.slice(5, 7)}`
+            : firstStorm.d;
+        const hasHail = firstStorm.code === 96 || firstStorm.code === 99;
+        candidates.push({
+          alertKey: 'storm_wmo_forecast',
+          cooldownMs: THREE_HOURS_MS,
+          channelId: CHANNEL_SYSTEM,
+          title: hasHail ? `Cảnh báo giông kèm mưa đá (${dLabel})` : `Cảnh báo có giông lốc (${dLabel})`,
+          body: `Dự báo ${dLabel} xuất hiện ${
+            hasHail ? 'giông mạnh kèm mưa đá' : 'mưa giông, gió giật'
+          }. Kiểm tra dây chằng cành mang trái, ngắt điện bơm nếu có sấm sét.`,
+          kind: 'storm',
+        });
+      } else if (cooldowns['storm_wmo_forecast']) {
+        delete cooldowns['storm_wmo_forecast'];
+        cooldownChanged = true;
+      }
+    }
   }
 
   // 4. Stage confirmation reminder (at most once per 7 days)
@@ -448,13 +676,27 @@ export async function evaluateOrchardAlerts(
     return {banners};
   }
 
+  const isAppVisible = typeof document !== 'undefined' && document.visibilityState === 'visible';
+  if (isAppVisible) {
+    for (const item of candidates) {
+      banners.push({
+        id: `${item.alertKey}`,
+        alertKey: item.alertKey,
+        title: item.title,
+        body: item.body,
+        kind: item.kind,
+        targetLine: item.targetLine,
+        createdAt: now,
+      });
+    }
+  }
+
   const inQuietHours = isWithinQuietHours(new Date(now), settings.quietStart, settings.quietEnd);
   if (inQuietHours) {
     if (cooldownChanged) saveCooldowns(cooldowns);
     return {banners};
   }
 
-  const isAppVisible = typeof document !== 'undefined' && document.visibilityState === 'visible';
   const perm = await checkNotificationPermission();
   const toNotifyNative: Array<{
     id: number;
@@ -473,18 +715,7 @@ export async function evaluateOrchardAlerts(
     cooldowns[item.alertKey] = now;
     cooldownChanged = true;
 
-    // Anti-duplication when app is in foreground: show in-app banner instead of status bar popup
-    if (isAppVisible) {
-      banners.push({
-        id: `${item.alertKey}-${now}`,
-        alertKey: item.alertKey,
-        title: item.title,
-        body: item.body,
-        kind: item.kind,
-        targetLine: item.targetLine,
-        createdAt: now,
-      });
-    } else if (Capacitor.isNativePlatform() && perm === 'granted') {
+    if (Capacitor.isNativePlatform() && perm === 'granted') {
       toNotifyNative.push({
         id: stableNotificationId(item.alertKey),
         title: item.title,
@@ -507,6 +738,8 @@ export async function evaluateOrchardAlerts(
       await LocalNotifications.schedule({
         notifications: toNotifyNative.map((n) => ({
           ...n,
+          sound: ALERT_SOUND_FILE,
+          foreground: true,
           autoCancel: true,
         })),
       });

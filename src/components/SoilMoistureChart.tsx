@@ -4,6 +4,7 @@ import type {HistoryPoint} from '../types/orchard';
 interface SoilMoistureChartProps {
   node1: HistoryPoint[];
   node2: HistoryPoint[];
+  node3?: HistoryPoint[];
   lowThreshold?: number | null;
   highThreshold?: number | null;
 }
@@ -11,6 +12,7 @@ interface SoilMoistureChartProps {
 export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
   node1,
   node2,
+  node3 = [],
   lowThreshold,
   highThreshold,
 }) => {
@@ -26,12 +28,15 @@ export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
   const plotH = height - padTop - padBottom;
 
   const {t0, t1, samples} = useMemo(() => {
-    const allTs = [...node1.map((p) => p[0]), ...node2.map((p) => p[0])];
+    const allTs = [
+      ...node1.map((p) => p[0]),
+      ...node2.map((p) => p[0]),
+      ...node3.map((p) => p[0]),
+    ];
     const maxT = allTs.length ? Math.max(...allTs) : Math.floor(Date.now() / 1000);
     const minT = maxT - 86400;
 
-    // Build unified hover samples from node1 (or node2)
-    const primary = node1.length >= node2.length ? node1 : node2;
+    const primary = [node1, node2, node3].sort((a, b) => b.length - a.length)[0] || [];
     const mapped = primary.map(([t]) => {
       const findNearest = (pts: HistoryPoint[]) => {
         if (!pts.length) return null;
@@ -50,11 +55,12 @@ export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
         t,
         v1: findNearest(node1),
         v2: findNearest(node2),
+        v3: findNearest(node3),
       };
     });
 
     return {t0: minT, t1: maxT, samples: mapped};
-  }, [node1, node2]);
+  }, [node1, node2, node3]);
 
   const xOf = (t: number) => {
     const ratio = Math.max(0, Math.min(1, (t - t0) / (t1 - t0 || 1)));
@@ -74,6 +80,7 @@ export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
 
   const poly1 = buildPolyline(node1);
   const poly2 = buildPolyline(node2);
+  const poly3 = buildPolyline(node3);
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!samples.length) return;
@@ -106,15 +113,21 @@ export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A685E] dark:text-[#8FA195]">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3.5">
           <span className="inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]">
             <span className="w-3 h-0.5 bg-[#235337] dark:bg-[#68B684] inline-block" />
-            Node 1 (15 cm)
+            Node 1 · H1
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]">
             <span className="w-3 h-0.5 bg-[#8A5A3B] dark:bg-[#C9906B] inline-block" />
-            Node 2 (15 cm)
+            Node 2 · H3
           </span>
+          {node3.length > 0 && (
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#18241C] dark:text-[#E9EFEA]">
+              <span className="w-3 h-0.5 bg-[#246380] dark:bg-[#65B4D4] inline-block" />
+              Node 3 · H5
+            </span>
+          )}
         </div>
         {activeSample ? (
           <div className="font-mono-num text-[#18241C] dark:text-[#E9EFEA]">
@@ -123,6 +136,12 @@ export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
             N1: {activeSample.v1 != null ? `${activeSample.v1.toFixed(1)}%` : '--'}
             {' · '}
             N2: {activeSample.v2 != null ? `${activeSample.v2.toFixed(1)}%` : '--'}
+            {node3.length > 0 && (
+              <>
+                {' · '}
+                N3: {activeSample.v3 != null ? `${activeSample.v3.toFixed(1)}%` : '--'}
+              </>
+            )}
           </div>
         ) : (
           <span>
@@ -212,6 +231,17 @@ export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
             />
           )}
 
+          {poly3 && (
+            <polyline
+              fill="none"
+              className="stroke-[#246380] dark:stroke-[#65B4D4]"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={poly3}
+            />
+          )}
+
           {activeSample && (
             <g>
               <line
@@ -240,10 +270,19 @@ export const SoilMoistureChart: React.FC<SoilMoistureChartProps> = ({
                   strokeWidth="2"
                 />
               )}
+              {activeSample.v3 != null && (
+                <circle
+                  cx={xOf(activeSample.t)}
+                  cy={yOf(activeSample.v3)}
+                  r="4"
+                  className="fill-[#246380] dark:fill-[#65B4D4] stroke-white dark:stroke-[#18221B]"
+                  strokeWidth="2"
+                />
+              )}
             </g>
           )}
 
-          {!poly1 && !poly2 && (
+          {!poly1 && !poly2 && !poly3 && (
             <text
               x={width / 2}
               y={height / 2}

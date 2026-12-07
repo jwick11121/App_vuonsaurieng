@@ -10,6 +10,7 @@ import {
   Copy,
   MoonStar,
   Radio,
+  Send,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -21,6 +22,14 @@ import {
   sendTestNotification,
   syncMorningReminderSchedule,
 } from '../services/notifications';
+import {
+  configureNativeNtfyPush,
+  getNativeNtfyStatus,
+  requestIgnoreBatteryOptimization,
+  sanitizeNtfyTopic,
+  sendDelayedNtfyTest,
+  type NtfyPushStatus,
+} from '../services/ntfyPush';
 import type {NotificationSettings} from '../types/orchard';
 
 interface NotificationSettingsPanelProps {
@@ -38,21 +47,26 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
 
   const [showRationaleModal, setShowRationaleModal] = useState(false);
   const [pendingToggleAction, setPendingToggleAction] = useState<
-    'morning' | 'foreground' | null
+    'morning' | 'foreground' | 'ntfy' | null
   >(null);
 
   const [testFeedback, setTestFeedback] = useState<{ok: boolean; text: string} | null>(null);
   const [topicDraft, setTopicDraft] = useState(settings.ntfyTopic);
   const [topicSaved, setTopicSaved] = useState(false);
   const [topicCopied, setTopicCopied] = useState(false);
+  const [ntfyStatus, setNtfyStatus] = useState<NtfyPushStatus | null>(null);
+  const [ntfyTestFeedback, setNtfyTestFeedback] = useState<{ok: boolean; text: string} | null>(null);
+  const [ntfyTesting, setNtfyTesting] = useState(false);
 
   const refreshPermissions = useCallback(async () => {
-    const [perm, exact] = await Promise.all([
+    const [perm, exact, nativeNtfy] = await Promise.all([
       checkNotificationPermission(),
       checkExactAlarmPermission(),
+      getNativeNtfyStatus(),
     ]);
     setPermStatus(perm);
     setExactStatus(exact);
+    setNtfyStatus(nativeNtfy);
   }, []);
 
   useEffect(() => {
@@ -129,11 +143,18 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
       setUsedInexactFallback(res.usedInexact);
     } else if (pendingToggleAction === 'foreground') {
       onUpdateSettings({...baseSettings, foregroundAlertsEnabled: true});
+    } else if (pendingToggleAction === 'ntfy') {
+      const cleaned = sanitizeNtfyTopic(topicDraft || settings.ntfyTopic);
+      const next = {...baseSettings, ntfyTopic: cleaned, ntfyEnabled: true};
+      onUpdateSettings(next);
+      await configureNativeNtfyPush(cleaned, true);
     } else {
       onUpdateSettings(baseSettings);
     }
     setPendingToggleAction(null);
-    await refreshPermissions();
+    window.setTimeout(() => {
+      void refreshPermissions();
+    }, 450);
   };
 
   const handleMorningTimeChange = async (value: string) => {
@@ -165,16 +186,99 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
     setTestFeedback({ok: res.ok, text: res.message});
   };
 
-  const handleSaveTopic = (e: React.FormEvent) => {
+  const handleToggleNtfyPush = async () => {
+    const nextEnabled = !settings.ntfyEnabled;
+    if (nextEnabled) {
+      const currentPerm = await checkNotificationPermission();
+      setPermStatus(currentPerm);
+      if (currentPerm === 'denied') {
+        return;
+      }
+      if (currentPerm !== 'granted' && !settings.permissionAsked) {
+        setPendingToggleAction('ntfy');
+        setShowRationaleModal(true);
+        return;
+      }
+      if (currentPerm !== 'granted') {
+        const granted = await requestNotificationPermission();
+        setPermStatus(granted);
+        onUpdateSettings({...settings, permissionAsked: true});
+        if (granted !== 'granted') return;
+      }
+    }
+
+    const cleaned = sanitizeNtfyTopic(topicDraft || settings.ntfyTopic);
+    const next: NotificationSettings = {
+      ...settings,
+      ntfyTopic: cleaned,
+      ntfyEnabled: nextEnabled,
+    };
+    onUpdateSettings(next);
+    const status = await configureNativeNtfyPush(cleaned, nextEnabled);
+    if (status) setNtfyStatus(status);
+    window.setTimeout(() => {
+      void refreshPermissions();
+    }, 450);
+  };
+
+  const handleSaveTopic = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = topicDraft.trim();
-    onUpdateSettings({...settings, ntfyTopic: cleaned});
+    const cleaned = sanitizeNtfyTopic(topicDraft);
+    setTopicDraft(cleaned);
+
+    const nextEnabled = cleaned ? true : false;
+    if (cleaned && permStatus === 'prompt' && !settings.permissionAsked) {
+      onUpdateSettings({...settings, ntfyTopic: cleaned, ntfyEnabled: true});
+      setPendingToggleAction('ntfy');
+      setShowRationaleModal(true);
+      return;
+    }
+
+    onUpdateSettings({...settings, ntfyTopic: cleaned, ntfyEnabled: nextEnabled});
+    const status = await configureNativeNtfyPush(cleaned, nextEnabled);
+    if (status) setNtfyStatus(status);
     setTopicSaved(true);
     window.setTimeout(() => setTopicSaved(false), 2000);
+    window.setTimeout(() => {
+      void refreshPermissions();
+    }, 450);
+  };
+
+  const handleDelayedNtfyTest = async () => {
+    const targetTopic = sanitizeNtfyTopic(topicDraft || settings.ntfyTopic);
+    if (!targetTopic) {
+      setNtfyTestFeedback({
+        ok: false,
+        text: 'Hãy nhập và lưu tên topic ntfy trước khi gửi thử.',
+      });
+      return;
+    }
+    setNtfyTesting(true);
+    setNtfyTestFeedback(null);
+
+    if (settings.ntfyEnabled && targetTopic !== settings.ntfyTopic) {
+      onUpdateSettings({...settings, ntfyTopic: targetTopic, ntfyEnabled: true});
+      await configureNativeNtfyPush(targetTopic, true);
+    }
+
+    const res = await sendDelayedNtfyTest(targetTopic, 5);
+    setNtfyTestFeedback({ok: res.ok, text: res.message});
+    setNtfyTesting(false);
+    window.setTimeout(() => {
+      void refreshPermissions();
+    }, 600);
+  };
+
+  const handleIgnoreBattery = async () => {
+    const status = await requestIgnoreBatteryOptimization();
+    if (status) setNtfyStatus(status);
+    window.setTimeout(() => {
+      void refreshPermissions();
+    }, 1000);
   };
 
   const handleCopyTopic = async () => {
-    const val = topicDraft.trim();
+    const val = sanitizeNtfyTopic(topicDraft);
     if (!val) return;
     try {
       await navigator.clipboard.writeText(val);
@@ -191,14 +295,9 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
 
   return (
     <div className="space-y-5">
-      <div>
-        <h2 className="text-lg sm:text-xl font-bold text-[#18241C] dark:text-[#E9EFEA]">
-          Thông báo & Cảnh báo vườn
-        </h2>
-        <p className="text-xs sm:text-sm text-[#5A685E] dark:text-[#8FA195]">
-          Cài đặt nhắc tưới buổi sáng, cảnh báo cảm biến khi mở ứng dụng và kênh đẩy ntfy từ Raspberry Pi
-        </p>
-      </div>
+      <h2 className="text-lg sm:text-xl font-bold text-[#18241C] dark:text-[#E9EFEA]">
+        Thông báo &amp; Cảnh báo
+      </h2>
 
       {/* Denied Permission Guide (no error thrown) */}
       {permStatus === 'denied' && (
@@ -208,18 +307,8 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
             <span>Quyền thông báo đang bị tắt trên thiết bị</span>
           </div>
           <p className="text-xs text-[#5A685E] dark:text-[#D5C3B8] leading-relaxed">
-            Để nhận nhắc tưới sáng và cảnh báo trên thanh trạng thái, hãy mở phần cài đặt ứng dụng trên điện thoại:
+            Mở <strong>Cài đặt</strong> &rarr; <strong>Ứng dụng</strong> &rarr; <strong>Vườn Sầu Riêng</strong> &rarr; bật <strong>Thông báo</strong>, rồi nhấn nút bên dưới.
           </p>
-          <ol className="text-xs text-[#18241C] dark:text-[#E9EFEA] list-decimal pl-5 space-y-1">
-            <li>
-              Mở <strong>Cài đặt</strong> điện thoại &rarr; <strong>Ứng dụng</strong> &rarr;{' '}
-              <strong>Vườn Sầu Riêng</strong>
-            </li>
-            <li>
-              Chọn mục <strong>Thông báo</strong> &rarr; bật <strong>Cho phép thông báo</strong>
-            </li>
-            <li>Quay lại ứng dụng và nhấn nút kiểm tra quyền bên dưới</li>
-          </ol>
           <button
             type="button"
             onClick={refreshPermissions}
@@ -232,28 +321,18 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
 
       {/* Local Notifications Controls */}
       <section className="rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Bell className="w-4 h-4 text-[#235337] dark:text-[#68B684]" />
-            <h3 className="text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
-              Thông báo cục bộ trên Android
-            </h3>
-          </div>
-          <span className="text-[11px] font-medium text-[#5A685E] dark:text-[#8FA195]">
-            2 kênh ưu tiên cao
-          </span>
+        <div className="flex items-center gap-2">
+          <Bell className="w-4 h-4 text-[#235337] dark:text-[#68B684]" />
+          <h3 className="text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
+            Thông báo cục bộ
+          </h3>
         </div>
 
         {/* 1. Morning Reminder */}
         <div className="space-y-3 pt-1 border-t border-[#ECEFE8] dark:border-[#233027]">
-          <div className="flex items-start justify-between gap-4 pt-3">
-            <div className="space-y-1">
-              <div className="text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]">
-                Nhắc xem khuyến nghị tưới mỗi sáng
-              </div>
-              <p className="text-xs text-[#5A685E] dark:text-[#8FA195]">
-                Lịch lặp hằng ngày với nội dung: &ldquo;Xem khuyến nghị tưới hôm nay&rdquo;. Chạm vào sẽ mở Tổng quan và tải số liệu mới nhất.
-              </p>
+          <div className="flex items-center justify-between gap-4 pt-3">
+            <div className="text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]">
+              Nhắc xem khuyến nghị tưới mỗi sáng
             </div>
             <button
               type="button"
@@ -278,7 +357,7 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
           <div className="flex flex-wrap items-center gap-3">
             <label className="inline-flex items-center gap-2 text-xs text-[#5A685E] dark:text-[#8FA195]">
               <Clock className="w-3.5 h-3.5" />
-              <span>Giờ nhắc hằng ngày:</span>
+              <span>Giờ nhắc:</span>
               <input
                 type="time"
                 value={settings.morningTime}
@@ -289,14 +368,14 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
 
             {isInexactNoteVisible && (
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#B4531F] dark:text-[#EB8B56]">
-                <span>Chưa bật quyền báo thức chính xác — giờ nhắc có thể lệch vài phút.</span>
+                <span>Chưa bật quyền báo thức chính xác</span>
                 {isAndroid && (
                   <button
                     type="button"
                     onClick={handleOpenExactSettings}
                     className="font-semibold underline underline-offset-2"
                   >
-                    Cấp quyền báo thức
+                    Cấp quyền
                   </button>
                 )}
               </div>
@@ -305,20 +384,15 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
         </div>
 
         {/* 2. Foreground / Open App Alerts */}
-        <div className="pt-4 border-t border-[#ECEFE8] dark:border-[#233027] flex items-start justify-between gap-4">
-          <div className="space-y-1">
-            <div className="text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]">
-              Cảnh báo khi đang dùng ứng dụng
-            </div>
-            <p className="text-xs text-[#5A685E] dark:text-[#8FA195] leading-relaxed">
-              Kiểm tra mỗi lần tải dữ liệu (30 giây/lần): cảm biến mất kết nối &gt; 1 giờ, đất dưới ngưỡng cần tưới, mất kết nối Raspberry Pi (3 lần liên tiếp), nhắc xác nhận giai đoạn cây (tối đa 1 lần/7 ngày). Chống lặp trong 3 giờ.
-            </p>
+        <div className="pt-4 border-t border-[#ECEFE8] dark:border-[#233027] flex items-center justify-between gap-4">
+          <div className="text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA]">
+            Cảnh báo khi đang mở ứng dụng
           </div>
           <button
             type="button"
             role="switch"
             aria-checked={settings.foregroundAlertsEnabled}
-            aria-label="Bật cảnh báo khi đang dùng ứng dụng"
+            aria-label="Bật cảnh báo khi đang mở ứng dụng"
             onClick={() => handleToggleRequest('foreground')}
             className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
               settings.foregroundAlertsEnabled
@@ -340,12 +414,9 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
             <MoonStar className="w-4 h-4 text-[#C2A227] dark:text-[#E2C856]" />
             <span>Giờ yên lặng</span>
           </div>
-          <p className="text-xs text-[#5A685E] dark:text-[#8FA195]">
-            Không hiện cảnh báo trong khoảng thời gian này (mặc định 22:00–05:00), trừ nhắc buổi sáng nếu bạn đặt trong giờ cho phép.
-          </p>
           <div className="grid grid-cols-2 gap-3 max-w-sm">
             <label className="block space-y-1 text-xs">
-              <span className="text-[#5A685E] dark:text-[#8FA195]">Bắt đầu yên lặng</span>
+              <span className="text-[#5A685E] dark:text-[#8FA195]">Bắt đầu</span>
               <input
                 type="time"
                 value={settings.quietStart}
@@ -356,7 +427,7 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
               />
             </label>
             <label className="block space-y-1 text-xs">
-              <span className="text-[#5A685E] dark:text-[#8FA195]">Kết thúc yên lặng</span>
+              <span className="text-[#5A685E] dark:text-[#8FA195]">Kết thúc</span>
               <input
                 type="time"
                 value={settings.quietEnd}
@@ -394,39 +465,81 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
         </div>
       </section>
 
-      {/* Reliable Notifications via ntfy */}
+      {/* Reliable Built-in Push via ntfy */}
       <section className="rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-4">
-        <div className="flex items-center gap-2">
-          <Radio className="w-4 h-4 text-[#235337] dark:text-[#68B684]" />
-          <h3 className="text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
-            Nhận thông báo ổn định (qua ntfy từ Raspberry Pi)
-          </h3>
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <Radio className="w-4 h-4 text-[#235337] dark:text-[#68B684]" />
+            <h3 className="text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
+              Thông báo đẩy nền (ntfy)
+            </h3>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={settings.ntfyEnabled}
+            aria-label="Bật nhận thông báo đẩy ntfy trong ứng dụng"
+            onClick={handleToggleNtfyPush}
+            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
+              settings.ntfyEnabled
+                ? 'bg-[#235337] dark:bg-[#68B684]'
+                : 'bg-[#DCE2D6] dark:bg-[#2F4035]'
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#0F1812] transition-transform ${
+                settings.ntfyEnabled ? 'translate-x-6' : 'translate-x-1'
+              }`}
+            />
+          </button>
         </div>
 
-        <div className="rounded-xl bg-[#EEF5F0] dark:bg-[#17281E] border border-[#C6DFCD] dark:border-[#2B4B37] p-3.5 text-xs text-[#18241C] dark:text-[#E9EFEA] leading-relaxed space-y-1.5">
-          <p className="font-semibold text-[#235337] dark:text-[#68B684]">
-            Lưu ý quan trọng về báo cáo 6 giờ sáng:
-          </p>
-          <p>
-            Báo cáo 6h sáng kèm số liệu thật từ vườn là do <strong>Raspberry Pi chủ động gửi qua ntfy</strong> (kể cả khi bạn tắt app). Thông báo cục bộ trong app chỉ đóng vai trò nhắc mở app và cảnh báo bổ sung khi app đang chạy.
-          </p>
-          <p className="text-[#5A685E] dark:text-[#8FA195]">
-            Android giới hạn tác vụ nền định kỳ tối thiểu 15 phút và các hãng điện thoại thường siết pin chặt, nên không đảm bảo kiểm tra Pi liên tục khi app bị đóng — vì vậy nên dùng kèm ứng dụng <strong>ntfy</strong>.
-          </p>
+        {/* Live Native Push Status */}
+        <div className="rounded-xl bg-[#EEF5F0] dark:bg-[#17281E] border border-[#C6DFCD] dark:border-[#2B4B37] px-3.5 py-2.5 text-xs text-[#18241C] dark:text-[#E9EFEA] space-y-1">
+          {isAndroid ? (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-[#235337] dark:text-[#68B684]">
+                  {ntfyStatus?.running
+                    ? 'Đang chạy nền'
+                    : settings.ntfyEnabled && sanitizeNtfyTopic(settings.ntfyTopic)
+                    ? 'Đang kết nối...'
+                    : 'Đang tắt'}
+                </span>
+                {ntfyStatus?.lastMessageAt ? (
+                  <span className="text-[11px] font-mono-num text-[#5A685E] dark:text-[#8FA195]">
+                    {new Date(ntfyStatus.lastMessageAt).toLocaleTimeString('vi-VN', {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </span>
+                ) : null}
+              </div>
+              {ntfyStatus?.lastError ? (
+                <p className="text-[11px] text-[#B4531F] dark:text-[#EB8B56]">
+                  {ntfyStatus.lastError}
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <span className="text-[#5A685E] dark:text-[#8FA195]">
+              Chỉ chạy nền trên APK Android
+            </span>
+          )}
         </div>
 
         {/* Topic Input + Save + Copy */}
         <form onSubmit={handleSaveTopic} className="space-y-2">
           <label className="block space-y-1.5 text-xs">
             <span className="font-semibold text-[#5A685E] dark:text-[#8FA195]">
-              Tên topic ntfy (khớp với cấu hình trên Pi của bạn)
+              Topic ntfy
             </span>
             <div className="flex flex-wrap gap-2">
               <input
                 type="text"
                 value={topicDraft}
                 onChange={(e) => setTopicDraft(e.target.value)}
-                placeholder="Nhập tên topic bí mật của vườn..."
+                placeholder="Nhập topic ntfy..."
                 autoComplete="off"
                 className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
               />
@@ -434,12 +547,12 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
                 type="submit"
                 className="min-h-[44px] px-4 rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-xs sm:text-sm font-semibold"
               >
-                {topicSaved ? 'Đã lưu' : 'Lưu topic'}
+                {topicSaved ? 'Đã lưu' : 'Lưu & bật'}
               </button>
               <button
                 type="button"
                 onClick={handleCopyTopic}
-                disabled={!topicDraft.trim()}
+                disabled={!sanitizeNtfyTopic(topicDraft)}
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-[#DCE2D6] dark:border-[#26352B] text-xs sm:text-sm font-semibold text-[#18241C] dark:text-[#E9EFEA] disabled:opacity-45"
               >
                 {topicCopied ? (
@@ -453,39 +566,49 @@ export const NotificationSettingsPanel: React.FC<NotificationSettingsPanelProps>
           </label>
         </form>
 
-        {/* Step-by-step ntfy setup */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-          <div className="rounded-xl bg-[#F6F8F3] dark:bg-[#1E2A22] p-4 space-y-2">
-            <div className="text-xs font-bold text-[#18241C] dark:text-[#E9EFEA]">
-              Cách cài ntfy trên điện thoại Android
-            </div>
-            <ol className="text-xs text-[#5A685E] dark:text-[#8FA195] list-decimal pl-4 space-y-1.5 leading-relaxed">
-              <li>Cài ứng dụng <strong>ntfy</strong> từ Google Play hoặc F-Droid.</li>
-              <li>Mở ntfy và nhấn nút dấu <strong>+</strong> (Subscribe to topic).</li>
-              <li>Dán đúng <strong>tên topic ntfy</strong> bạn đã lưu ở trên và bấm Subscribe.</li>
-              <li>Cấp quyền hiển thị thông báo cho ứng dụng ntfy khi được hỏi.</li>
-            </ol>
-          </div>
+        {/* Delayed Push Test + One-Tap Battery Whitelist */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            disabled={ntfyTesting || !sanitizeNtfyTopic(topicDraft || settings.ntfyTopic)}
+            onClick={handleDelayedNtfyTest}
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#235337] dark:border-[#68B684] text-[#235337] dark:text-[#68B684] text-xs sm:text-sm font-semibold disabled:opacity-45"
+          >
+            <Send className="w-4 h-4" />
+            <span>{ntfyTesting ? 'Đang xếp lịch...' : 'Gửi thử (trễ 5 giây)'}</span>
+          </button>
 
-          <div className="rounded-xl bg-[#F6F8F3] dark:bg-[#1E2A22] p-4 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#18241C] dark:text-[#E9EFEA]">
-              <BatteryCharging className="w-4 h-4 text-[#235337] dark:text-[#68B684]" />
-              <span>Tắt tối ưu pin để thông báo không bị trễ</span>
-            </div>
-            <ol className="text-xs text-[#5A685E] dark:text-[#8FA195] list-decimal pl-4 space-y-1.5 leading-relaxed">
-              <li>
-                Mở <strong>Cài đặt</strong> &rarr; <strong>Ứng dụng</strong>.
-              </li>
-              <li>
-                Tìm lần lượt <strong>Vườn Sầu Riêng</strong> và <strong>ntfy</strong>.
-              </li>
-              <li>
-                Vào mục <strong>Pin / Mức sử dụng pin</strong> &rarr; chọn{' '}
-                <strong>Không hạn chế</strong> (hoặc tắt <em>Tối ưu hóa pin</em>).
-              </li>
-            </ol>
-          </div>
+          {isAndroid && (
+            <button
+              type="button"
+              onClick={handleIgnoreBattery}
+              className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold ${
+                ntfyStatus?.ignoringBattery
+                  ? 'bg-[#EEF5F0] dark:bg-[#17281E] text-[#235337] dark:text-[#68B684] border border-[#C6DFCD] dark:border-[#2B4B37]'
+                  : 'bg-[#FDF3ED] dark:bg-[#2A1D16] text-[#B4531F] dark:text-[#EB8B56] border border-[#F0CBB6] dark:border-[#593422]'
+              }`}
+            >
+              <BatteryCharging className="w-4 h-4" />
+              <span>
+                {ntfyStatus?.ignoringBattery
+                  ? 'Đã tắt tối ưu pin'
+                  : 'Tắt tối ưu pin'}
+              </span>
+            </button>
+          )}
         </div>
+
+        {ntfyTestFeedback && (
+          <p
+            className={`text-xs font-medium ${
+              ntfyTestFeedback.ok
+                ? 'text-[#235337] dark:text-[#68B684]'
+                : 'text-[#B4531F] dark:text-[#EB8B56]'
+            }`}
+          >
+            {ntfyTestFeedback.text}
+          </p>
+        )}
       </section>
 
       {/* Android 13+ Pre-Permission Explanation Modal */}

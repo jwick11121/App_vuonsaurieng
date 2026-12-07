@@ -1,17 +1,18 @@
-import React, {useEffect, useMemo, useState} from 'react';
-import {AlertCircle, Calendar, History, Sprout, Trash2, X} from 'lucide-react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
+import {AlertCircle, Calendar, History, Pencil, Sprout, Trash2, X} from 'lucide-react';
 import {CROP_STAGE_DEFS} from '../data/mockOrchard';
 import {
   createCropEvent,
   deleteCropEvent,
   saveCropConfig,
 } from '../services/piClient';
-import type {CropResponse} from '../types/orchard';
+import type {CropEvent, CropResponse} from '../types/orchard';
 
 export type CropSheetType = 'age' | 'event' | 'history' | null;
 
 const ALL_LINES = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8'];
 const VARIETIES = ['Ri6', 'Monthong', 'Khác'];
+const YOUNG_STAGE_IDX = -1;
 
 function getTodayIso(): string {
   const now = new Date();
@@ -72,6 +73,8 @@ export const CropModals: React.FC<CropModalsProps> = ({
   const [eventStage, setEventStage] = useState<number>(1);
   const [eventDate, setEventDate] = useState<string>(todayIso);
   const [eventNote, setEventNote] = useState<string>('');
+  const [editingEvent, setEditingEvent] = useState<CropEvent | null>(null);
+  const [localSheetOverride, setLocalSheetOverride] = useState<CropSheetType>(null);
 
   // History delete confirm state
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
@@ -79,21 +82,36 @@ export const CropModals: React.FC<CropModalsProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
+  const prevSheetRef = useRef<CropSheetType>(null);
+  const effectiveSheet = localSheetOverride ?? activeSheet;
+
   useEffect(() => {
-    if (!activeSheet) return;
+    if (!activeSheet) {
+      prevSheetRef.current = null;
+      setLocalSheetOverride(null);
+      setEditingEvent(null);
+      return;
+    }
+
+    // Only initialize fields when opening or switching sheets, NOT on 30s background polls
+    if (prevSheetRef.current === activeSheet) return;
+    prevSheetRef.current = activeSheet;
+
+    setLocalSheetOverride(null);
+    setEditingEvent(null);
     setFormError(null);
     setConfirmDeleteId(null);
 
     const validInitial = initialLines.filter((l) => ALL_LINES.includes(l));
     if (initialLines.includes('ALL')) {
       setAllOrchard(true);
-      setSelectedLines(['H5']);
+      setSelectedLines(['H1']);
     } else if (validInitial.length > 0) {
       setAllOrchard(false);
       setSelectedLines(validInitial);
     } else {
       setAllOrchard(false);
-      setSelectedLines(['H5']);
+      setSelectedLines(['H1']);
     }
 
     if (activeSheet === 'age') {
@@ -112,8 +130,8 @@ export const CropModals: React.FC<CropModalsProps> = ({
     if (activeSheet === 'event') {
       const targetKey = validInitial[0];
       const existing = targetKey ? crop?.lines[targetKey] : crop?.default;
-      setEventStage(existing?.idx != null ? existing.idx : 0);
-      setEventDate(getTodayIso());
+      setEventStage(existing?.young ? YOUNG_STAGE_IDX : existing?.idx ?? 0);
+      setEventDate(existing?.anchor?.date || getTodayIso());
       setEventNote('');
     }
   }, [activeSheet, initialLines, crop]);
@@ -124,7 +142,7 @@ export const CropModals: React.FC<CropModalsProps> = ({
     return map;
   }, [stages]);
 
-  if (!activeSheet) return null;
+  if (!effectiveSheet) return null;
 
   const toggleLine = (line: string) => {
     setAllOrchard(false);
@@ -189,9 +207,11 @@ export const CropModals: React.FC<CropModalsProps> = ({
             },
             variety,
             young: isYoung,
-            source: isYoung ? 'age' : cur.source,
-            name: isYoung ? 'Cây non (chưa cho trái)' : cur.name,
-            idx: isYoung ? null : cur.idx ?? 0,
+            source: isYoung && cur.source !== 'confirmed' ? 'age' : cur.source,
+            name: isYoung && cur.source !== 'confirmed' ? 'Cây non (chưa cho trái)' : cur.name,
+            idx: isYoung && cur.source !== 'confirmed' ? null : cur.idx ?? 0,
+            low: isYoung && cur.source !== 'confirmed' ? 50 : cur.low,
+            high: isYoung && cur.source !== 'confirmed' ? 70 : cur.high,
           };
         }
         return {...prev, lines: nextLines};
@@ -212,6 +232,18 @@ export const CropModals: React.FC<CropModalsProps> = ({
     }
   };
 
+  const handleStartEditEvent = (ev: CropEvent) => {
+    setFormError(null);
+    setConfirmDeleteId(null);
+    setEditingEvent(ev);
+    setAllOrchard(false);
+    setSelectedLines(ev.line === 'ALL' ? ALL_LINES : [ev.line]);
+    setEventStage(ev.stage);
+    setEventDate(ev.date || todayIso);
+    setEventNote(ev.note || '');
+    setLocalSheetOverride('event');
+  };
+
   const handleSaveEvent = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -229,22 +261,46 @@ export const CropModals: React.FC<CropModalsProps> = ({
       return;
     }
 
-    const payload = {
-      lines: selectedLines,
-      stage: eventStage,
-      date: eventDate,
-      note: eventNote.trim(),
-    };
-
     if (isDemo && onDemoUpdate) {
       onDemoUpdate((prev) => {
+        const nextLines = {...prev.lines};
+        let newEvents = editingEvent
+          ? prev.events.filter((ev) => ev.id !== editingEvent.id)
+          : [...prev.events];
+
+        if (eventStage === YOUNG_STAGE_IDX) {
+          newEvents = newEvents.filter((ev) => !selectedLines.includes(ev.line));
+          for (const line of selectedLines) {
+            const cur = nextLines[line];
+            if (cur) {
+              nextLines[line] = {
+                ...cur,
+                source: 'age',
+                young: true,
+                idx: null,
+                name: 'Cây non (chưa cho trái)',
+                low: 50,
+                high: 70,
+                day: null,
+                in_stage: null,
+                next_in: null,
+                next_name: null,
+                anchor: null,
+                needs_confirm: false,
+              };
+            }
+          }
+          return {...prev, lines: nextLines, events: newEvents};
+        }
+
         const stDef = stages.find((s) => s.idx === eventStage) ?? stages[0];
         const nextSt = stages.find((s) => s.idx === eventStage + 1) ?? null;
-        const nextLines = {...prev.lines};
-        const newEvents = [...prev.events];
-        let nextId = Math.max(10, ...prev.events.map((ev) => ev.id + 1));
+        let nextId = Math.max(10, ...newEvents.map((ev) => ev.id + 1));
 
         for (const line of selectedLines) {
+          newEvents = newEvents.filter(
+            (ev) => !(ev.line === line && ev.date >= eventDate),
+          );
           const cur = nextLines[line];
           if (cur) {
             nextLines[line] = {
@@ -273,13 +329,61 @@ export const CropModals: React.FC<CropModalsProps> = ({
         }
         return {...prev, lines: nextLines, events: newEvents};
       });
+      setEditingEvent(null);
+      setLocalSheetOverride(null);
       onClose();
       return;
     }
 
     setSubmitting(true);
     try {
-      await createCropEvent(baseUrl, payload, adminKey, readKey);
+      const existingEvents = crop?.events ?? [];
+      if (eventStage === YOUNG_STAGE_IDX) {
+        // Switching back to Cây non: delete confirmed milestones for selected lines
+        const toDelete = existingEvents.filter((ev) => selectedLines.includes(ev.line));
+        for (const ev of toDelete) {
+          await deleteCropEvent(baseUrl, ev.id, adminKey, readKey);
+        }
+        const youngLimit = crop?.young_years ?? 3;
+        const needAgeUpdate = selectedLines.filter((ln) => {
+          const st = crop?.lines[ln];
+          return !st?.age || st.age.years >= youngLimit;
+        });
+        if (needAgeUpdate.length > 0) {
+          await saveCropConfig(
+            baseUrl,
+            {lines: needAgeUpdate, age_years: 1, age_months: 0},
+            adminKey,
+            readKey,
+          );
+        }
+      } else {
+        // If editing an existing event or setting an earlier/same date, remove conflicting events so Pi picks the updated milestone immediately
+        const idsToRemove = new Set<number>();
+        if (editingEvent) idsToRemove.add(editingEvent.id);
+        for (const ev of existingEvents) {
+          if (selectedLines.includes(ev.line) && ev.date >= eventDate) {
+            idsToRemove.add(ev.id);
+          }
+        }
+        for (const evId of idsToRemove) {
+          await deleteCropEvent(baseUrl, evId, adminKey, readKey);
+        }
+        await createCropEvent(
+          baseUrl,
+          {
+            lines: selectedLines,
+            stage: eventStage,
+            date: eventDate,
+            note: eventNote.trim(),
+          },
+          adminKey,
+          readKey,
+        );
+      }
+
+      setEditingEvent(null);
+      setLocalSheetOverride(null);
       await onMutated();
       onClose();
     } catch (err) {
@@ -313,14 +417,16 @@ export const CropModals: React.FC<CropModalsProps> = ({
   };
 
   const sheetTitle =
-    activeSheet === 'age'
+    effectiveSheet === 'age'
       ? 'Nhập tuổi cây'
-      : activeSheet === 'event'
-      ? 'Ghi mốc giai đoạn'
+      : effectiveSheet === 'event'
+      ? editingEvent
+        ? 'Sửa mốc giai đoạn'
+        : 'Ghi mốc giai đoạn'
       : 'Lịch sử mốc giai đoạn';
 
   const SheetIcon =
-    activeSheet === 'age' ? Sprout : activeSheet === 'event' ? Calendar : History;
+    effectiveSheet === 'age' ? Sprout : effectiveSheet === 'event' ? Calendar : History;
 
   return (
     <div
@@ -374,7 +480,7 @@ export const CropModals: React.FC<CropModalsProps> = ({
             </div>
           )}
 
-          {activeSheet === 'age' && (
+          {effectiveSheet === 'age' && (
             <form id="crop-age-form" onSubmit={handleSaveAge} className="space-y-4">
               {/* Line Selector */}
               <div className="space-y-2">
@@ -515,7 +621,7 @@ export const CropModals: React.FC<CropModalsProps> = ({
             </form>
           )}
 
-          {activeSheet === 'event' && (
+          {effectiveSheet === 'event' && (
             <form id="crop-event-form" onSubmit={handleSaveEvent} className="space-y-4">
               <div className="space-y-2">
                 <span className="text-xs font-semibold text-[#5A685E] dark:text-[#8FA195]">
@@ -544,13 +650,16 @@ export const CropModals: React.FC<CropModalsProps> = ({
 
               <label className="block space-y-1.5 text-xs">
                 <span className="font-semibold text-[#5A685E] dark:text-[#8FA195]">
-                  Giai đoạn đã bắt đầu
+                  Giai đoạn
                 </span>
                 <select
                   value={eventStage}
                   onChange={(e) => setEventStage(Number(e.target.value))}
                   className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm text-[#18241C] dark:text-[#E9EFEA]"
                 >
+                  <option value={YOUNG_STAGE_IDX}>
+                    Cây non (chưa cho trái) (50–70%)
+                  </option>
                   {stages.map((st) => (
                     <option key={st.idx} value={st.idx}>
                       {st.idx + 1}. {st.name}
@@ -562,36 +671,40 @@ export const CropModals: React.FC<CropModalsProps> = ({
                 </select>
               </label>
 
-              <label className="block space-y-1.5 text-xs">
-                <span className="font-semibold text-[#5A685E] dark:text-[#8FA195]">
-                  Ngày bắt đầu giai đoạn
-                </span>
-                <input
-                  type="date"
-                  max={todayIso}
-                  value={eventDate}
-                  onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
-                />
-              </label>
+              {eventStage !== YOUNG_STAGE_IDX && (
+                <>
+                  <label className="block space-y-1.5 text-xs">
+                    <span className="font-semibold text-[#5A685E] dark:text-[#8FA195]">
+                      Ngày bắt đầu giai đoạn
+                    </span>
+                    <input
+                      type="date"
+                      max={todayIso}
+                      value={eventDate}
+                      onChange={(e) => setEventDate(e.target.value)}
+                      className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
+                    />
+                  </label>
 
-              <label className="block space-y-1.5 text-xs">
-                <span className="font-semibold text-[#5A685E] dark:text-[#8FA195]">
-                  Ghi chú (tùy chọn)
-                </span>
-                <input
-                  type="text"
-                  maxLength={140}
-                  value={eventNote}
-                  onChange={(e) => setEventNote(e.target.value)}
-                  placeholder="VD: Mắt cua sáng đều 80% cây"
-                  className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm text-[#18241C] dark:text-[#E9EFEA]"
-                />
-              </label>
+                  <label className="block space-y-1.5 text-xs">
+                    <span className="font-semibold text-[#5A685E] dark:text-[#8FA195]">
+                      Ghi chú (tùy chọn)
+                    </span>
+                    <input
+                      type="text"
+                      maxLength={140}
+                      value={eventNote}
+                      onChange={(e) => setEventNote(e.target.value)}
+                      placeholder="VD: Mắt cua sáng đều 80% cây"
+                      className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] px-3 text-sm text-[#18241C] dark:text-[#E9EFEA]"
+                    />
+                  </label>
+                </>
+              )}
             </form>
           )}
 
-          {activeSheet === 'history' && (
+          {effectiveSheet === 'history' && (
             <div className="space-y-3">
               {!crop?.events?.length ? (
                 <div className="py-6 text-center text-sm text-[#5A685E] dark:text-[#8FA195]">
@@ -636,14 +749,24 @@ export const CropModals: React.FC<CropModalsProps> = ({
                             </button>
                           </div>
                         ) : (
-                          <button
-                            type="button"
-                            onClick={() => setConfirmDeleteId(ev.id)}
-                            aria-label={`Xóa mốc hàng ${ev.line}`}
-                            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#B4531F] dark:text-[#EB8B56] hover:bg-[#FDF3ED] dark:hover:bg-[#2A1D16]"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleStartEditEvent(ev)}
+                              aria-label={`Sửa mốc hàng ${ev.line}`}
+                              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#235337] dark:text-[#68B684] hover:bg-[#EEF5F0] dark:hover:bg-[#17281E]"
+                            >
+                              <Pencil className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(ev.id)}
+                              aria-label={`Xóa mốc hàng ${ev.line}`}
+                              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#B4531F] dark:text-[#EB8B56] hover:bg-[#FDF3ED] dark:hover:bg-[#2A1D16]"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
                         )}
                       </div>
                     </div>
@@ -656,7 +779,7 @@ export const CropModals: React.FC<CropModalsProps> = ({
 
         {/* Sticky Bottom Action Bar */}
         <div className="px-5 py-4 border-t border-[#ECEFE8] dark:border-[#233027] bg-[#F8FAF6] dark:bg-[#141D17] flex items-center gap-2.5">
-          {activeSheet === 'age' && (
+          {effectiveSheet === 'age' && (
             <>
               <button
                 type="button"
@@ -676,14 +799,21 @@ export const CropModals: React.FC<CropModalsProps> = ({
             </>
           )}
 
-          {activeSheet === 'event' && (
+          {effectiveSheet === 'event' && (
             <>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  if (editingEvent) {
+                    setEditingEvent(null);
+                    setLocalSheetOverride('history');
+                  } else {
+                    onClose();
+                  }
+                }}
                 className="min-h-[46px] px-5 rounded-xl border border-[#DCE2D6] dark:border-[#26352B] text-sm font-semibold text-[#5A685E] dark:text-[#8FA195]"
               >
-                Đóng
+                {editingEvent ? 'Quay lại' : 'Đóng'}
               </button>
               <button
                 type="submit"
@@ -691,12 +821,16 @@ export const CropModals: React.FC<CropModalsProps> = ({
                 disabled={submitting}
                 className="flex-1 min-h-[46px] rounded-xl bg-[#235337] dark:bg-[#68B684] text-white dark:text-[#0F1812] text-sm font-semibold disabled:opacity-60"
               >
-                {submitting ? 'Đang ghi…' : 'Ghi mốc giai đoạn'}
+                {submitting
+                  ? 'Đang lưu…'
+                  : editingEvent
+                  ? 'Cập nhật mốc'
+                  : 'Ghi mốc giai đoạn'}
               </button>
             </>
           )}
 
-          {activeSheet === 'history' && (
+          {effectiveSheet === 'history' && (
             <button
               type="button"
               onClick={onClose}

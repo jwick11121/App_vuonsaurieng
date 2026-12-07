@@ -50,6 +50,11 @@ export const CropStageCard: React.FC<CropStageCardProps> = ({
       list.push(item.node);
       map.set(item.line, list);
     }
+    if (map.size === 0) {
+      map.set('H1', ['1']);
+      map.set('H3', ['2']);
+      map.set('H5', ['3']);
+    }
     return map;
   }, [perNode]);
 
@@ -126,7 +131,7 @@ export const CropStageCard: React.FC<CropStageCardProps> = ({
             <button
               type="button"
               onClick={() =>
-                onOpenSheet('event', selectedLine === 'ALL' ? ['H5'] : [selectedLine])
+                onOpenSheet('event', selectedLine === 'ALL' ? ['H1'] : [selectedLine])
               }
               className="inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-lg bg-[#F2F4EE] dark:bg-[#223027] text-[11px] font-semibold text-[#18241C] dark:text-[#E9EFEA] hover:bg-[#E4E9DF] dark:hover:bg-[#2B3D31] transition"
             >
@@ -256,7 +261,7 @@ export const CropStageCard: React.FC<CropStageCardProps> = ({
             <button
               type="button"
               onClick={() =>
-                onOpenSheet('event', selectedLine === 'ALL' ? ['H5'] : [selectedLine])
+                onOpenSheet('event', selectedLine === 'ALL' ? ['H1'] : [selectedLine])
               }
               className="min-h-[34px] px-3 rounded-lg bg-[#B4531F] dark:bg-[#EB8B56] text-white dark:text-[#1D120C] text-xs font-semibold shrink-0"
             >

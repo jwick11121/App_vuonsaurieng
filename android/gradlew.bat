@@ -80,6 +80,14 @@ if not exist "%WRAPPER_JAR%" (
     )
 )
 
+if not defined ANDROID_HOME if not defined ANDROID_SDK_ROOT if not exist "%APP_HOME%\local.properties" (
+    if exist "%LOCALAPPDATA%\Android\Sdk\platforms" (
+        set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
+    ) else if exist "C:\Android\Sdk\platforms" (
+        set "ANDROID_HOME=C:\Android\Sdk"
+    )
+)
+
 @rem Execute Gradle
 "%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" -jar "%WRAPPER_JAR%" %*
 

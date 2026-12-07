@@ -1,15 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {
   Bell,
-  Check,
-  Copy,
   Eye,
   EyeOff,
   KeyRound,
   Moon,
   Server,
   Shield,
-  Smartphone,
   Sun,
 } from 'lucide-react';
 import {
@@ -23,7 +20,6 @@ import type {
   PiConnectionConfig,
 } from '../types/orchard';
 import {NotificationSettingsPanel} from './NotificationSettingsPanel';
-import {PWAInstallButton} from './PWAInstallButton';
 
 export type ServerSettingsSection = 'connection' | 'notifications';
 
@@ -42,11 +38,6 @@ interface ServerSettingsTabProps {
   onTestConnection: () => void;
 }
 
-const PI_CORS_SNIPPET = `# Thêm vào server Python (Flask) trên Raspberry Pi 4
-# pip install flask-cors
-from flask_cors import CORS
-CORS(app, resources={r"/api/*": {"origins": "*"}})`;
-
 export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
   config,
   resolvedUrl,
@@ -64,7 +55,6 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
   const [draft, setDraft] = useState<PiConnectionConfig>(config);
   const [showKey, setShowKey] = useState(false);
   const [showAdminKey, setShowAdminKey] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setDraft(config);
@@ -81,16 +71,6 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
     const cleaned = {...draft, gistUrl: normalizeGistUrl(draft.gistUrl)};
     setDraft(cleaned);
     onSaveConfig(cleaned);
-  };
-
-  const handleCopySnippet = async () => {
-    try {
-      await navigator.clipboard.writeText(PI_CORS_SNIPPET);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // ignore clipboard restriction
-    }
   };
 
   return (
@@ -130,14 +110,9 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
         />
       ) : (
         <>
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-[#18241C] dark:text-[#E9EFEA]">
-              Kết nối Raspberry Pi 4 & Android
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5A685E] dark:text-[#8FA195]">
-              Đồng bộ link tunnel từ GitHub Gist hoặc kết nối IP nội bộ trong mạng Wi-Fi vườn
-            </p>
-          </div>
+          <h2 className="text-lg sm:text-xl font-bold text-[#18241C] dark:text-[#E9EFEA]">
+            Kết nối Raspberry Pi 4
+          </h2>
 
           {/* Server Config Form */}
           <form
@@ -195,11 +170,9 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
 
             {draft.mode === 'same-origin' && (
               <div className="rounded-xl bg-[#EEF5F0] dark:bg-[#17281E] border border-[#C6DFCD] dark:border-[#2B4B37] px-3.5 py-2.5 text-xs text-[#235337] dark:text-[#68B684]">
-                Đang đọc trực tiếp API từ chính web server hiện tại (
                 <span className="font-mono-num font-semibold">
                   {typeof window !== 'undefined' ? window.location.origin : ''}
                 </span>
-                ), không cần Gist hay CORS.
               </div>
             )}
 
@@ -207,7 +180,7 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
               <div className="space-y-3">
                 <label className="block space-y-1.5 text-xs">
                   <span className="text-[#5A685E] dark:text-[#8FA195] font-medium">
-                    Link Gist Raw chứa tunnel.json (không gắn mã phiên bản)
+                    Link Gist Raw
                   </span>
                   <input
                     type="url"
@@ -218,9 +191,9 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
                   />
                 </label>
                 <div className="text-xs text-[#5A685E] dark:text-[#8FA195]">
-                  URL Pi hiện tại từ Gist:{' '}
+                  URL Pi hiện tại:{' '}
                   <span className="font-mono-num font-semibold text-[#18241C] dark:text-[#E9EFEA] break-all">
-                    {resolvedUrl || 'Chưa có địa chỉ tunnel hợp lệ'}
+                    {resolvedUrl || 'Chưa có'}
                   </span>
                 </div>
               </div>
@@ -229,7 +202,7 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
             {draft.mode === 'custom' && (
               <label className="block space-y-1.5 text-xs">
                 <span className="text-[#5A685E] dark:text-[#8FA195] font-medium">
-                  Địa chỉ Raspberry Pi 4 (VD: http://192.168.1.50:5000 hoặc https://xxxx.trycloudflare.com)
+                  Địa chỉ Raspberry Pi 4
                 </span>
                 <input
                   type="url"
@@ -253,7 +226,7 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
                     type={showKey ? 'text' : 'password'}
                     value={draft.readKey}
                     onChange={(e) => setDraft({...draft, readKey: e.target.value})}
-                    placeholder="Để trống nếu Pi chưa bật READ_KEY"
+                    placeholder="Nhập READ_KEY..."
                     autoComplete="off"
                     className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] pl-3 pr-11 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
                   />
@@ -278,7 +251,7 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
                     type={showAdminKey ? 'text' : 'password'}
                     value={draft.adminKey}
                     onChange={(e) => setDraft({...draft, adminKey: e.target.value})}
-                    placeholder="Gửi qua X-Key khi lưu tuổi cây / mốc"
+                    placeholder="Nhập ADMIN_KEY..."
                     autoComplete="off"
                     className="w-full min-h-[44px] rounded-xl border border-[#DCE2D6] dark:border-[#26352B] bg-[#F6F8F3] dark:bg-[#1E2A22] pl-3 pr-11 text-sm font-mono-num text-[#18241C] dark:text-[#E9EFEA]"
                   />
@@ -335,82 +308,42 @@ export const ServerSettingsTab: React.FC<ServerSettingsTabProps> = ({
             </div>
           </form>
 
-          {/* Theme & Android Installation */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <section className="rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-3">
-              <div className="flex items-center gap-2">
-                {theme === 'dark' ? (
-                  <Moon className="w-4 h-4 text-[#E2C856]" />
-                ) : (
-                  <Sun className="w-4 h-4 text-[#C2A227]" />
-                )}
-                <h3 className="text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
-                  Chế độ hiển thị ngoài vườn
-                </h3>
-              </div>
-              <p className="text-xs text-[#5A685E] dark:text-[#8FA195]">
-                Chế độ sáng tối ưu độ tương phản dưới ánh nắng; chế độ tối dịu mắt khi kiểm tra vườn ban đêm.
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => onToggleTheme('light')}
-                  className={`min-h-[44px] rounded-xl text-sm font-semibold ${
-                    theme === 'light'
-                      ? 'bg-[#235337] text-white'
-                      : 'bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]'
-                  }`}
-                >
-                  Nền sáng
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onToggleTheme('dark')}
-                  className={`min-h-[44px] rounded-xl text-sm font-semibold ${
-                    theme === 'dark'
-                      ? 'bg-[#68B684] text-[#0F1812]'
-                      : 'bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]'
-                  }`}
-                >
-                  Nền tối
-                </button>
-              </div>
-            </section>
-
-            <section className="rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-3">
-              <div className="flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-[#235337] dark:text-[#68B684]" />
-                <h3 className="text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
-                  Cài đặt thành ứng dụng Android
-                </h3>
-              </div>
-              <p className="text-xs text-[#5A685E] dark:text-[#8FA195] leading-relaxed">
-                Có thể đóng gói trực tiếp thành file APK bằng Capacitor hoặc cài qua <strong>Chrome trên Android</strong> (menu 3 chấm &rarr; <strong>Thêm vào màn hình chính</strong>).
-              </p>
-              <div className="pt-1">
-                <PWAInstallButton variant="card" />
-              </div>
-            </section>
-          </div>
-
-          {/* Raspberry Pi CORS Reference */}
+          {/* Theme */}
           <section className="rounded-2xl bg-white dark:bg-[#18221B] border border-[#DCE2D6] dark:border-[#26352B] p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              {theme === 'dark' ? (
+                <Moon className="w-4 h-4 text-[#E2C856]" />
+              ) : (
+                <Sun className="w-4 h-4 text-[#C2A227]" />
+              )}
               <h3 className="text-sm font-bold text-[#18241C] dark:text-[#E9EFEA]">
-                Cấu hình CORS trên Raspberry Pi 4 (khi gọi trực tiếp từ app)
+                Giao diện
               </h3>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={handleCopySnippet}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[#DCE2D6] dark:border-[#26352B] text-xs font-semibold text-[#18241C] dark:text-[#E9EFEA]"
+                onClick={() => onToggleTheme('light')}
+                className={`min-h-[44px] rounded-xl text-sm font-semibold ${
+                  theme === 'light'
+                    ? 'bg-[#235337] text-white'
+                    : 'bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]'
+                }`}
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-[#235337]" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Đã chép' : 'Sao chép mã'}</span>
+                Nền sáng
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleTheme('dark')}
+                className={`min-h-[44px] rounded-xl text-sm font-semibold ${
+                  theme === 'dark'
+                    ? 'bg-[#68B684] text-[#0F1812]'
+                    : 'bg-[#F2F4EE] dark:bg-[#223027] text-[#18241C] dark:text-[#E9EFEA]'
+                }`}
+              >
+                Nền tối
               </button>
             </div>
-            <pre className="overflow-x-auto rounded-xl bg-[#F2F4EE] dark:bg-[#111914] p-3.5 text-xs font-mono-num text-[#18241C] dark:text-[#CFE0D4] leading-relaxed">
-              {PI_CORS_SNIPPET}
-            </pre>
           </section>
         </>
       )}
