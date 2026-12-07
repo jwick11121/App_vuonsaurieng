@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vườn sầu riêng</title>
+<style>
+:root{--bg:#eef1ea;--card:#fff;--ink:#1d2a21;--mute:#66746a;--line:#d9dfd3;--leaf:#2d5a3d;--husk:#d8c24a;--soil:#8a5a3b;--warn:#b4531f;--ok:#2d5a3d;--info:#2f6b86}
+@media(prefers-color-scheme:dark){:root{--bg:#141b16;--card:#1c261f;--ink:#e8eee9;--mute:#93a398;--line:#2b382f;--leaf:#6fb88a;--husk:#e0cc5a;--soil:#c58f6a;--warn:#e98a55;--ok:#6fb88a;--info:#6ab4d2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 0}.sub{color:var(--mute);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:14px;margin:0 0 10px;color:var(--mute);font-weight:600}
+.hero{border-left:6px solid var(--c,var(--ok))}
+.hero .act{font-size:34px;font-weight:700;line-height:1.15;color:var(--c,var(--ok))}
+.hero p{margin:6px 0 0}.hero .win{color:var(--mute);font-size:14px}
+.line{position:relative;display:flex;justify-content:space-between;margin:8px 0 6px}
+.line:before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:var(--line)}
+.dot{position:relative;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.past{background:var(--leaf)}.dot.now{background:var(--husk);outline:3px solid var(--leaf);outline-offset:1px}
+.stg{font-size:22px;font-weight:700}.sm{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--leaf)}.bar.deep i{background:var(--soil)}
+.row{display:flex;justify-content:space-between;font-size:14px}.row b{font-size:15px}
+.big{font-size:26px;font-weight:700}
+.fc{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center;font-size:13px}.fc .e{font-size:24px}
+svg{width:100%;height:120px;display:block}.leg{font-size:12px;color:var(--mute)}
+.off{color:var(--warn)}
+</style>
+</head>
+<body><main>
+<h1>Vườn sầu riêng</h1><div class="sub" id="upd">Đang tải…</div>
+
+<div class="card hero" id="adv"><h2>Khuyến nghị tưới hôm nay</h2><div class="act" id="act">…</div><p id="det"></p><p class="win" id="win"></p></div>
+
+<div class="card"><h2>Giai đoạn cây</h2><div class="stg" id="stg">…</div><div class="sm" id="stgd"></div><div class="line" id="tl"></div></div>
+
+<div class="grid" id="soil"></div>
+
+<div class="grid">
+ <div class="card"><h2>Không khí</h2><div class="big" id="at">--</div><div class="sm">Nhiệt độ</div><div class="big" id="ah" style="margin-top:8px">--</div><div class="sm">Độ ẩm</div></div>
+ <div class="card"><h2>Mưa 24 giờ qua</h2><div class="big" id="rain">--</div><div class="sm">mm</div><div class="sm" style="margin-top:8px" id="rn12"></div></div>
+</div>
+
+<div class="card"><h2>Độ ẩm đất 15 cm trong 24 giờ</h2><svg id="chart" viewBox="0 0 300 120" preserveAspectRatio="none"></svg><div class="leg"><span style="color:var(--leaf)">Node 1</span> &nbsp; <span style="color:var(--soil)">Node 2</span></div></div>
+
+<div class="card"><h2>Dự báo 6 ngày</h2><div class="fc" id="fc"></div></div>
+</main>
+
+<script>
+
+
+async function getServerUrl() {
+  try {
+    const res = await fetch(`${GIST_RAW_URL}?t=${Date.now()}`, {
+      cache: "no-store",
+    });
+    const data = await res.json();
+    if (data && data.url) {
+      localStorage.setItem("pi_server_url", data.url);
+      return data.url;
+    }
+  } catch (err) {
+    console.warn("Lỗi lấy link từ Gist, dùng link cache:", err);
+  }
+  return localStorage.getItem("pi_server_url") || window.location.origin;
+}
+const $=id=>document.getElementById(id);
+const ico=c=>c==0?"☀️":c<=3?"⛅":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=82?"🌦️":"⛈️";
+const col={ok:"var(--ok)",warn:"var(--warn)",info:"var(--info)"};
+async function load(){
+ try{
+  const s=await (await fetch("/api/status")).json(),a=s.advice;
+  $("adv").style.setProperty("--c",col[a.level]||col.ok);
+  $("act").textContent=a.action;$("det").textContent=a.detail;$("win").textContent=a.window||"";
+  $("stg").textContent=s.stage.name;
+  $("stgd").textContent="Ngày "+s.stage.day+" kể từ xử lý ra hoa"+(s.stage.low!=null?" · ngưỡng đất "+s.stage.low+"–"+s.stage.high+"%":"");
+  $("tl").innerHTML=s.stages.map((n,i)=>`<div class="dot ${i<s.stage.idx?"past":i==s.stage.idx?"now":""}" title="${n}"></div>`).join("");
+  $("soil").innerHTML=[1,2].map(n=>{const v=s.latest.nodes[n];
+   if(!v)return `<div class="card"><h2>Node ${n}</h2><div class="sm off">Chưa có dữ liệu</div></div>`;
+   const old=v.age>3600?`<div class="sm off">Mất kết nối ${Math.round(v.age/3600)} giờ</div>`:"";
+   return `<div class="card"><h2>Đất, node ${n}</h2>
+    <div class="row"><span>15 cm</span><b>${v.s15??"--"}%</b></div><div class="bar"><i style="width:${v.s15||0}%"></i></div>
+    <div class="row"><span>30 cm</span><b>${v.s30??"--"}%</b></div><div class="bar deep"><i style="width:${v.s30||0}%"></i></div>${old}</div>`}).join("");
+  const air=s.latest.air;$("at").textContent=air.at!=null?air.at.toFixed(1)+"°C":"--";$("ah").textContent=air.ah!=null?Math.round(air.ah)+"%":"--";
+  $("rain").textContent=s.latest.rain24;$("rn12").textContent="Dự báo 12 giờ tới: "+(a.rain12??0)+" mm";
+  $("fc").innerHTML=s.forecast.map(d=>`<div>${d.d.slice(8)}/${d.d.slice(5,7)}<div class="e">${ico(d.code)}</div>${Math.round(d.max)}°<div class="sm">${Math.round(d.min)}°</div><div class="sm">${d.rain} mm</div></div>`).join("");
+  $("upd").textContent="Cập nhật "+new Date().toLocaleTimeString("vi-VN");
+ }catch(e){$("upd").textContent="Không kết nối được server"}
+}
+async function chart(){
+ try{
+  const h=await (await fetch("/api/history")).json(),t1=Date.now()/1000,t0=t1-86400;
+  const pl=(p,c)=>p.length?`<polyline fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" points="${p.map(([t,v])=>((t-t0)/86400*300).toFixed(1)+","+(120-v*1.2).toFixed(1)).join(" ")}"/>`:"";
+  $("chart").innerHTML=[25,50,75].map(y=>`<line x1="0" x2="300" y1="${120-y*1.2}" y2="${120-y*1.2}" stroke="var(--line)"/>`).join("")+pl(h[1]||[],"var(--leaf)")+pl(h[2]||[],"var(--soil)");
+ }catch(e){}
+}
+load();chart();setInterval(load,30000);setInterval(chart,300000);
+const GIST_RAW_URL = "https://gist.githubusercontent.com/jwick11121/f78c3a9372300b4b536d09043623888a/raw/d1e9a52d304af61d5dc77d638b2580e768f1bae6/tunnel.json";
+async function getServerUrl() {
+  try {
+    const res = await fetch(`${GIST_RAW_URL}?t=${Date.now()}`, {
+      cache: "no-store",
+    });
+    const data = await res.json();
+    if (data && data.url) {
+      localStorage.setItem("pi_server_url", data.url);
+      return data.url;
+    }
+  } catch (err) {
+    console.warn("Lỗi lấy link từ Gist, dùng link cache:", err);
+  }
+  return localStorage.getItem("pi_server_url") || "";
+}
+</script>
+</body></html>

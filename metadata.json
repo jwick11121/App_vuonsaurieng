@@ -1,0 +1,6 @@
+{
+  "name": "Vườn Sầu Riêng",
+  "description": "Ứng dụng quản lý tưới tiêu và giám sát độ ẩm đất vườn sầu riêng kết nối máy chủ Raspberry Pi 4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

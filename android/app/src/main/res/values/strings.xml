@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Vuon Sau Rieng</string>
+    <string name="title_activity_main">Vuon Sau Rieng</string>
+    <string name="package_name">com.vuonsaurieng.app</string>
+    <string name="custom_url_scheme">com.vuonsaurieng.app</string>
+</resources>
